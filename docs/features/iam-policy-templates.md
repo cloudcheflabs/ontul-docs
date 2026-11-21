@@ -324,6 +324,84 @@ and nothing outside it. `CREATE SCHEMA` / `DROP SCHEMA` are checked as `data:Cre
 }
 ```
 
+### External engines through an Iceberg REST catalog
+
+When Ontul is the IAM engine behind an Apache Polaris catalog that runs the Ontul authorization extension (the Chango
+platform: **Polaris → Configure → Ontul Authz**), tools such as DuckDB, PyIceberg or Daft connect to the catalog with
+the user's own Ontul credential — an `OTOK…` token or `<accessKey>:<secretKey>` sent as `Authorization: Bearer`.
+The catalog server asks Ontul the same `check-batch` question the query engines ask, so the same policies apply.
+These two templates are not in the editor's template list — paste them into **New Policy**.
+
+The catalog server checks each catalog operation as:
+
+| Catalog operation | Action | Resource |
+| --- | --- | --- |
+| load a table or view, check it exists (read) | `data:Select` | `data:table:<catalog>.<schema>.<table>` |
+| write data (add a snapshot — append, overwrite, delete) | `data:Insert` | same |
+| change schema, partition spec, sort order or properties; expire snapshots | `data:AlterTable` | same |
+| create or register a table | `data:CreateTable` | `data:table:<catalog>.<schema>.<new table>` |
+| create / drop a view | `data:CreateView` / `data:DropView` | same |
+| drop a table | `data:DropTable` | same |
+| rename | `data:DropTable` on the old name and `data:CreateTable` on the new one | both |
+| create / update the properties of a namespace, drop a namespace | `data:CreateSchema` / `data:DropSchema` | **`data:table:<catalog>.<schema>`** |
+| list namespaces, tables, views | not checked | — |
+| catalog, principal and grant management | always denied | — |
+
+- `<catalog>` is the **query engine's** catalog name (the one your other policies use, e.g. `iceberg`), not Polaris's
+  own catalog name — the platform maps one to the other.
+- Namespace operations use the **`data:table:`** form here, like the query gateway — not the `data:schema:` form Ontul's
+  own SQL path uses (see *ETL Schema Owner*). Grant the form for the path the user takes.
+- A table where the decision carries column allow-lists, column denies, masks or row filters is **refused** on this
+  path (`column or row rules apply — use the query engine`): a client that reads the files itself cannot be held to
+  them. Read such tables through the query engine.
+- Every decision is recorded in the audit log with source `polaris`.
+
+#### External Engine Read-Only
+
+Read one schema through the catalog — DuckDB `ATTACH … (TYPE iceberg, SECRET <token secret>, ACCESS_DELEGATION_MODE 'none')`,
+PyIceberg `load_catalog(..., token=…)`.
+
+```json
+{
+  "Version": "2024-01-01",
+  "Statement": [
+    {
+      "Sid": "ReadSales",
+      "Effect": "Allow",
+      "Action": "data:Select",
+      "Resource": "data:table:iceberg.sales.*"
+    }
+  ]
+}
+```
+
+#### External Engine Writer (own schema)
+
+An external loader (for example PyIceberg appending Arrow tables) that creates its own namespace and the tables in it.
+
+```json
+{
+  "Version": "2024-01-01",
+  "Statement": [
+    {
+      "Sid": "OwnSchema",
+      "Effect": "Allow",
+      "Action": ["data:CreateSchema", "data:DropSchema"],
+      "Resource": "data:table:iceberg.ext"
+    },
+    {
+      "Sid": "OwnTables",
+      "Effect": "Allow",
+      "Action": ["data:Select", "data:Insert", "data:CreateTable", "data:AlterTable", "data:DropTable"],
+      "Resource": "data:table:iceberg.ext.*"
+    }
+  ]
+}
+```
+
+File access is separate: the catalog server does not hand out storage credentials, so each external client uses its
+own object-storage key — scope it to the same prefixes (read-only for the read-only template).
+
 ---
 
 ## Guardrails (Deny)
