@@ -1,0 +1,3525 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/ontul-docs/1.1.0/features/sso-setup/">
+      
+      
+        <link rel="prev" href="../sso/">
+      
+      
+        <link rel="next" href="../admin-password-recovery/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/ontul-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Setting Up SSO (Console) - Ontul</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#setting-up-sso-in-the-admin-console" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ontul" class="md-header__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ontul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Setting Up SSO (Console)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../unified-engine/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../iceberg/integration/" class="md-tabs__link">
+          
+  
+  
+  Iceberg Integration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/sdk-java/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../query/guide/" class="md-tabs__link">
+          
+  
+  
+  Query
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../batch/guide/" class="md-tabs__link">
+          
+  
+  
+  Batch
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../streaming/guide/" class="md-tabs__link">
+          
+  
+  
+  Streaming
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../demo/" class="md-tabs__link">
+          
+  
+  
+  Demo
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ontul" class="md-nav__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    Ontul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Data Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arrow-native-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrow-Native Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-capability-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Capability Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../window-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connector-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connection-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection ID (Source/Sink by Reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jdbc-drivers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Federation Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lance-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lance Integration (Vector / Multimodal)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../semantic-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retrievers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrievers (Multi-Modal Retrieval)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-verdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Typed Decisions in SQL (ai_verdict)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology (Objects, Links & Actions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bi-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BI Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../udf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-Defined Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-policy-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Up SSO (Console)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Up SSO (Console)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-decide-before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Decide before you start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Decide before you start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1-which-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-1. Which provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2-the-address-browsers-reach-the-most-important-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-2. The address browsers reach (the most important decision)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-3-permissions-come-from-ontuls-groups-and-policies-not-from-the-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-3. Permissions come from Ontul's groups and policies, not from the IdP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-create-groups-and-policies-in-ontul" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Create groups and policies in Ontul
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-open-the-sso-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Open the SSO screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-provider-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Provider settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Provider settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-a-openid-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-A. OpenID Connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-b-saml-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-B. SAML 2.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-c-ldap-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-C. LDAP / Active Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-group-mapping-the-identity-mapping-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Group mapping: the Identity mapping tab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verify-the-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verify the login
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Verify the login">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-from-the-api-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking from the API (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-operating-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Operating notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Lineage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & KMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Iceberg Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/metadata-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Tables (stats)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Query
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../query/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Batch
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../batch/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Demo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regulation Lakehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/cdc-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC & Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM & Retrievers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="setting-up-sso-in-the-admin-console">Setting Up SSO in the Admin Console</h1>
+<p>This guide walks through connecting your organization's identity provider (IdP) — Keycloak,
+Azure AD / Entra ID, ADFS, Okta, an in-house SAML IdP, Active Directory, and so on — to Ontul,
+<strong>entirely from the admin console</strong>, step by step. How it works underneath, and the property names,
+are in <a href="../sso/">Single Sign-On (OIDC/SAML/LDAP)</a>.</p>
+<p>The procedure is the same when Ontul runs as a platform's IAM engine (the server that authorizes
+the other engines). In that case the "admin console" below is <strong>Ontul's own console</strong>, not the
+platform console's <code>Settings → IAM</code> screen.</p>
+<hr />
+<h2 id="1-decide-before-you-start">1. Decide before you start</h2>
+<h3 id="1-1-which-provider">1-1. Which provider</h3>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>What users see</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenID Connect (OIDC)</strong></td>
+<td>A <code>Sign in with OpenID Connect</code> button on the login page → IdP login → back to the console</td>
+<td>The simplest option whenever the IdP supports OIDC (Keycloak, Entra ID, Okta, …)</td>
+</tr>
+<tr>
+<td><strong>SAML 2.0</strong></td>
+<td>A <code>Sign in with SAML</code> button → IdP login → back to the console</td>
+<td>Your standard is SAML, or the IdP offers only SAML (ADFS, …)</td>
+</tr>
+<tr>
+<td><strong>LDAP / Active Directory</strong></td>
+<td>No extra button. Users <strong>type their directory account and password into the normal login form</strong></td>
+<td>There is no web SSO, only an AD / LDAP directory</td>
+</tr>
+</tbody>
+</table>
+<p>Several providers can be enabled at once. <strong>Local accounts (<code>admin</code> and others) keep signing in with
+their passwords while SSO is on</strong>, so a wrong setting cannot lock the administrator out.</p>
+<h3 id="1-2-the-address-browsers-reach-the-most-important-decision">1-2. The address browsers reach (the most important decision)</h3>
+<p>The OIDC Redirect URI and the SAML Assertion Consumer URL must be <strong>the address the user's browser
+actually opens</strong>. With several masters behind a proxy (nginx or a load balancer), use <strong>the proxy's
+address</strong>. A single master's address makes SSO fail entirely whenever that master is down.</p>
+<p>This guide writes that address as <code>https://iam.example.com</code>. Replace it with yours.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin console</td>
+<td><code>https://iam.example.com/admin/</code></td>
+</tr>
+<tr>
+<td>OIDC Redirect URI</td>
+<td><code>https://iam.example.com/admin/auth/sso/oidc/callback</code></td>
+</tr>
+<tr>
+<td>SAML Assertion Consumer URL (ACS)</td>
+<td><code>https://iam.example.com/admin/auth/sso/saml/acs</code></td>
+</tr>
+</tbody>
+</table>
+<p>A login may start on one master and return to another: the login state is sealed with a key every
+master shares and travels with the request. No sticky sessions are needed at the proxy.</p>
+<h3 id="1-3-permissions-come-from-ontuls-groups-and-policies-not-from-the-idp">1-3. Permissions come from Ontul's groups and policies, not from the IdP</h3>
+<p>A user who signs in through SSO arrives carrying the <strong>group names</strong> the IdP reports. Those names
+are mapped to Ontul groups, and <strong>the policies attached to those groups</strong> decide every permission.</p>
+<ul>
+<li><strong>No local user account is created</strong> for an SSO user, and none appears in the user list.</li>
+<li>So <strong>the groups and policies must already exist in Ontul</strong> (section 2).</li>
+<li>A user none of whose groups maps to anything is <strong>refused</strong> rather than admitted with no permissions.</li>
+<li>If a local user of the same name exists, <strong>the local account's policies win</strong>.</li>
+</ul>
+<p>Ask the IdP administrator in advance for:</p>
+<ul>
+<li>the value to use as the user name (OIDC claim name / SAML attribute name / AD login attribute);</li>
+<li>the value carrying group membership (an OIDC <code>groups</code> claim, a SAML <code>groups</code> attribute, …) — <strong>the IdP
+  must be configured to put it in the token or assertion</strong>;</li>
+<li>the IdP group names that should get access to Ontul (for example <code>DATA-ADMIN</code>, <code>DATA-ANALYST</code>).</li>
+</ul>
+<hr />
+<h2 id="2-create-groups-and-policies-in-ontul">2. Create groups and policies in Ontul</h2>
+<p>Sign in to the console as an administrator (an account with the <code>AdministratorAccess</code> policy). In
+the sidebar, <strong><code>GOVERNANCE</code> → <code>IAM</code></strong>.</p>
+<p>Example: IdP group <code>DATA-ADMIN</code> → Ontul administrators, <code>DATA-ANALYST</code> → read-only.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Clicks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a group</td>
+<td><code>Groups</code> tab → <strong><code>New Group</code></strong> → name it (e.g. <code>ontul-admins</code>, <code>ontul-readers</code>)</td>
+</tr>
+<tr>
+<td>Create a policy (if needed)</td>
+<td><code>Policies</code> tab → <strong><code>New Policy</code></strong> → <code>Policy Identifier</code> · <code>Governance Template</code> (choosing one fills the manifest) · <code>IAM Manifest (JSON)</code> → <strong><code>Commit Security Policy</code></strong></td>
+</tr>
+<tr>
+<td>Attach a policy to a group</td>
+<td><code>Groups</code> tab → <strong>click the group row to expand it</strong> → <strong><code>Attach Custom</code></strong> under <code>Policy Compliance</code> → pick the policy → <strong><code>Attach Security Manifest</code></strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A group row has no buttons of its own. <strong>Expand the row</strong> to reach the attach button.</li>
+<li>For SSO users to change settings in the console, their group needs <strong><code>AdministratorAccess</code></strong>.
+  Without it the console is read-only for them (change controls hidden or disabled).</li>
+<li>For which policies to attach, see <a href="../iam-policy-templates/">IAM Policy Templates</a>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Naming groups exactly as the IdP does</p>
+<p>If the Ontul groups have the same names as the IdP groups, the group mapping in section 5 can
+stay empty — IdP group names are then used as they are. But then creating a group of that name at
+the IdP is enough to grant access here, so in production an explicit mapping is recommended.</p>
+</div>
+<hr />
+<h2 id="3-open-the-sso-screen">3. Open the SSO screen</h2>
+<p>In the sidebar, <strong><code>GOVERNANCE</code> → <code>Single Sign-On</code></strong>. There are four tabs.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenID Connect</code></td>
+<td>OIDC settings</td>
+</tr>
+<tr>
+<td><code>SAML 2.0</code></td>
+<td>SAML settings and metadata exchange</td>
+</tr>
+<tr>
+<td><code>LDAP / AD</code></td>
+<td>Directory settings</td>
+</tr>
+<tr>
+<td><code>Identity mapping</code></td>
+<td>Group mapping and session length</td>
+</tr>
+</tbody>
+</table>
+<p>Common behaviour:</p>
+<ul>
+<li>Editing a field shows the number of changed fields on the <strong><code>Save (n)</code></strong> button. You can edit across
+  tabs and save once.</li>
+<li>Saving <strong>applies to every master at once</strong> — no file edits, no restart
+  ("Saved. Every master picks this up from the cluster store — no restart.").</li>
+<li>An enabled provider shows a <strong>green dot</strong> next to its tab name.</li>
+<li>Secrets (Client secret, Bind password) are never shown again after saving. The label shows only
+  <code>set</code> / <code>not set</code>, and <strong>saving with the field blank keeps the stored value</strong>.</li>
+<li>A field left empty falls back to the default (or to the value in <code>ontul.properties</code>).</li>
+<li>For non-administrators every field is read-only and the page says <code>Read-only: changing SSO settings
+  needs AdministratorAccess.</code></li>
+</ul>
+<hr />
+<h2 id="4-provider-settings">4. Provider settings</h2>
+<h3 id="4-a-openid-connect">4-A. OpenID Connect</h3>
+<p><strong>At the IdP (ask the IdP administrator)</strong></p>
+<ol>
+<li>Register a client (application) — type: confidential (web application), flow: Authorization Code.</li>
+<li>Register <code>https://iam.example.com/admin/auth/sso/oidc/callback</code> as the Redirect URI, <strong>as exactly the
+   same string</strong> (down to a trailing <code>/</code>).</li>
+<li>Configure the IdP to put a groups claim in the ID token (Keycloak: a <code>Group Membership</code> mapper;
+   Entra ID: <code>groupMembershipClaims</code>; …).</li>
+<li>Collect: <strong>Issuer URL</strong>, <strong>Client ID</strong>, <strong>Client secret</strong>.</li>
+</ol>
+<p><strong>In Ontul: the <code>OpenID Connect</code> tab</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enable OpenID Connect</code></td>
+<td>on</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Issuer URL</code></td>
+<td>e.g. <code>https://sso.example.com/realms/company</code></td>
+<td>The remaining endpoints and the signing keys are read from this issuer's discovery document (<code>/.well-known/openid-configuration</code>)</td>
+</tr>
+<tr>
+<td><code>Client ID</code></td>
+<td>from the IdP</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Client secret</code></td>
+<td>from the IdP</td>
+<td>Shows <code>set</code> after saving</td>
+</tr>
+<tr>
+<td><code>Redirect URI</code></td>
+<td><code>https://iam.example.com/admin/auth/sso/oidc/callback</code></td>
+<td>Must match the value registered at the IdP exactly</td>
+</tr>
+<tr>
+<td><code>Scopes</code></td>
+<td>leave empty (default <code>openid profile email</code>)</td>
+<td><strong>Do not add <code>groups</code>.</strong> It is not a standard scope, and an IdP that does not define it rejects the whole request with <code>invalid_scope</code>. Add a scope only if your IdP documents it</td>
+</tr>
+<tr>
+<td><code>Username claim</code></td>
+<td>default <code>preferred_username</code></td>
+<td>Set another claim name (an employee number, say) if needed. When the claim is missing, <code>sub</code> is used</td>
+</tr>
+<tr>
+<td><code>Groups claim</code></td>
+<td>default <code>groups</code></td>
+<td>The claim the IdP puts groups in</td>
+</tr>
+<tr>
+<td><code>Audience</code></td>
+<td>leave empty</td>
+<td>Empty means the Client ID. A token issued for another application is refused</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong><code>Save</code></strong>, then <strong><code>Test the connection</code></strong>. The test checks the <strong>saved</strong> settings, so clicking it
+with unsaved edits answers "save your changes first".</p>
+<p>A successful test reads like: <code>Discovery succeeded, 2 signing key(s) published. Authorization endpoint: https://…/auth</code></p>
+<h3 id="4-b-saml-20">4-B. SAML 2.0</h3>
+<p>A SAML integration is not form-filling; it is <strong>an exchange of metadata documents</strong>.</p>
+<p><strong>On the <code>SAML 2.0</code> tab, in order</strong></p>
+<ol>
+<li>Turn on <code>Enable SAML 2.0</code>.</li>
+<li>Fill in the two SP fields first and click <strong><code>Save</code></strong>:<ul>
+<li><code>SP entity ID</code> — e.g. <code>ontul</code> (this service's identifier at the IdP; <code>ontul</code> when empty)</li>
+<li><code>Assertion consumer URL</code> — <code>https://iam.example.com/admin/auth/sso/saml/acs</code></li>
+</ul>
+</li>
+<li>(Only if the IdP requires signed requests or encrypts assertions) click <strong><code>Generate an SP keypair</code></strong>,
+   turn on <code>Sign authentication requests</code>, and <strong><code>Save</code></strong>.</li>
+<li>Click <strong><code>This cluster's SP metadata</code></strong> to download <code>ontul-sp-metadata.xml</code> and <strong>hand it to the IdP
+   administrator</strong>. It carries the entity ID, the ACS address and — if you did step 3 — the certificate.</li>
+<li>From the IdP administrator, get <strong>the IdP's metadata XML</strong>. Also ask them to include a user-name
+   attribute and a groups attribute in the assertion.</li>
+<li>Paste the whole IdP metadata XML into the <code>Paste your identity provider's SAML metadata XML here</code> box
+   and click <strong><code>Read the provider's metadata</code></strong>. <code>IdP entity ID</code>, <code>IdP sign-on URL</code> and <code>IdP signing
+   certificate</code> are filled in and <strong>saved immediately</strong> — nothing to transcribe by hand.</li>
+<li>Check the remaining fields and click <strong><code>Save</code></strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameID format</code></td>
+<td>leave empty</td>
+<td>Empty lets the IdP issue the format it is configured for. Naming one makes IdPs that do not issue that format refuse the request</td>
+</tr>
+<tr>
+<td><code>Username attribute</code></td>
+<td>default <code>uid</code></td>
+<td>The assertion attribute holding the user name. When it is missing, the NameID is used</td>
+</tr>
+<tr>
+<td><code>Groups attribute</code></td>
+<td>default <code>groups</code></td>
+<td>The attribute the IdP puts groups in (ADFS typically uses a URI such as <code>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</code>)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Click <strong><code>Check the configuration</code></strong>. A successful check reads like: <code>Configuration is usable.
+   AuthnRequest built and signed (… bytes), identity-provider certificate parsed.</code></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Regenerating the SP keypair</p>
+<p>Generating the SP keypair again changes the certificate. Repeat step 4 (hand over the SP metadata)
+so the IdP picks up the new certificate.</p>
+</div>
+<p>Every assertion is checked for signature, audience, validity window and issuer, and an assertion
+already used is refused.</p>
+<h3 id="4-c-ldap-active-directory">4-C. LDAP / Active Directory</h3>
+<p><strong>From the directory administrator</strong>: the directory address, a service account for searching users
+(its DN and password), and the OUs (base DNs) holding users and groups.</p>
+<p><strong>The <code>LDAP / AD</code> tab</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value (Active Directory example)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enable LDAP / Active Directory</code></td>
+<td>on</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Directory URL</code></td>
+<td><code>ldaps://ad.example.com:636</code></td>
+<td>Use <code>ldaps://</code>, or turn on <code>StartTLS</code> below. Otherwise passwords cross the network in the clear</td>
+</tr>
+<tr>
+<td><code>Bind DN</code></td>
+<td><code>cn=svc-ontul,ou=service,dc=example,dc=com</code></td>
+<td>The service account that finds user entries</td>
+</tr>
+<tr>
+<td><code>Bind password</code></td>
+<td>the service account's password</td>
+<td></td>
+</tr>
+<tr>
+<td><code>User base DN</code></td>
+<td><code>ou=people,dc=example,dc=com</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>User filter</code></td>
+<td><code>(sAMAccountName={0})</code></td>
+<td><code>{0}</code> is the login name. OpenLDAP uses the default <code>(uid={0})</code></td>
+</tr>
+<tr>
+<td><code>Group base DN</code></td>
+<td><code>ou=groups,dc=example,dc=com</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Group filter</code></td>
+<td>default <code>(member={0})</code></td>
+<td><code>{0}</code> is the user's DN. The user's <code>memberOf</code> is read as well</td>
+</tr>
+<tr>
+<td><code>Group name attribute</code></td>
+<td>default <code>cn</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StartTLS</code></td>
+<td>on when using <code>ldap://</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong><code>Save</code></strong> → <strong><code>Test the bind</code></strong>. This checks that the service account can connect and bind.</p>
+<p>There is no separate button for signing in: users type their directory account and password into the
+<strong>normal login form</strong>. The local password is checked first; if it does not match, the directory is tried.</p>
+<hr />
+<h2 id="5-group-mapping-the-identity-mapping-tab">5. Group mapping: the <code>Identity mapping</code> tab</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Group mappings</code></td>
+<td><code>DATA-ADMIN:ontul-admins,DATA-ANALYST:ontul-readers</code></td>
+<td><code>idpGroup:ontulGroup</code> pairs, comma-separated. Names must match <strong>exactly, including case</strong></td>
+</tr>
+<tr>
+<td><code>Allow identities whose groups map to nothing</code></td>
+<td>off (recommended)</td>
+<td>When on, users whose groups map to nothing can sign in but can do nothing</td>
+</tr>
+<tr>
+<td><code>Federated session seconds</code></td>
+<td>default <code>3600</code></td>
+<td>How long an SSO session lasts. Shorter means a block at the IdP takes effect sooner</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Left empty, IdP group names are used as Ontul group names unchanged.</li>
+<li><strong>Once set, any group not listed is dropped.</strong> Creating a group at the IdP does not grant access by itself.</li>
+<li>A leading <code>/</code> on group names, as Keycloak sends them (<code>/DATA-ADMIN</code>), is stripped before matching.</li>
+<li>The Ontul groups on the right must be groups <strong>actually created in section 2</strong>. Mapping to a group
+  that does not exist lets the user sign in, but with no policies every action is denied.</li>
+</ul>
+<p>Click <strong><code>Save</code></strong>.</p>
+<hr />
+<h2 id="6-verify-the-login">6. Verify the login</h2>
+<ol>
+<li>In another browser (or a private window), open <code>https://iam.example.com/admin/</code>.</li>
+<li>Check that the login page shows <strong><code>Sign in with OpenID Connect</code></strong> / <strong><code>Sign in with SAML</code></strong> below <code>or</code>.
+   With only LDAP enabled, the form shows the hint "Directory accounts sign in with the form above".</li>
+<li>Click the button, sign in at the IdP, and land back in the console — that is success.</li>
+<li>A user mapped to the administrator group sees <code>Save</code> enabled on the <code>Single Sign-On</code> screen; a user in
+   the read-only group sees the <code>Read-only</code> notice.</li>
+</ol>
+<p><strong>On the first integration, keep the administrator window (signed in as local <code>admin</code>) open</strong> and test
+in another window. Local login keeps working regardless of SSO.</p>
+<h3 id="checking-from-the-api-optional">Checking from the API (optional)</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Which providers the login page offers (no authentication needed)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>https://iam.example.com/admin/auth/sso/providers
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># {&quot;providers&quot;:[&quot;oidc&quot;,&quot;saml&quot;],&quot;localLoginEnabled&quot;:true}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># A token for an LDAP account (for scripts and SDKs)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://iam.example.com/v1/api/auth/sso<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;username&quot;:&quot;jdoe&quot;,&quot;password&quot;:&quot;&lt;directory password&gt;&quot;}&#39;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># {&quot;accessToken&quot;:&quot;...&quot;,&quot;username&quot;:&quot;jdoe&quot;,&quot;federated&quot;:true,&quot;idp&quot;:&quot;LDAP&quot;,&quot;groups&quot;:[&quot;ontul-readers&quot;]}</span>
+</code></pre></div>
+<hr />
+<h2 id="7-troubleshooting">7. Troubleshooting</h2>
+<p>When a login fails, the reason is shown above the login form. The master log records the same
+(<code>Console SSO refused</code>, <code>Federated login refused</code>, <code>Directory login refused</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <code>redirect_uri</code> error at the IdP</td>
+<td><code>Redirect URI</code> differs from what the IdP has registered. Match the scheme (<code>http</code>/<code>https</code>), the port and any trailing <code>/</code></td>
+</tr>
+<tr>
+<td><code>invalid_scope</code></td>
+<td><code>Scopes</code> contains a scope the IdP does not know, such as <code>groups</code>. Empty it</td>
+</tr>
+<tr>
+<td>After OIDC/SAML login: "Signed in as …, but no group from the identity provider maps to a group on this cluster"</td>
+<td>The IdP login succeeded and <strong>the group mapping came out empty.</strong> Check ① that the IdP includes the groups claim/attribute, ② that <code>Groups claim</code> / <code>Groups attribute</code> names it correctly, ③ that the left-hand names in <code>Group mappings</code> match the IdP group names, including case</td>
+</tr>
+<tr>
+<td>LDAP: "Invalid credentials" on the login form</td>
+<td>The login form <strong>does not distinguish</strong> a wrong password from an empty group mapping. Use the command below: 401 is an account, password or search problem; <strong>403</strong> means the password was right and the group mapping is empty (no password reset needed)</td>
+</tr>
+<tr>
+<td>Signed in, but every screen is a permission error</td>
+<td>The mapped Ontul group does not exist or has no policy (section 2)</td>
+</tr>
+<tr>
+<td>Signed in, but the settings screens are read-only</td>
+<td>The user's groups lack <code>AdministratorAccess</code></td>
+</tr>
+<tr>
+<td>SAML: "The assertion consumer received no SAMLResponse"</td>
+<td>The IdP did not POST to the ACS. Check that the IdP's ACS binding is HTTP-POST and that the ACS address is right</td>
+</tr>
+<tr>
+<td>SAML: signature verification fails</td>
+<td>The IdP's signing certificate changed. Fetch the IdP metadata again and <code>Read the provider's metadata</code></td>
+</tr>
+<tr>
+<td>SAML: the IdP rejects the request</td>
+<td>Empty <code>NameID format</code>. If the IdP requires signed requests, see step 3 of 4-B</td>
+</tr>
+<tr>
+<td>LDAP: <code>Test the bind</code> fails</td>
+<td>Check the address, port, certificate (for ldaps, the master JVM must trust the directory's certificate), Bind DN and password</td>
+</tr>
+<tr>
+<td>LDAP: the command below answers 401</td>
+<td>User search failed (<code>User base DN</code> / <code>User filter</code>) or the password is wrong. For AD, check it is <code>(sAMAccountName={0})</code></td>
+</tr>
+<tr>
+<td>Only some attempts fail</td>
+<td><code>Redirect URI</code> / ACS points at one master. Use the proxy's address (1-2)</td>
+</tr>
+</tbody>
+</table>
+<p>Telling LDAP login failures apart:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-w<span class="w"> </span><span class="s1">&#39;\n%{http_code}\n&#39;</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://iam.example.com/admin/auth/sso/ldap/login<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;username&quot;:&quot;jdoe&quot;,&quot;password&quot;:&quot;&lt;directory password&gt;&quot;}&#39;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 200 → fine, 401 → account / password / search settings, 403 → no group mapping</span>
+</code></pre></div>
+<hr />
+<h2 id="8-operating-notes">8. Operating notes</h2>
+<ul>
+<li><strong>Leavers and revocation</strong>: blocking a user at the IdP stops new logins immediately. A session already
+  issued lasts until <code>Federated session seconds</code> runs out — Ontul is not told about changes at the IdP.
+  An SSO session has no refresh token, so it is never extended.</li>
+<li><strong>Engine authorization and SSO</strong>: the authorization plugins of the query, batch and streaming engines
+  look users up <strong>by name</strong>. An SSO user's groups are live only for the session length after that user
+  signs in through SSO. Outside a session the name resolves to no groups and is denied. Create service
+  accounts and batch users that use the engines continuously as <strong>local users</strong> and put them in groups.</li>
+<li><strong>A local user of the same name</strong>: signing in through SSO still applies the local account's groups and policies.</li>
+<li>The settings are replicated in the cluster store, so adding or restarting masters needs no re-entry.</li>
+<li>Only administrators can change SSO. Other users can view this screen and download the SP metadata,
+  but cannot save, test, generate keys or import metadata.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../sso/">Single Sign-On (OIDC/SAML/LDAP)</a> — how it works, and the <code>ontul.properties</code> properties</li>
+<li><a href="../iam/">IAM</a> — groups and policies</li>
+<li><a href="../iam-policy-templates/">IAM Policy Templates</a> — policies to attach to a group</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

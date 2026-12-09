@@ -1,0 +1,4111 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/ontul-docs/1.1.0/features/iam/">
+      
+      
+        <link rel="prev" href="../admin-ui/">
+      
+      
+        <link rel="next" href="../iam-policy-templates/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/ontul-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>IAM - Ontul</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#identity-and-access-management" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ontul" class="md-header__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ontul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IAM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../unified-engine/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../iceberg/integration/" class="md-tabs__link">
+          
+  
+  
+  Iceberg Integration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/sdk-java/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../query/guide/" class="md-tabs__link">
+          
+  
+  
+  Query
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../batch/guide/" class="md-tabs__link">
+          
+  
+  
+  Batch
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../streaming/guide/" class="md-tabs__link">
+          
+  
+  
+  Streaming
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../demo/" class="md-tabs__link">
+          
+  
+  
+  Demo
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ontul" class="md-nav__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    Ontul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Data Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arrow-native-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrow-Native Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-capability-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Capability Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../window-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connector-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connection-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection ID (Source/Sink by Reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jdbc-drivers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Federation Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lance-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lance Integration (Vector / Multimodal)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../semantic-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retrievers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrievers (Multi-Modal Retrieval)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-verdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Typed Decisions in SQL (ai_verdict)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology (Objects, Links & Actions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bi-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BI Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../udf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-Defined Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-admin-and-password-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default admin and password rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#users-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Users and Groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#policy-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy-Based Access Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Policy-Based Access Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query-time-enforcement-reads-and-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query-time enforcement (reads and writes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canonical-actions-and-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canonical actions and resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation-and-warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation and warnings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External engines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-was-i-denied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why was I denied?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-updating-and-deleting-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating, updating and deleting policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#certification-without-admin-rights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certification without admin rights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#column-level-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Column-Level Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Column-Level Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#column-deny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Column Deny
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#column-masking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Column Masking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Column Masking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-mask-query-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a mask query looks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-context-templating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User-context templating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precedence-between-mask-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precedence between Mask statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#row-level-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row-Level Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#udf-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDF Permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-endpoint-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Endpoint Permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#semantic-layer-retriever-rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantic Layer &amp; Retriever RBAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Semantic Layer &amp; Retriever RBAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-a-metric-with-role-gating-admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure a metric with role gating (Admin UI)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-the-iam-group-that-backs-allowedroles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the IAM group that backs allowedRoles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#end-to-end-example-tenant-scoped-masking-rls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-to-end example: tenant-scoped masking + RLS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neorunbase-serving-policies-federation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NeorunBase serving policies (federation)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Management
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-policy-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Up SSO (Console)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Lineage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & KMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Iceberg Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/metadata-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Tables (stats)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Query
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../query/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Batch
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../batch/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Demo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regulation Lakehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/cdc-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC & Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM & Retrievers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="identity-and-access-management">Identity and Access Management</h1>
+<p>Ontul includes a built-in IAM system that provides authentication, authorization, and fine-grained access control down to the column and row level. Column masking, row-level filters, and metric-level RBAC (when the semantic layer is in use) all read from the same policy store, so a single statement governs what a user sees regardless of whether the query arrives over Arrow Flight SQL, REST, or the MCP server.</p>
+<h2 id="authentication">Authentication</h2>
+<p>Ontul supports five authentication methods that can co-exist on the same cluster:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When to use</th>
+<th>Header / field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Username / Password</strong></td>
+<td>Interactive UI / SQL clients (Tableau, DBeaver) that only know Basic auth. PBKDF2-hashed passwords.</td>
+<td><code>authorization: Basic base64(user:pass)</code></td>
+</tr>
+<tr>
+<td><strong>JWT Bearer Token</strong></td>
+<td>Short-lived sessions (default 15 min). Issued by <code>POST /admin/auth/login</code>. Used by the Admin UI and Java SDK.</td>
+<td><code>authorization: Bearer &lt;jwt&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Access Keys</strong> (<code>AKIA…</code>)</td>
+<td>Long-lived service-account credentials with separate <code>accessKeyId</code> + <code>secretAccessKey</code>. Issued via <code>POST /admin/iam/keys</code>.</td>
+<td><code>authorization: AccessKey AKIA…:&lt;secret&gt;</code></td>
+</tr>
+<tr>
+<td><strong>STS Temporary Credentials</strong> (<code>ASIA…</code>)</td>
+<td>Short-lived AKIA-style credentials with configurable expiry — used by transient workloads (CI runners, ETL jobs).</td>
+<td>Same as Access Keys, prefix differs.</td>
+</tr>
+<tr>
+<td><strong>Federated identity</strong> (SSO)</td>
+<td>An account that lives in your identity provider rather than here — OIDC, SAML 2.0, or LDAP / Active Directory. Exchanged for a bearer token at <code>POST /v1/api/auth/sso</code>, or obtained through a browser redirect in the console.</td>
+<td>Same as JWT Bearer Token. See <a href="../sso/">Single Sign-On</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The MCP server and the SDK accept whichever credential is supplied via <code>ONTUL_USER_TOKEN</code>. Whatever IAM policies attach to that credential apply automatically — there is no separate authorization layer to configure on the client.</p>
+<h3 id="default-admin-and-password-rotation">Default admin and password rotation</h3>
+<p>The cluster is bootstrapped with a default <code>admin</code> user. When the master starts with the literal password <code>admin</code> (the out-of-the-box value), the user is flagged <code>requirePasswordChange=true</code> and <strong>every privileged REST and Flight SQL endpoint returns 403 until the password is rotated</strong>. This gate applies only to:</p>
+<ol>
+<li>The default admin (until first rotation), and</li>
+<li>Any user whose password was just reset by an administrator via the local admin-socket recovery channel.</li>
+</ol>
+<p>Users created normally with <code>POST /admin/iam/users</code> start with <code>requirePasswordChange=false</code> and can call the REST / Flight SQL APIs immediately. The flag never applies to access keys — those carry their own random secret and don't need rotation before use.</p>
+<h2 id="users-and-groups">Users and Groups</h2>
+<p>Users carry an opaque id, a hashed password, group memberships, access keys, and an optional <strong>attribute map</strong> that backs templated row filters and column masks (<code>${user.attr.tenant_id}</code>). Groups exist purely as a policy-attachment vehicle: a policy attached to a group applies to every member, and a user can belong to any number of groups.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create user</td>
+<td><code>POST /admin/iam/users</code> <code>{username, password, groups?, policyNames?, attributes?}</code></td>
+</tr>
+<tr>
+<td>List users</td>
+<td><code>GET  /admin/iam/users</code></td>
+</tr>
+<tr>
+<td>Delete user</td>
+<td><code>DELETE /admin/iam/users/{username}</code></td>
+</tr>
+<tr>
+<td>Add to group</td>
+<td><code>POST /admin/iam/add-user-to-group</code> <code>{username, groupName}</code></td>
+</tr>
+<tr>
+<td>Create group</td>
+<td><code>POST /admin/iam/groups</code> <code>{groupName, policyNames?}</code></td>
+</tr>
+<tr>
+<td>Issue access key</td>
+<td><code>POST /admin/iam/keys</code> <code>{username, expiresAt?}</code></td>
+</tr>
+<tr>
+<td>Revoke access key</td>
+<td><code>DELETE /admin/iam/users/{username}/keys/{accessKeyId}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Any user may issue and revoke their own access keys (a non-administrator who leaves out <code>username</code> gets a
+key for themselves); issuing or revoking another user's key needs <code>AdministratorAccess</code> (<code>403</code> otherwise).
+Every other change on this list is administrator-only.</p>
+<p>Creating a group can attach its policies in the same call, and creating a user can place it in groups,
+attach policies directly and set its attributes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;http://&lt;master&gt;:8080/admin/iam/groups&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;groupName&quot;: &quot;analysts&quot;, &quot;policyNames&quot;: [&quot;ReadSales&quot;]}&#39;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># 201 {&quot;status&quot;:&quot;ok&quot;,&quot;groupName&quot;:&quot;analysts&quot;,&quot;policyNames&quot;:[&quot;ReadSales&quot;]}</span>
+</code></pre></div>
+<p>Everything named is checked <strong>before</strong> anything is stored: an unknown policy or group answers <code>400</code> with the
+reason (<code>Policy not found: ReadSalez</code>, <code>Group not found: x</code>) and <strong>no group / user is created</strong>. A field the
+endpoint does not act on is refused rather than ignored (<code>unknown field 'members' (accepted: groupName,
+policyNames)</code>), and a missing required field answers <code>400</code> naming it (<code>groupName is required</code>, <code>username is
+required</code>, <code>password is required</code>). Earlier releases answered <code>201</code> for a group created with <code>policyNames</code>
+while dropping the policies.</p>
+<p>In the Admin UI each group row has an <strong>Attach Policy</strong> button (administrators only) next to the delete
+button; expanding the row still shows the attached policies with their detach buttons and <em>Attach Custom</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Field-name aliases</p>
+<p><code>POST /admin/auth/login</code> accepts the user identifier as either <code>username</code> or <code>user</code>, and <code>POST /admin/iam/keys</code>, <code>POST /admin/iam/users</code>, <code>add-user-to-group</code> and <code>remove-user-from-group</code> accept either <code>username</code> or <code>userId</code>. The canonical field is <code>username</code>; the aliases exist so clients and SDKs that use a different field name interoperate without a mapping layer.</p>
+</div>
+<h2 id="policy-based-access-control">Policy-Based Access Control</h2>
+<p>Ontul uses AWS-style JSON policies to manage permissions. Actions live in the <code>data:</code> namespace (table reads, DML, admin verbs), the <code>UDF:</code> namespace, and the <code>ontology:</code> namespace (governed write-backs and certification); table resources are addressed as <code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code> and accept wildcards.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SalesReadWrite&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:Insert&quot;</span><span class="p">],</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:ice.sales.*&quot;</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HideSalarySsn&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Deny&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:ice.hr.salaries&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="nt">&quot;Columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;salary&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;ssn&quot;</span><span class="p">]</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Action verbs in <code>data:</code> namespace</strong> — runtime SQL: <code>data:Select</code>, <code>data:Insert</code>, <code>data:Update</code>, <code>data:Delete</code> <code>data:Merge</code>. Catalog DDL: <code>data:CreateTable</code>, <code>data:DropTable</code>, <code>data:AlterTable</code>, <code>data:CreateSchema</code>, <code>data:DropSchema</code>, <code>data:CreateView</code>, <code>data:DropView</code> (legacy aliases still accepted, see the table below). Operational: <code>data:KillJob</code>, <code>data:CancelQuery</code>. The metadata-only <code>data:SelectTable</code> verb gates discovery surfaces (semantic views, object types, retrievers: listing and fetching their definitions) — distinct from the runtime <code>data:Select</code> that gates actual scans. A <code>data:Select</code> grant on a name also makes it discoverable, so a user who may read a table sees the views and object types built on it; reading table data (including Lance blobs) always needs <code>data:Select</code>. Catalog / schema / table listings, <code>DESCRIBE</code>, <code>EXPLAIN</code> and lineage follow <code>data:Select</code> (see <a href="../bi-integration/">BI integration</a>).</li>
+<li><strong>UDF actions</strong> stay in the <code>UDF:</code> namespace — see <a href="#udf-permissions">UDF Permissions</a>.</li>
+<li><strong>Ontology actions</strong> live in the <code>ontology:</code> namespace and gate the <a href="../ontology/">ontology</a> surface: <code>ontology:InvokeAction</code> (perform a governed write-back), <code>ontology:InvokeWorkflow</code> (run a multi-step Saga), <code>ontology:Certify</code> (sign off on a definition). Administrators are always allowed; for everyone else these are deny-by-default like any other action.</li>
+<li><strong>Server-side S3 reads, writes and remote functions</strong> — <code>data:ReadS3</code> on <code>data:s3:&lt;bucket&gt;/&lt;key&gt;</code> gates <code>read_s3('&lt;s3 path&gt;', ...)</code> (the master reads where the caller names, with inline keys, a stored connection's or its own credentials); <code>data:UploadS3</code> on the same resource gates the Flight <code>UPLOAD_S3</code> action and the <code>WRITE_S3 '&lt;s3 path&gt;' ...</code> statement (the master writes where the caller names); <code>data:MapExecute</code> on <code>data:compute:map</code> / <code>data:compute:py-map</code> gates the Flight <code>MAP_EXECUTE</code> / <code>PY_MAP_EXECUTE</code> actions (the caller's function runs on every worker); the Flight <code>CancelQuery</code> action needs <code>data:CancelQuery</code> on <code>data:query:&lt;id&gt;</code>, like <code>POST /admin/query/cancel</code>. All deny by default; administrators pass.</li>
+<li><strong>Resources</strong>: <code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code>, <code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code>, <code>data:job:*</code>, <code>data:query:*</code>, <code>data:s3:&lt;bucket&gt;/&lt;key&gt;</code>, <code>data:compute:map</code>, <code>udf:&lt;name&gt;</code>. Wildcards <code>*</code> and <code>?</code> are supported. There is no <code>data:catalog:</code> resource: a whole catalog is <code>data:table:&lt;catalog&gt;.*.*</code> plus <code>data:schema:&lt;catalog&gt;.*</code>. <strong>Semantic-layer and ontology objects are addressed by their BARE fully-qualified name</strong> — <code>semantic.rag.*</code>, <code>ontology.sales.*</code> — <em>not</em> prefixed with <code>data:table:</code>. A policy written as <code>data:table:ontology.sales.*</code> never matches, which reads like "IAM is broken" rather than "the pattern did not match".</li>
+<li><strong>Attachment</strong>: policies attach to users (direct) or groups (via group membership).</li>
+<li><strong>Deny rules take precedence</strong> over allow rules.</li>
+<li><strong>Deny-by-default</strong>: no matching policies means access is denied.</li>
+</ul>
+<h3 id="query-time-enforcement-reads-and-writes">Query-time enforcement (reads <strong>and</strong> writes)</h3>
+<p>Authorization runs inside the query engine on <strong>every</strong> statement, on <strong>every</strong> interface (Arrow Flight SQL, the REST <code>POST /v1/api/sql</code>, the admin <code>POST /admin/query/execute</code>, and the MCP server) — clients cannot bypass it. The check is <strong>fail-closed</strong>: a user with no effective policy, an explicit <code>Deny</code>, or no matching statement (abstain) is rejected before any data is read or written. Administrators carry a <code>"*"</code> resource policy and always pass.</p>
+<p>Both the tables a query <strong>reads</strong> and the table it <strong>writes</strong> are authorized, each against the action that matches the operation:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Authorized resource(s)</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT … FROM t</code></td>
+<td>every scanned source <code>t</code></td>
+<td><code>data:Select</code></td>
+</tr>
+<tr>
+<td><code>INSERT INTO t SELECT … FROM s</code></td>
+<td>source <code>s</code></td>
+<td><code>data:Select</code></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>target <code>t</code></strong></td>
+<td><code>data:Insert</code></td>
+</tr>
+<tr>
+<td><code>CREATE TABLE t AS SELECT … FROM s</code></td>
+<td>source <code>s</code></td>
+<td><code>data:Select</code></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>target <code>t</code></strong></td>
+<td><code>data:Insert</code></td>
+</tr>
+<tr>
+<td><code>MERGE INTO t …</code></td>
+<td><strong>target <code>t</code></strong></td>
+<td><code>data:Insert</code></td>
+</tr>
+<tr>
+<td><code>UPDATE t SET …</code></td>
+<td><strong>target <code>t</code></strong></td>
+<td><code>data:Update</code></td>
+</tr>
+<tr>
+<td><code>DELETE FROM t …</code></td>
+<td><strong>target <code>t</code></strong></td>
+<td><code>data:Delete</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catalog DDL is authorized too.</strong> <code>CREATE SCHEMA</code>, <code>DROP SCHEMA</code>, <code>DROP TABLE</code>, <code>DROP VIEW</code>, <code>CREATE VIEW</code>,
+<code>ALTER TABLE</code>, <code>OPTIMIZE</code>, <code>VACUUM</code> and the other maintenance statements need <code>data:CreateTable</code>,
+<code>data:DropTable</code> or <code>data:AlterTable</code> on the schema (<code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code>) or table resource —
+see the <a href="../iam-policy-templates/#action-namespace">action namespace</a>. A user with no matching policy is
+refused, like any other statement. Scheduled table maintenance runs as the internal principal <code>system</code>,
+which is not an IAM user and cannot be created as one.</p>
+<p>The write <strong>target</strong> is authorized in addition to the read sources: granting a user <code>data:Select</code> on a table does <strong>not</strong> let them <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> into it — a separate <code>data:Insert</code>/<code>data:Update</code>/<code>data:Delete</code> grant (or a wildcard such as <code>data:*</code>) on that table resource is required. So the <code>SalesReadWrite</code> example above (<code>["data:Select","data:Insert"]</code> on <code>data:table:ice.sales.*</code>) permits both reading and inserting across the <code>ice.sales</code> schema, while a read-only policy that lists only <code>data:Select</code> blocks every write to those tables.</p>
+<p>The engine authorization is the enforcement point the <a href="../../">chango Trino / Spark / Flink authz plugins</a> also call over REST — so the same policy governs a table whether it is touched by an external engine or by an Ontul SQL statement.</p>
+<h3 id="canonical-actions-and-resources">Canonical actions and resources</h3>
+<p>What each operation is authorized as — the exact <code>(action, resource)</code> pair the engine evaluates. The same table is
+in the Admin UI policy editor (<strong>Action &amp; resource reference</strong>), and a denial names the pair it checked, e.g.
+<code>Access denied: no matching policy for user 'wf-runner' to data:CreateSchema on 'data:schema:iceberg.wf'</code>: grant
+exactly that.</p>
+<p>Action names follow the SQL statement — the same names the chango Trino gateway sends to
+<code>/v1/api/authz/check</code>. Where Ontul used another name before, that name is a <strong>legacy alias</strong>: an Allow of it still
+grants the statement, and a Deny of either the action or its legacy alias denies it, so existing policies keep
+working and an existing Deny cannot be stepped around by the rename.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Action</th>
+<th>Resource</th>
+<th>Legacy alias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code>, <code>EXPLAIN</code>, <code>DESCRIBE</code>, <code>SHOW …</code> (listings are filtered)</td>
+<td><code>data:Select</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>INSERT INTO</code> an existing table</td>
+<td><code>data:Insert</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CREATE TABLE</code></td>
+<td><code>data:CreateTable</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td><code>data:Insert</code></td>
+</tr>
+<tr>
+<td><code>CREATE TABLE … AS SELECT</code> — filling the new table is part of creating it (no separate <code>data:Insert</code>), plus <code>data:Select</code> on every source table</td>
+<td><code>data:CreateTable</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td><code>data:Insert</code></td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td><code>data:Update</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DELETE FROM</code></td>
+<td><code>data:Delete</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MERGE INTO</code></td>
+<td><code>data:Merge</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td><code>data:Insert</code> (+ <code>data:Delete</code> with <code>WHEN MATCHED THEN DELETE</code>)</td>
+</tr>
+<tr>
+<td><code>CREATE SCHEMA</code> / <code>NAMESPACE</code> / <code>DATABASE</code></td>
+<td><code>data:CreateSchema</code></td>
+<td><code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code></td>
+<td><code>data:CreateTable</code></td>
+</tr>
+<tr>
+<td><code>DROP SCHEMA</code></td>
+<td><code>data:DropSchema</code></td>
+<td><code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code></td>
+<td><code>data:DropTable</code></td>
+</tr>
+<tr>
+<td><code>CREATE [MATERIALIZED] VIEW</code></td>
+<td><code>data:CreateView</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;view&gt;</code></td>
+<td><code>data:CreateTable</code></td>
+</tr>
+<tr>
+<td><code>DROP VIEW</code> / <code>DROP MATERIALIZED VIEW</code></td>
+<td><code>data:DropView</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;view&gt;</code></td>
+<td><code>data:DropTable</code></td>
+</tr>
+<tr>
+<td><code>REFRESH MATERIALIZED VIEW</code></td>
+<td><code>data:Insert</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;view&gt;</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DROP TABLE</code></td>
+<td><code>data:DropTable</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ALTER TABLE</code> / <code>VIEW</code>, <code>OPTIMIZE</code>, <code>VACUUM</code>, <code>EXPIRE SNAPSHOTS</code>, <code>REMOVE ORPHAN FILES</code>, <code>REWRITE MANIFESTS</code></td>
+<td><code>data:AlterTable</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CREATE INDEX</code> / <code>DROP INDEX … ON &lt;table&gt;</code>, <code>COMMENT ON TABLE</code> / <code>COLUMN</code></td>
+<td><code>data:AlterTable</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PUBLISH WAP</code> (a WAP branch appended to main)</td>
+<td><code>data:Insert</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>INSERT … SELECT</code>, subqueries of <code>UPDATE</code> / <code>DELETE</code> / <code>MERGE</code>: every table read</td>
+<td><code>data:Select</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>match()</code> / <code>vector_search()</code> (refused when column / row rules apply to the caller)</td>
+<td><code>data:Select</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> on a JDBC catalog (sent to the database): every other table it names</td>
+<td><code>data:Select</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>WRITE_S3</code>, Flight <code>UPLOAD_S3</code></td>
+<td><code>data:UploadS3</code></td>
+<td><code>data:s3:&lt;bucket&gt;/&lt;key&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>read_s3()</code> — whatever credentials it carries (inline keys, a <code>connectionId</code>, or the server's own default chain)</td>
+<td><code>data:ReadS3</code></td>
+<td><code>data:s3:&lt;bucket&gt;/&lt;key&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Flight <code>MAP_EXECUTE</code> / <code>PY_MAP_EXECUTE</code></td>
+<td><code>data:MapExecute</code></td>
+<td><code>data:compute:map</code> / <code>data:compute:py-map</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Cancel a query (SQL page, Flight <code>CancelQuery</code>)</td>
+<td><code>data:CancelQuery</code></td>
+<td><code>data:query:*</code> (Flight: <code>data:query:&lt;id&gt;</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Kill a job (the job's owner needs nothing on <code>/v1/api</code>)</td>
+<td><code>data:KillJob</code></td>
+<td><code>data:job:*</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Streaming flow: source table / sink table (+ <code>data:Update</code>, <code>data:Delete</code> for CDC / upsert)</td>
+<td><code>data:Select</code> / <code>data:Insert</code></td>
+<td><code>data:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Semantic views, retrievers, object types: list / get / invoke</td>
+<td><code>data:SelectTable</code></td>
+<td><code>&lt;catalog&gt;.&lt;schema&gt;.&lt;name&gt;</code> (no prefix)</td>
+<td></td>
+</tr>
+<tr>
+<td>UDF in a query / register / drop (<code>GLOBAL</code> scope: <code>_GLOBAL</code>)</td>
+<td><code>UDF:EXECUTE</code> / <code>UDF:CREATE</code> / <code>UDF:DROP</code></td>
+<td><code>udf:&lt;name&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ai_verdict()</code> / <code>ai_verdict_one()</code></td>
+<td><code>AI:DECIDE</code></td>
+<td><code>connection:&lt;connectionId&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CALL</code> an action / workflow / operation</td>
+<td><code>ontology:InvokeAction</code> / <code>InvokeWorkflow</code> / <code>InvokeOperation</code></td>
+<td><code>&lt;catalog&gt;.&lt;schema&gt;.&lt;action&gt;</code> (operation: <code>operation:&lt;catalog&gt;:&lt;op&gt;</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Certify an ontology object</td>
+<td><code>ontology:Certify</code></td>
+<td><code>ontology.&lt;schema&gt;.&lt;name&gt;</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Migrating to the statement names</p>
+<p>Nothing has to change for existing policies: <code>data:CreateTable</code> on <code>data:schema:…</code> still allows <code>CREATE SCHEMA</code>,
+<code>data:Insert</code> still allows <code>CREATE TABLE</code> / CTAS and (with <code>data:Delete</code> for <code>WHEN MATCHED THEN DELETE</code>)
+<code>MERGE</code>, and a Deny written with the old name still denies. Saving a policy with <code>data:CreateTable</code> /
+<code>data:DropTable</code> on a <code>data:schema:</code> resource is answered with a note naming <code>data:CreateSchema</code> /
+<code>data:DropSchema</code>. To migrate, replace the legacy name with the action in the table (or add it next to the
+legacy one); the policy templates already use the new names. <code>/v1/api/authz/check</code> answers with the same
+rules, and a <code>data:CreateSchema</code> / <code>data:DropSchema</code> check on the gateway's <code>data:table:&lt;catalog&gt;.&lt;schema&gt;</code>
+spelling is also answered by a <code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code> grant.</p>
+</div>
+<p>How matching works:</p>
+<ul>
+<li>Case-insensitive. <code>*</code> matches any characters (including <code>.</code> and <code>:</code>), <code>?</code> exactly one. <code>"*"</code> alone matches everything.</li>
+<li>There is <strong>no hierarchy</strong>: <code>data:table:iceberg.wf.*</code> does not cover <code>data:schema:iceberg.wf</code>. A role that creates its
+  own schema needs a <code>data:schema:</code> statement as well — see the <strong>ETL Schema Owner (one schema)</strong> template below.</li>
+<li>Names are checked as the engine resolves them, not as written: quotes are removed and case is ignored, so
+  <code>"ICEBERG"."NS"."T"</code> meets a statement on <code>data:table:iceberg.ns.t</code>. A <code>SELECT</code> must name <code>catalog.schema.table</code>
+  (Ontul has no default catalog or schema; <code>SELECT * FROM t</code> fails to plan). In DDL / DML a two-part <code>catalog.table</code>
+  is <code>catalog.default.table</code> — what the statement acts on — and is checked as that.</li>
+<li>A statement whose target cannot be read from it (e.g. <code>COMMENT ON SCHEMA …</code>), and a JDBC-catalog <code>INSERT</code> /
+  <code>UPDATE</code> / <code>DELETE</code> that holds more than one statement or names a table not written as
+  <code>catalog.schema.table</code> of that catalog, is refused for anyone but an administrator.</li>
+<li>S3 resources are <code>data:s3:&lt;bucket&gt;/&lt;key&gt;</code> without the scheme; <code>data:s3:bucket/team/*</code> grants everything under
+  <code>team/</code>. A path that is not <code>s3://</code> / <code>s3a://</code>, or that has a <code>.</code> / <code>..</code> segment, is refused whatever the policy says
+  (Hadoop would have normalized <code>team/../secret</code> to <code>secret</code>).</li>
+<li>Administration routes (users, groups, policies, catalogs, connections, KMS, backup, …) are not governed by actions:
+  they need the built-in <code>AdministratorAccess</code> policy.</li>
+</ul>
+<p>A grant for an ETL role that owns one schema (create it, create / load / change / drop its tables, nothing else):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EtlSchema&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;data:CreateSchema&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:DropSchema&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:schema:iceberg.etl&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EtlTables&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:Insert&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:Update&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:Delete&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:Merge&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:CreateTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:DropTable&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">                 </span><span class="s2">&quot;data:AlterTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:CreateView&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;data:DropView&quot;</span><span class="p">],</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:iceberg.etl.*&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="validation-and-warnings">Validation and warnings</h3>
+<p>Every create and update checks the document the way the evaluator will read it. A document it cannot read as
+written is <strong>refused with <code>400</code></strong> and a message naming the statement and field:</p>
+<ul>
+<li><code>Statement</code> must be a non-empty array; only <code>Sid</code>, <code>Effect</code>, <code>Action</code>, <code>Resource</code>, <code>Columns</code>, <code>Condition</code> and
+  <code>MaskedColumns</code> are allowed in a statement (an AWS-style <code>NotAction</code> would otherwise be silently ignored).</li>
+<li><code>Effect</code> must be <code>Allow</code>, <code>Deny</code> or <code>Mask</code>; <code>Action</code> and <code>Resource</code> are a string or a non-empty list of strings
+  without spaces; a <code>Mask</code> statement needs <code>MaskedColumns</code>, and every mask expression must parse.</li>
+</ul>
+<p>Vocabulary is <strong>warned about, not refused</strong>: the document is stored and the answer carries <code>"warnings": [...]</code>,
+which the Admin UI shows after Save. A warning is given when</p>
+<ul>
+<li>an action in a namespace Ontul owns (<code>data:</code>, <code>UDF:</code>, <code>AI:</code>, <code>ontology:</code>) is not one Ontul's engine checks —
+  with what it checks instead, and that no engine integration sends it either, e.g. <code>Statement 2:
+  'data:CreateNamespace' is not an action Ontul checks — CREATE SCHEMA / NAMESPACE / DATABASE is authorized as
+  data:CreateSchema on data:schema:&lt;catalog&gt;.&lt;schema&gt;. No engine integration sends this either — it has no effect and
+  can be removed. ...</code>. <code>data:ShowSchemas</code>, <code>data:ShowTables</code>, <code>data:ShowCatalogs</code> and <code>data:Describe</code> are such
+  names: listings and DESCRIBE are authorized as <code>data:Select</code>;</li>
+<li>a name only the engine integrations send — a note, not a problem: the gateway's schema form
+  <code>data:CreateSchema</code> / <code>data:DropSchema</code> on <code>data:table:&lt;catalog&gt;.&lt;schema&gt;</code> answers <code>... is not checked by Ontul's
+  own SQL (it checks data:CreateSchema on data:schema:...); it is sent by the Trino/Spark/Flink gateway integration —
+  keep it if you use those</code>;</li>
+<li>a legacy name is used — a note, not a problem: <code>Statement 1: data:CreateTable on 'data:schema:iceberg.wf' is the
+  legacy alias of data:CreateSchema (still accepted; data:CreateSchema is the name to use)</code>;</li>
+<li>a <code>data:</code> resource is not a form Ontul checks (<code>data:catalog:…</code>, <code>data:tables:…</code>);</li>
+<li>none of a statement's resources has the form its action is checked on, e.g. <code>data:Insert</code> on
+  <code>data:schema:iceberg.etl</code> or <code>data:Select</code> on <code>data:schema:…</code> (<code>data:Select</code> is checked on <code>data:table:…</code>), so the
+  statement never applies — "it has no effect and can be removed".</li>
+</ul>
+<p>The console's action reference (policy editor and Policies tab) is served by the server
+(<code>GET /admin/iam/policy-reference</code>) from the same vocabulary these warnings use.</p>
+<p>These are warnings rather than errors because the same policies answer external engines (next section), which
+may use names of their own.</p>
+<h3 id="external-engines">External engines</h3>
+<p>Trino, Spark and Flink (chango) ask Ontul through <code>POST /v1/api/authz/check</code> / <code>check-batch</code> with the action and
+resource <strong>they</strong> build. The chango Trino gateway uses the names in the table above (<code>data:CreateSchema</code>,
+<code>data:DropSchema</code>, <code>data:Merge</code>, <code>data:CreateView</code>, <code>data:DropView</code>, <code>data:CreateTable</code>, …), so one policy governs a
+statement in Ontul SQL and from Trino alike. The check applies the same legacy aliases (a <code>data:Merge</code> check from an
+engine, which cannot tell whether the MERGE deletes rows, takes the legacy <code>data:Insert</code> only together with
+<code>data:Delete</code>). The gateway names a schema <code>data:table:&lt;catalog&gt;.&lt;schema&gt;</code>; for <code>data:CreateSchema</code> /
+<code>data:DropSchema</code> on such a two-part name the check also asks <code>data:schema:&lt;catalog&gt;.&lt;schema&gt;</code> — an Allow on either
+allows, a Deny on either denies.</p>
+<h3 id="why-was-i-denied">Why was I denied?</h3>
+<p>A denial names the exact action and resource that was checked. When the caller's <strong>own</strong> policies hold a near
+miss, the message adds a hint (only the caller's own Allow statements are looked at):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Access denied: no matching policy for user &#39;wf-runner&#39; to data:CreateSchema on &#39;data:schema:iceberg.wf&#39;.
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  Hint: your policy grants data:CreateNamespace on &#39;data:schema:iceberg.wf&#39;, which Ontul does not check —
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  CREATE SCHEMA / NAMESPACE / DATABASE is authorized as data:CreateSchema on data:schema:&lt;catalog&gt;.&lt;schema&gt;
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Access denied: no matching policy for user &#39;etl&#39; to data:Insert on &#39;data:table:iceberg.wf.t&#39;.
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  Hint: your policies grant data:Insert only on &#39;data:table:iceberg.etl.*&#39;
+</code></pre></div>
+<p>No hint means nothing in the caller's policies comes close: the grant is simply missing.</p>
+<h3 id="creating-updating-and-deleting-policies">Creating, updating and deleting policies</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create policy</td>
+<td><code>POST   /admin/iam/policies</code> <code>{name, document, ifNotExists}</code></td>
+</tr>
+<tr>
+<td>Update policy (keeps attachments)</td>
+<td><code>PUT    /admin/iam/policies/{name}</code> <code>{document}</code></td>
+</tr>
+<tr>
+<td>List policies</td>
+<td><code>GET    /admin/iam/policies</code></td>
+</tr>
+<tr>
+<td>Delete policy</td>
+<td><code>DELETE /admin/iam/policies/{name}[?detach=true]</code></td>
+</tr>
+<tr>
+<td>Attach policy to group</td>
+<td><code>POST   /admin/iam/attach-group-policy</code> <code>{groupName, policyName}</code></td>
+</tr>
+<tr>
+<td>Detach policy from group</td>
+<td><code>POST   /admin/iam/detach-group-policy</code> <code>{groupName, policyName}</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of them are administrator-only, handled by the leader (a follower forwards the request), replicated to every
+master, and recorded in the audit log (<code>iam:CreatePolicy</code> / <code>iam:UpdatePolicy</code> / <code>iam:DeletePolicy</code> on
+<code>iam:policy:&lt;name&gt;</code>).</p>
+<p><strong>Update in place.</strong> <code>PUT /admin/iam/policies/{name}</code> replaces the document and keeps the name and <strong>every group and
+user attachment</strong>, so fixing a policy reaches its members on their next request — no re-attaching, no new token.
+<code>404</code> if there is no such policy, <code>400</code> for an invalid document, <code>403</code> for the built-in <code>AdministratorAccess</code>. The
+answer lists where the policy is attached:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="nv">$ADMIN_URL</span>/admin/iam/policies/wf-runner-policy<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;document&quot;: { … corrected document … }}&#39;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># 200 {&quot;status&quot;:&quot;ok&quot;,&quot;policyName&quot;:&quot;wf-runner-policy&quot;,&quot;attachedGroups&quot;:[&quot;wf-runners&quot;],&quot;attachedUsers&quot;:[]}</span>
+</code></pre></div>
+<p>Do not delete and re-create a policy to change it: a re-created policy is attached to nothing.</p>
+<p><strong>Create.</strong> With <code>"ifNotExists": true</code> (what the Admin UI sends) an existing name is refused with
+<code>409 Policy 'x' already exists; update it with PUT /admin/iam/policies/x (or Edit in the console), which keeps its
+group and user attachments</code>. Without it, <code>POST</code> still replaces the document of an existing policy (attachments are
+kept), as it always has, for scripts that rely on it; use <code>PUT</code> for updates.</p>
+<p><strong>Delete.</strong> A policy still attached to a group or user is <strong>refused</strong> with <code>409</code>, naming them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Policy &#39;wf-runner-policy&#39; is attached to group(s) wf-runners; detach it first, or delete with ?detach=true to detach it from all of them. ...&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w"> </span><span class="nt">&quot;attachedGroups&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;wf-runners&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;attachedUsers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span>
+</code></pre></div>
+<p>Deleting an attached policy changes what every member may do at once — and widens it when the policy holds a
+<code>Deny</code> — so it is never done silently: detach it first, or send <code>DELETE …?detach=true</code> to detach it from all of
+them and delete it in one step (the answer lists <code>detachedGroups</code> / <code>detachedUsers</code>). The Admin UI's <strong>Delete</strong>
+shows the groups and users it is attached to and sends <code>detach=true</code> only after you confirm. The built-in
+<code>AdministratorAccess</code> policy cannot be changed or deleted (<code>403</code>).</p>
+<p>In the Admin UI each policy card shows where it is attached and has <strong>Edit</strong> and <strong>Delete</strong>; <strong>Edit</strong> opens the
+policy editor with the document loaded and says "Attached to: … — saving keeps these attachments". The built-in
+policy is marked <em>Built-in · read-only</em>. <code>GET /admin/iam/users</code> lists each user's directly attached policies in
+<code>policyNames</code>.</p>
+<h3 id="certification-without-admin-rights">Certification without admin rights</h3>
+<p>Certifying an ontology or semantic-layer definition is an <strong>ownership</strong> decision, not an editing
+one, so it has its own action. That lets a domain owner sign off on their own subtree without
+being made an administrator — and, equally, lets someone edit definitions without being able to
+bless their own work:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CertifySalesOntology&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontology:Certify&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontology.sales.*&quot;</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="p">}]</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">}</span>
+</code></pre></div>
+<p>With this attached, the user may call <code>POST /api/v1/object-types/{fqn}/certify</code> (and
+<code>/decertify</code>) for anything under <code>ontology.sales</code>, and the recorded <code>certifiedBy</code> is <strong>their</strong> id.
+Without it the call is refused with <code>403</code> even if they can otherwise read the object. Every
+certify / decertify / refusal is written to the <a href="../audit-log/">Audit Log</a>.</p>
+<h2 id="column-level-security">Column-Level Security</h2>
+<p>Ontul supports two distinct column-level controls. Both apply server-side inside the query plan; clients cannot bypass them.</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Effect</th>
+<th>Output schema</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Column Deny</strong></td>
+<td>Column is dropped from the SCAN output.</td>
+<td>Column disappears from result.</td>
+<td>The column should be inaccessible — analytics on the field aren't allowed at all.</td>
+</tr>
+<tr>
+<td><strong>Column Mask</strong></td>
+<td>Column value is replaced by a SQL expression.</td>
+<td>Column name and type preserved.</td>
+<td>The column structure stays useful (joins, group-by) but the raw value must not reach the caller — phone numbers, SSNs, salaries, emails.</td>
+</tr>
+</tbody>
+</table>
+<p>Precedence on conflict: <strong>Deny &gt; Mask &gt; Allow</strong>. A column listed in both a Deny and a Mask statement disappears entirely; the mask never fires.</p>
+<h3 id="column-deny">Column Deny</h3>
+<p>Denied columns vanish from the SCAN output via an injected <code>PROJECT</code> node. A <code>SELECT *</code> from a user with <code>Columns: ["ssn"]</code> in a Deny statement gets every column except <code>ssn</code>. An explicit <code>SELECT ssn FROM ...</code> planned by Calcite earlier in the pipeline will fail at validation; the deny mechanism is designed for the <code>SELECT *</code> and "show me everything" patterns that BI tools emit.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HideSsnFromAnalysts&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Deny&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:hr.core.employees&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">&quot;Columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ssn&quot;</span><span class="p">]</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="column-masking">Column Masking</h3>
+<p>Mask statements replace each named column's value with a SQL expression evaluated at the worker. The output column keeps its original name and Arrow type — downstream operations (<code>WHERE</code>, joins, aggregations) work, just on the masked values.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MaskHrPii&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mask&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:hr.core.employees&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nt">&quot;MaskedColumns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">&quot;phone&quot;</span><span class="p">:</span><span class="w">  </span><span class="s2">&quot;&#39;***-***-XXXX&#39;&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="nt">&quot;email&quot;</span><span class="p">:</span><span class="w">  </span><span class="s2">&quot;MD5(email)&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="nt">&quot;salary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ROUND(salary, -3)&quot;</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>Examples of what each pattern yields:</p>
+<table>
+<thead>
+<tr>
+<th>Mask expression</th>
+<th>Behavior</th>
+<th>Example output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'REDACTED'</code></td>
+<td>Literal — every row gets the constant. Cheapest, no leakage.</td>
+<td><code>REDACTED</code></td>
+</tr>
+<tr>
+<td><code>MD5(email)</code></td>
+<td>Stable hash — same input → same output, so joins and grouping still discriminate users.</td>
+<td><code>5d41402abc4b2a76…</code></td>
+</tr>
+<tr>
+<td><code>ROUND(salary, -3)</code></td>
+<td>Numeric bucketing — preserves order-of-magnitude utility for analytics while hiding exact value.</td>
+<td><code>75000</code></td>
+</tr>
+<tr>
+<td><code>'XXX-XXX-' \|\| RIGHT(phone, 4)</code></td>
+<td>Partial reveal — last 4 digits visible. <span style="color:#a06000">Requires worker support for the function — see "Limitations" below.</span></td>
+<td><code>XXX-XXX-1234</code></td>
+</tr>
+<tr>
+<td><code>CASE WHEN '${user.attr.role}' = 'compliance' THEN ssn ELSE '***-**-XXXX' END</code></td>
+<td>Conditional unmask — compliance users see raw, others see masked.</td>
+<td><code>***-**-XXXX</code> (most users), real value (compliance)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="how-a-mask-query-looks">How a mask query looks</h4>
+<p>A user in <code>analyst-group</code> running:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">phone</span><span class="p">,</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">core</span><span class="p">.</span><span class="n">employees</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">department</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Engineering&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p>receives the rewritten plan (conceptually):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">       </span><span class="s1">&#39;***-***-XXXX&#39;</span><span class="w">      </span><span class="k">AS</span><span class="w"> </span><span class="n">phone</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="n">salary</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">salary</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">hr</span><span class="p">.</span><span class="n">core</span><span class="p">.</span><span class="n">employees</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">department</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Engineering&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p>Same query as an admin (no policies apply) returns the raw <code>name</code>, <code>phone</code>, and <code>salary</code>.</p>
+<h4 id="user-context-templating">User-context templating</h4>
+<p>The mask expression supports the same templating tokens as the <a href="../semantic-layer/#mandatory-filters-with-user-context-templating">semantic layer's mandatory filters</a> — <code>${user.id}</code>, <code>${user.roles}</code>, <code>${user.attr.&lt;key&gt;}</code>. The substitution happens after policy load and before SQL parsing, so a single policy can implement role-aware unmasking without one statement per role:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ConditionalSsnMask&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mask&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:hr.core.employees&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="nt">&quot;MaskedColumns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">&quot;ssn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CASE WHEN ${user.id} = &#39;compliance_admin&#39; THEN ssn ELSE &#39;***-**-&#39; || RIGHT(ssn, 4) END&quot;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>${user.id}</code> substitutes to a single-quoted SQL literal — <code>'compliance_admin'</code> — so write it bare, <strong>without</strong> wrapping it in your own quotes. The same convention applies to <code>${user.attr.&lt;key&gt;}</code>: bare in the expression, the resolver adds the quotes. Missing user attributes resolve to the empty string <code>''</code>. The substitution escapes embedded <code>'</code> in values — basic SQL-injection defence for a feature whose inputs come from admin DDL, not user prompts.</p>
+<h4 id="precedence-between-mask-statements">Precedence between Mask statements</h4>
+<p>When multiple Mask statements target the same column (e.g. two groups both attach masks to <code>ssn</code>), the <strong>lexicographically smallest <code>Sid</code> wins</strong> — deterministic across cluster restarts and snapshot replays. Attach order, group join order, and policy creation time are intentionally not part of the precedence calculation.</p>
+<h4 id="validation">Validation</h4>
+<p>Mask expressions are parse-checked at policy-attach time. <code>POST /admin/iam/policies</code> with a syntactically broken expression returns <code>400 Bad Request</code> with the parser's message:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ADMIN_URL</span>/admin/iam/policies<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s1">&#39;{</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s1">  &quot;name&quot;: &quot;Bad&quot;,</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s1">  &quot;document&quot;: {</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s1">    &quot;Version&quot;: &quot;2024-01-01&quot;,</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s1">    &quot;Statement&quot;: [</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="s1">      {</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="s1">        &quot;Sid&quot;: &quot;BadMask&quot;,</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="s1">        &quot;Effect&quot;: &quot;Mask&quot;,</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="s1">        &quot;Action&quot;: &quot;data:Select&quot;,</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="s1">        &quot;Resource&quot;: &quot;data:table:x&quot;,</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="s1">        &quot;MaskedColumns&quot;: { &quot;c&quot;: &quot;SUBSTR(&quot; }</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="s1">      }</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="s1">    ]</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="s1">  }</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="s1">}&#39;</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="o">{</span><span class="s2">&quot;error&quot;</span>:<span class="s2">&quot;Mask expression for column &#39;c&#39; fails to parse: SUBSTR(&quot;</span><span class="o">}</span>
+</code></pre></div>
+<p>At query time, the master plans each mask through Calcite against the actual table schema, so a syntactically-valid expression that references a non-existent column or uses an unsupported function fails at the per-table compile step. The failure is logged and the column falls through unmasked — never silently aborts the whole query — but the master log surfaces it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>WARN  QueryService - [&lt;queryId&gt;] IAM mask compile failed for
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>      data:table:hr.core.employees.salary — leaving raw:
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>      No match found for function signature ROUND(&lt;NUMERIC&gt;, &lt;NUMERIC&gt;)
+</code></pre></div>
+<p>Watch for that line after attaching a new mask policy; it's the only signal that an expression looks valid SQL but the planner doesn't understand it.</p>
+<h4 id="limitations">Limitations</h4>
+<ul>
+<li><strong>Worker expression-engine coverage is partial</strong>. The mask expression is compiled to Calcite's positional <code>$N</code> form on the master, then evaluated by the worker's expression engine. Reliable functions include numeric (<code>ROUND</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, comparisons), string concat (<code>||</code>, <code>CONCAT</code>), <code>UPPER</code>, <code>LOWER</code>, <code>MD5</code>, <code>CASE WHEN</code>, and literal substitutions. Less reliable: 3-argument <code>SUBSTRING</code> with named offsets, <code>SUBSTR</code> with negative indices, advanced regex. When in doubt, keep the mask simple (literal replacement or a single function call) and verify by running a query as a masked user.</li>
+<li><strong>Semantic-view columns</strong>. Masks attach to the underlying physical table, not the semantic view that wraps it. If you mask <code>hr.core.employees.salary</code>, a query that goes through <code>hr.curated.employee_summary</code> (a semantic view) still sees the masked value because the SCAN node it reads from has the mask applied.</li>
+<li><strong><code>SELECT *</code> is the common path</strong>. Mixed-cardinality writes (a user explicitly selecting a denied column) are still planned by Calcite before IAM runs, so they may fail at validation rather than silently dropping the column.</li>
+</ul>
+<h2 id="row-level-security">Row-Level Security</h2>
+<p>Apply WHERE-condition filters to restrict which rows a user can see. The condition is AND'd into the query's existing WHERE inside an injected FILTER node, evaluated at the SCAN layer — before any user predicate, before any mask.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ApacOnly&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:ice.sales.orders&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="nt">&quot;Condition&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;region = &#39;APAC&#39;&quot;</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>Condition</code> supports the <code>${user.userId}</code> substitution for per-user scoping. The semantic layer's mandatory filters use a richer token set (<code>${user.id}</code>, <code>${user.roles}</code>, <code>${user.attr.&lt;key&gt;}</code>) and are the recommended path for new policies — see <a href="../semantic-layer/#mandatory-filters-with-user-context-templating">Semantic Layer → Mandatory filters</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OwnRowsOnly&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:ice.app.user_events&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="nt">&quot;Condition&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;user_id = &#39;${user.userId}&#39;&quot;</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="p">}</span>
+</code></pre></div>
+<p>Multiple matching Allow statements with conditions are joined with <code>AND</code> — every applicable row filter applies. The combined predicate evaluates against the raw column values, before any column masks, so row filters on PII columns (e.g. "tenant_id = X") work even when those columns are masked in the projection.</p>
+<h2 id="udf-permissions">UDF Permissions</h2>
+<p>User-defined functions are first-class IAM resources. Five action verbs control the UDF lifecycle:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Required for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UDF:EXECUTE</code></td>
+<td>Calling a UDF in a query (planner enforces this against every UDF the query references)</td>
+</tr>
+<tr>
+<td><code>UDF:CREATE</code></td>
+<td>Registering a TEMPORARY or USER-scoped UDF</td>
+</tr>
+<tr>
+<td><code>UDF:DROP</code></td>
+<td>Dropping a USER-scoped UDF</td>
+</tr>
+<tr>
+<td><code>UDF:CREATE_GLOBAL</code></td>
+<td>Registering a GLOBAL UDF visible to all users</td>
+</tr>
+<tr>
+<td><code>UDF:DROP_GLOBAL</code></td>
+<td>Dropping a GLOBAL UDF</td>
+</tr>
+</tbody>
+</table>
+<p>UDF resources are addressed as <code>udf:&lt;name&gt;</code>, so policies can target an exact function or a wildcard family:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UDF:EXECUTE&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;udf:mask_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;udf:hash_*&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;udf:geohash&quot;</span><span class="p">]</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>The Admin UI policy editor ships with templates <em>UDF Execute Any</em>, <em>UDF Author</em>, <em>UDF Sandbox</em>, <em>UDF Deny Sensitive</em>, <em>UDF Global Admin</em>, and <em>UDF Global Read-Only</em>. See the <a href="../udf/">UDF feature page</a> and the <a href="../../use-cases/udf-tutorial/">UDF tutorial</a> for the full lifecycle.</p>
+<h2 id="decision-endpoint-permissions">Decision Endpoint Permissions</h2>
+<p><a href="../ai-verdict/"><code>ai_verdict()</code> / <code>ai_verdict_one()</code></a> call an external decision
+endpoint once per distinct state in every batch. That makes them the one SQL
+functions that spend money per row and send column text to a third party, so
+reading the table is not sufficient authorization — the endpoint is a resource
+of its own.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Resource</th>
+<th>Required for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI:DECIDE</code></td>
+<td><code>connection:&lt;id&gt;</code></td>
+<td>Evaluating <code>ai_verdict()</code> or <code>ai_verdict_one()</code> against that <code>DECIDE</code> connection</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">{</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CheapModelOnly&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AI:DECIDE&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;connection:jev-small&quot;</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NoVendorX&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Deny&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AI:DECIDE&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;connection:vendor-x&quot;</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="p">}</span>
+</code></pre></div>
+<p>Two controls follow from granting per endpoint rather than per function: an
+allow list for who may bill the expensive model, and a deny that expresses
+"nobody sends data to this vendor from SQL" without touching a single table
+grant. As everywhere else here, no matching statement is a denial — the check
+runs on the master, before any plan reaches a worker, and the error names both
+the action and the endpoint it refused.</p>
+<p>The Admin UI ships both shapes as policy templates — <strong>Decision Endpoint
+(ai_verdict)</strong> and <strong>Decision Endpoint (Allow One, Deny Another)</strong> — see
+<a href="../iam-policy-templates/#decision-endpoints-ai_verdict">IAM Policy Templates</a>.</p>
+<p>A <code>DECIDE</code> connection marked <code>external=true</code> additionally requires each call to
+pass <code>acknowledgeEgress</code>. That is not an IAM check and cannot be granted away:
+the state is an arbitrary SQL expression with no link to an object type's <code>pii</code>
+flags, so there is nothing for the engine to infer, and the acknowledgement
+records a human decision instead of pretending to a check. See
+<a href="../ai-verdict/#governance"><code>ai_verdict</code></a>.</p>
+<h2 id="semantic-layer-retriever-rbac">Semantic Layer &amp; Retriever RBAC</h2>
+<p>The <a href="../semantic-layer/">semantic layer</a> and <a href="../retrievers/">retrievers</a> gate access through the same IAM system, on two axes:</p>
+<ol>
+<li><strong>Discovery / visibility</strong> — the metadata-only <code>data:SelectTable</code> action on the object's fqn governs whether a caller can <em>list</em> or <em>describe</em> a semantic view or retriever (<code>ontul_list_semantic_views</code>, <code>ontul_list_retrievers</code>, and the REST <code>GET</code> routes are IAM-filtered with it).</li>
+<li><strong>Object-level role gating</strong> — a metric's <code>allowedRoles[]</code> and a retriever's <code>allowedRoles[]</code> name <strong>IAM groups</strong>. Empty means public to any caller that passes axis 1; non-empty means the caller must additionally be a member of at least one listed group. A metric denial happens <em>at rewrite time</em>, before the formula is parsed, so the expression never leaks to an unauthorized user; a retriever denial happens before the template is rendered or pushed down.</li>
+</ol>
+<h3 id="configure-a-metric-with-role-gating-admin-ui">Configure a metric with role gating (Admin UI)</h3>
+<p>In the Admin UI, <strong>Semantic &amp; AI → Semantic Layer → Register View</strong>:</p>
+<ol>
+<li>Fill <code>catalog</code> / <code>schema</code> / <code>name</code> and the base SQL.</li>
+<li>Add a metric (e.g. <code>revenue</code>) and, in its <strong>allowedRoles</strong> field, list the IAM group(s) allowed to use it — e.g. <code>finance, analyst</code>. Leave it empty for a public metric.</li>
+<li>Optionally set per-metric <strong>mandatoryFilters</strong> (row scoping that applies only when the metric is referenced) and view-level mandatory filters with <code>${user.attr.X}</code> templating.</li>
+<li>Save, then <strong>Certify</strong> (the badge button) to flip <code>DRAFT → CERTIFIED</code>.</li>
+</ol>
+<p>The equivalent REST call (what the UI issues under the hood — <code>POST /api/v1/semantic-views</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;http://&lt;master&gt;:8080/api/v1/semantic-views&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="s1">  &quot;catalog&quot;: &quot;tpch&quot;, &quot;schema&quot;: &quot;sales&quot;, &quot;name&quot;: &quot;region_sales&quot;,</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="s1">  &quot;baseSql&quot;: &quot;SELECT region, amount, discount, status FROM tpch.sales.orders&quot;,</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="s1">  &quot;metrics&quot;: [</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="s1">    {&quot;name&quot;: &quot;revenue&quot;, &quot;expr&quot;: &quot;SUM(amount * (1 - discount))&quot;, &quot;synonyms&quot;: [&quot;매출&quot;]},</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="s1">    {&quot;name&quot;: &quot;vip_revenue&quot;, &quot;expr&quot;: &quot;SUM(amount) FILTER (WHERE tier=&#39;&#39;VIP&#39;&#39;)&quot;,</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="s1">     &quot;allowedRoles&quot;: [&quot;finance&quot;], &quot;mandatoryFilters&quot;: [&quot;status=&#39;&#39;COMPLETED&#39;&#39;&quot;]}</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="s1">  ],</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="s1">  &quot;dimensions&quot;: [{&quot;name&quot;: &quot;region&quot;}]</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="s1">}&#39;</span>
+</code></pre></div>
+<p>A retriever's <code>allowedRoles</code> is configured the same way under <strong>Semantic &amp; AI → Retrievers → Register Retriever</strong> (or <code>POST /api/v1/retrievers</code>).</p>
+<h3 id="set-up-the-iam-group-that-backs-allowedroles">Set up the IAM group that backs <code>allowedRoles</code></h3>
+<p><code>allowedRoles: ["finance"]</code> only gates access if the <code>finance</code> group exists and the caller is a member. Create the group and add the user (Admin UI <strong>IAM</strong> page, or REST — see <a href="#users-and-groups">Users and Groups</a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Create the group named in allowedRoles</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;http://&lt;master&gt;:8080/admin/iam/groups&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$JWT</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;groupName&quot;: &quot;finance&quot;}&#39;</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="c1"># Add the user to it — now `alice` satisfies the metric&#39;s allowedRoles</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;http://&lt;master&gt;:8080/admin/iam/add-user-to-group&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$JWT</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;username&quot;: &quot;alice&quot;, &quot;groupName&quot;: &quot;finance&quot;}&#39;</span>
+</code></pre></div>
+<p>Result: <code>alice</code> (in <code>finance</code>) can resolve <code>vip_revenue</code>; a user in only <code>viewer</code> is denied before the <code>tier='VIP'</code> formula is parsed — and the same <code>finance</code> membership lets <code>alice</code> invoke a retriever whose <code>allowedRoles</code> includes <code>finance</code>. One group membership governs both the analytics metric and the multi-modal retriever, consistently across SQL, BI, and MCP.</p>
+<div class="admonition note">
+<p class="admonition-title">System-internal queries bypass RBAC</p>
+<p>The planner's anonymous context (no authenticated user) skips metric RBAC — the intentional escape hatch for internal admin work. Caller-issued queries and retriever invocations always carry the IAM identity and are always gated.</p>
+</div>
+<h2 id="end-to-end-example-tenant-scoped-masking-rls">End-to-end example: tenant-scoped masking + RLS</h2>
+<p>A complete policy that combines RBAC, masking, and row-level security for a multi-tenant SaaS application:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="p">{</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BaselineRead&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:saas.core.*&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">      </span><span class="nt">&quot;Condition&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tenant_id = &#39;${user.userId}&#39;&quot;</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MaskCustomerPii&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mask&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:saas.core.customers&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">      </span><span class="nt">&quot;MaskedColumns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">        </span><span class="nt">&quot;email&quot;</span><span class="p">:</span><span class="w">  </span><span class="s2">&quot;MD5(email)&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">        </span><span class="nt">&quot;phone&quot;</span><span class="p">:</span><span class="w">  </span><span class="s2">&quot;&#39;***-***-XXXX&#39;&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">        </span><span class="nt">&quot;ssn&quot;</span><span class="p">:</span><span class="w">    </span><span class="s2">&quot;&#39;***-**-XXXX&#39;&quot;</span>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HideInternalCols&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Deny&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:Select&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data:table:saas.core.*&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a><span class="w">      </span><span class="nt">&quot;Columns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;internal_notes&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;fraud_score&quot;</span><span class="p">]</span>
+<a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="p">}</span>
+</code></pre></div>
+<p>For a user <code>tenant_acme</code> running <code>SELECT * FROM saas.core.customers</code>:</p>
+<ol>
+<li>The baseline Allow grants read access — gated by <code>tenant_id = 'tenant_acme'</code>.</li>
+<li>The Deny strips <code>internal_notes</code> and <code>fraud_score</code> from the SCAN output.</li>
+<li>The Mask replaces <code>email</code>, <code>phone</code>, <code>ssn</code> with their masked expressions.</li>
+<li>The result: every column except the two denied ones, with PII fields obfuscated, restricted to rows where <code>tenant_id = 'tenant_acme'</code>.</li>
+</ol>
+<p>A second tenant <code>tenant_globex</code> running the identical query sees only their rows, with the same masking applied. An admin running it sees everything raw — no policies attach to the default admin's effective policy set unless they're explicitly granted.</p>
+<h2 id="neorunbase-serving-policies-federation">NeorunBase serving policies (federation)</h2>
+<p>When <strong>NeorunBase</strong> is used alongside ontul as a low-latency serving layer over the lakehouse, external
+applications often connect <strong>directly to NeorunBase</strong> (PostgreSQL wire / JDBC), bypassing ontul. To keep ontul
+the single place where access is authored, NeorunBase runs in <em>federated</em> mode and <strong>pulls</strong> its IAM from ontul
+— ontul itself needs no changes.</p>
+<p>You author these policies in ontul exactly like any other, with two conventions so NeorunBase recognizes and
+enforces them:</p>
+<ul>
+<li><strong>Resource</strong> uses NeorunBase's native format: <code>db:table:&lt;catalog&gt;.&lt;ns&gt;.&lt;table&gt;</code> for an Iceberg catalog table,
+  or <code>db:table:&lt;schema&gt;.&lt;table&gt;</code> for a native table. (ontul's own policies use <code>data:table:…</code>; the <code>db:table:</code>
+  prefix is what marks a policy as NeorunBase-targeted, so the two never collide.)</li>
+<li><strong>Action</strong> uses <code>pg:Select</code> (or <code>SELECT</code>).</li>
+</ul>
+<p><code>Allow</code>/<code>Deny</code>, column <code>Columns</code>, <code>Condition</code> (row filters), and <code>MaskedColumns</code> all work exactly as documented
+above — NeorunBase imports the policy document verbatim and enforces masking, column deny, and row filtering on
+its serving path.</p>
+<div class="admonition tip">
+<p class="admonition-title">Policy editor template</p>
+<p>The Admin UI policy editor includes a <strong>"NeorunBase serving policy"</strong> template that pre-fills the
+<code>db:table:</code> / <code>pg:*</code> format and explains when to use it, so you don't have to remember the conventions.</p>
+</div>
+<p>The external client then authenticates to NeorunBase with an ontul-issued token (single sign-on); NeorunBase
+validates it locally with the shared master key and applies the synced policies. See the NeorunBase docs,
+<em>IAM Federation</em>, for the NeorunBase-side configuration.</p>
+<h2 id="management">Management</h2>
+<p>Users, groups, and policies are managed through the Admin UI (with a visual policy editor) or the REST API. The Admin UI's IAM page surfaces <code>requirePasswordChange</code>, attached policies, and mask/deny columns per resource so operators can audit a user's effective access without writing a query.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

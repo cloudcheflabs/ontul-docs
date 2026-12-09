@@ -1,0 +1,3908 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/ontul-docs/1.1.0/features/ontology/">
+      
+      
+        <link rel="prev" href="../ai-verdict/">
+      
+      
+        <link rel="next" href="../bi-integration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/ontul-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Ontology (Objects, Links & Actions) - Ontul</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ontology-objects-links-actions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ontul" class="md-header__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ontul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ontology (Objects, Links & Actions)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../unified-engine/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../iceberg/integration/" class="md-tabs__link">
+          
+  
+  
+  Iceberg Integration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/sdk-java/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../query/guide/" class="md-tabs__link">
+          
+  
+  
+  Query
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../batch/guide/" class="md-tabs__link">
+          
+  
+  
+  Batch
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../streaming/guide/" class="md-tabs__link">
+          
+  
+  
+  Streaming
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../demo/" class="md-tabs__link">
+          
+  
+  
+  Demo
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ontul" class="md-nav__button md-logo" aria-label="Ontul" data-md-component="logo">
+      
+  <img src="../../images/logo/ontul-logo.png" alt="logo">
+
+    </a>
+    Ontul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intro/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unified-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Data Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arrow-native-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrow-Native Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-capability-gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Capability Gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../window-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connector-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connector Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connection-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection ID (Source/Sink by Reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jdbc-drivers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Federation Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lance-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lance Integration (Vector / Multimodal)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../semantic-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retrievers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrievers (Multi-Modal Retrieval)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-verdict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Typed Decisions in SQL (ai_verdict)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology (Objects, Links & Actions)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology (Objects, Links & Actions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#object-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#link-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-ontology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the ontology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading the ontology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objectset-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ObjectSet query
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link traversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actions-governed-write-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actions (governed write-back)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actions (governed write-back)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#invoking-an-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoking an action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calling-an-action-from-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calling an action from SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#injection-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Injection safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-workflows-saga-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action workflows (Saga / DAG)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action workflows (Saga / DAG)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dag-not-just-a-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAG, not just a chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authoring-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authoring in YAML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invoke-run-or-roll-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoke → run, or roll back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#governance-every-action-stays-governed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance — every action stays governed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-master-coordinates-workers-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution — master coordinates, workers act
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-operation-surface-rest-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The operation surface (REST connector)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-access-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent access (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin UI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#row-caps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row caps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certification-trust-an-agent-can-act-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certification (trust an agent can act on)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Certification (trust an agent can act on)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#certification-breaks-when-the-definition-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certification breaks when the definition changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trust-cannot-exceed-what-it-is-built-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust cannot exceed what it is built on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-shows-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it shows up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-may-certify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who may certify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rest-api-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REST API summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bi-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BI Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../udf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-Defined Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-policy-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Up SSO (Console)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Lineage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & KMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Iceberg Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/metadata-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Tables (stats)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../iceberg/wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdk-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Query
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../query/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Batch
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../batch/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../streaming/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Demo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regulation Lakehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/corpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/cdc-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC & Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM & Retrievers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/ontology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ontology-objects-links-actions">Ontology (Objects, Links &amp; Actions)</h1>
+<p>The <strong>ontology</strong> is Ontul's typed semantic model of your business — a layer of
+<strong>object types</strong>, <strong>link types</strong>, and <strong>action types</strong> that sit <em>above</em> the
+physical tables, catalogs, and graphs the engine reads and writes. Where a
+<a href="../semantic-layer/">semantic view</a> curates <em>analytics</em> (metrics + dimensions)
+and a <a href="../retrievers/">retriever</a> curates <em>retrieval</em> (vector / graph / full-text),
+the ontology curates the <em>entities and operations</em> an application or agent works
+with: a <code>Customer</code>, an <code>Order</code>, the <code>places</code> relationship between them, and the
+governed <code>approve_invoice</code> write.</p>
+<p>The design goal is a credible, open ontology + Action layer: reads win
+structurally (open Iceberg as the source of truth, single-engine graph RAG via
+NeorunBase, a semantic layer, IAM, and an MCP surface), and the ontology adds the
+typed object/link model plus <strong>governed write-back Actions</strong> on top.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Agent (MCP) / App / Admin UI
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        ▼
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   ┌──────────────────────── Ontology ────────────────────────┐
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   │  ObjectType   ──places──►  ObjectType        (type graph) │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   │   (Customer)               (Order)                        │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   │      │  read: query / traverse    │  write: invoke action │
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   └──────┼─────────────────────────────┼─────────────────────┘
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>          ▼                             ▼
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   read runtime                   write runtime
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   ├─ ObjectSet query   → engine  ├─ DML       → SoT (Iceberg / JDBC)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   └─ Link traversal              └─ OPERATION → REST operational system
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>      ├─ JOIN  → engine SQL          (ERP / CRM / payment / internal service …)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>      └─ GRAPH → NeorunBase GRAPH_NEIGHBORS
+</code></pre></div>
+<p>Two principles run through the whole layer:</p>
+<ul>
+<li><strong>Iceberg is the system of record; NeorunBase is derived, rebuildable serving.</strong>
+  Reads may come from the derived serving layer; <strong>writes go to the source of
+  record (Iceberg's ACID / write-audit-publish) or to an external operational
+  system over REST — an ERP, CRM, payment gateway, ticketing or internal service —
+  never to the derived layer</strong>, which is then rebuilt from the SoT. Writing critical
+  action-writes straight into a lakehouse table, or via raw JDBC into an operational
+  database, is an anti-pattern; the real write goes to the system of record's own
+  API. (ERP is just one example of such a system, not the framing.)</li>
+<li><strong>Two graphs.</strong> The ontology <em>type graph</em> (object/link <em>definitions</em>) is small
+  metadata in the cluster store. The <em>instance graph</em> (actual edges between
+  millions of rows) lives in NeorunBase; a <code>GRAPH</code> link binds a link type to it
+  for traversal.</li>
+</ul>
+<p>All three primitives are persisted in the cluster metadata store (key prefixes
+<code>objecttype:</code>, <code>linktype:</code>, <code>actiontype:</code>) and replicate to follower masters with
+the rest of the cluster metadata, exactly like semantic views and retrievers.</p>
+<hr />
+<h2 id="object-types">Object types</h2>
+<p>An <strong>object type</strong> maps a business entity onto a physical read source, naming its
+properties in business terms and declaring where writes to it should land.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog</code>, <code>schema</code>, <code>name</code></td>
+<td>The object type's identity; its FQN is <code>catalog.schema.Name</code>.</td>
+</tr>
+<tr>
+<td><code>readSource</code></td>
+<td>The physical table (a <code>catalog.schema.table</code> registered in Ontul) instances are read from.</td>
+</tr>
+<tr>
+<td><code>primaryKey[]</code></td>
+<td>One or more <strong>property names</strong> (not physical columns) that identify an instance.</td>
+</tr>
+<tr>
+<td><code>properties[]</code></td>
+<td>Each property: <code>name</code> (logical), <code>type</code> (<code>string</code>/<code>long</code>/<code>double</code>/<code>boolean</code>/…), <code>column</code> (the physical column it maps to), plus optional <code>synonyms</code> (NL/agent matching) and <code>pii</code>.</td>
+</tr>
+<tr>
+<td><code>writeTarget</code></td>
+<td>Where a write action lands: <code>DML</code> (a table — <code>catalog.schema.table</code>) or <code>OPERATION</code> (a connector operation).</td>
+</tr>
+<tr>
+<td><code>allowedRoles[]</code>, <code>tags[]</code>, <code>status</code></td>
+<td>Governance + lifecycle metadata. Read <code>effectiveStatus</code> (below) rather than <code>status</code> for trust.</td>
+</tr>
+</tbody>
+</table>
+<p>The property → column mapping is the crux: callers, agents, and SDKs reference
+<strong>logical property names</strong>, and Ontul resolves them to physical columns when it
+generates SQL. A <code>primaryKey</code> entry must name a declared property — registering a
+primary key that references a physical column name (e.g. <code>o_orderkey</code> instead of
+the property <code>orderkey</code>) is rejected.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;catalog&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sales&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Order&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;readSource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake.sales.orders&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;primaryKey&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;orderkey&quot;</span><span class="p">],</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orderkey&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;long&quot;</span><span class="p">,</span><span class="w">   </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;o_orderkey&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;status&quot;</span><span class="p">,</span><span class="w">   </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;o_orderstatus&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;synonyms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;상태&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;custkey&quot;</span><span class="p">,</span><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;long&quot;</span><span class="p">,</span><span class="w">   </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;o_custkey&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p">],</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nt">&quot;writeTarget&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DML&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;catalog&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sales&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="link-types">Link types</h2>
+<p>A <strong>link type</strong> is a typed relationship between two object types — the edges of
+the ontology's type graph. It declares a <strong>binding</strong> that says how the
+relationship resolves at query time.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fromObjectType</code>, <code>toObjectType</code></td>
+<td>The endpoint object-type FQNs.</td>
+</tr>
+<tr>
+<td><code>cardinality</code></td>
+<td><code>ONE_TO_ONE</code> / <code>ONE_TO_MANY</code> / <code>MANY_TO_ONE</code> / <code>MANY_TO_MANY</code>.</td>
+</tr>
+<tr>
+<td><code>binding.mode</code></td>
+<td><code>JOIN</code> (relational key equality) or <code>GRAPH</code> (a native NeorunBase edge).</td>
+</tr>
+<tr>
+<td><code>binding.fromKey</code>, <code>binding.toKey</code></td>
+<td><em>(JOIN)</em> the property names on each side whose values must match.</td>
+</tr>
+<tr>
+<td><code>binding.graphCatalog</code>, <code>binding.edgeTable</code>, <code>binding.edgeLabel</code>, <code>binding.direction</code></td>
+<td><em>(GRAPH)</em> the NeorunBase catalog, the edge/relations table, the edge label, and traversal direction.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A <strong>JOIN</strong> binding resolves through the query engine: <code>Customer places Order</code>
+  where <code>Customer.custkey = Order.custkey</code>.</li>
+<li>A <strong>GRAPH</strong> binding is pushed down to NeorunBase's graph engine — the same
+  instance graph a <a href="../retrievers/">retriever</a> reaches — so traversal <em>is</em> the
+  graph engine, not an application-side loop.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;catalog&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sales&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;places&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">&quot;fromObjectType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake.sales.Customer&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">&quot;toObjectType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lake.sales.Order&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">&quot;cardinality&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ONE_TO_MANY&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">&quot;binding&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;JOIN&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;fromKey&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;custkey&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;toKey&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;custkey&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="reading-the-ontology">Reading the ontology</h2>
+<p>The read runtime is the resolver that turns an ontology intent — expressed
+against object/link definitions — into injection-safe SQL the existing engines
+execute, and returns typed rows. It is the read counterpart to Actions (write).</p>
+<h3 id="objectset-query">ObjectSet query</h3>
+<p><code>POST /api/v1/object-types/{fqn}/query</code> returns instances of one object type,
+filtered and projected <strong>by property name</strong>. The body accepts <code>filters</code>
+(property → value equality predicates, ANDed), <code>select</code> (property names to
+project; omit for all), <code>orderBy</code>, <code>desc</code>, and <code>limit</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ADMIN</span><span class="s2">/api/v1/object-types/lake.sales.Order/query&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;filters&quot;: { &quot;status&quot;: &quot;OPEN&quot; }, &quot;select&quot;: [&quot;orderkey&quot;,&quot;status&quot;], &quot;limit&quot;: 50 }&#39;</span>
+</code></pre></div>
+<p>Ontul resolves each property to its column, builds
+<code>SELECT "o_orderkey" AS "orderkey", … FROM lake.sales.orders WHERE "o_orderstatus" = 'OPEN' LIMIT 50</code>,
+executes it through the query engine, and returns <code>{ columns, rows, rowCount }</code>
+where the columns are the <strong>logical property names</strong>. Referencing an undeclared
+property is rejected with <code>400</code> before any SQL runs.</p>
+<h3 id="link-traversal">Link traversal</h3>
+<p><code>POST /api/v1/link-types/{fqn}/traverse</code> returns the related to-object instances
+reachable from one source object. The body takes <code>sourceKey</code> (the source
+object's primary-key value), <code>select</code>, <code>limit</code>, and — for GRAPH links — an
+optional <code>maxDepth</code>.</p>
+<ul>
+<li><strong>JOIN</strong> links resolve relationally. When the link's <code>fromKey</code> <em>is</em> the
+  from-object's primary key (the common case), traversal collapses to a single
+  filter on the to-object (<code>toKey = sourceKey</code>) — no join needed; otherwise a
+  relational join resolves the key.</li>
+<li><strong>GRAPH</strong> links are pushed down to NeorunBase's
+  <code>GRAPH_NEIGHBORS(edge_table, seed, max_depth, edge_filter)</code> table-valued
+  function; the returned neighbour ids are joined back to the to-object's table so
+  you get typed instances, not bare ids.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Walk the graph: relations of entity 1, along &#39;is_a&#39; edges, up to depth 2.</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ADMIN</span><span class="s2">/api/v1/link-types/nb.public.is_a/traverse&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;sourceKey&quot;: &quot;1&quot;, &quot;maxDepth&quot;: 2, &quot;select&quot;: [&quot;id&quot;,&quot;name&quot;], &quot;limit&quot;: 50 }&#39;</span>
+</code></pre></div>
+<hr />
+<h2 id="actions-governed-write-back">Actions (governed write-back)</h2>
+<p>An <strong>action type</strong> is a typed, parameterized, <strong>governed</strong> write operation over
+an object type — how an application or agent <em>changes</em> data, in contrast to the
+read runtime above. An agent invokes a named action (<code>approve_invoice</code>) instead
+of composing raw SQL; the platform validates parameters, authorizes the caller,
+enforces idempotency, executes against the write system-of-record, and audits the
+run.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objectType</code></td>
+<td>The object type this action operates on (its write context).</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>DML</code> (execute rendered SQL against the SoT) or <code>OPERATION</code> (call a connector operation).</td>
+</tr>
+<tr>
+<td><code>parameters[]</code></td>
+<td>Each: <code>name</code>, <code>type</code> (<code>STRING</code>/<code>LONG</code>/<code>DOUBLE</code>/<code>BOOLEAN</code>/<code>IDENT</code>), <code>required</code>, <code>description</code>.</td>
+</tr>
+<tr>
+<td><code>sqlTemplate</code></td>
+<td><em>(DML)</em> parameterized SQL with <code>${param}</code> placeholders. <strong>Admin-authored and trusted.</strong></td>
+</tr>
+<tr>
+<td><code>operationCatalog</code>, <code>operation</code></td>
+<td><em>(OPERATION)</em> the operation-surface catalog + operation id to invoke.</td>
+</tr>
+<tr>
+<td><code>allowedRoles[]</code>, <code>requiresApproval</code></td>
+<td>Governance — role gating + an optional human-in-the-loop gate.</td>
+</tr>
+<tr>
+<td><code>tags[]</code>, <code>status</code>, <code>owner</code></td>
+<td>Lifecycle metadata.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="invoking-an-action">Invoking an action</h3>
+<p>An action can be invoked two ways — REST and SQL — and <strong>both run the same code</strong>
+(<code>ActionInvoker</code>). That is deliberate: an action writes to a system of record, so a second
+entry point must not become a weaker path around the governance. The only difference recorded
+is <code>via=REST</code> / <code>via=SQL</code> in the audit entry.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># REST</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ADMIN</span><span class="s2">/api/v1/action-types/lake.sales.approve_invoice/invoke&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;args&quot;: { &quot;id&quot;: 42, &quot;reason&quot;: &quot;reviewed&quot; }, &quot;idempotencyKey&quot;: &quot;req-42&quot; }&#39;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">-- SQL (JDBC / Arrow Flight SQL / MCP) — see &quot;Calling an action from SQL&quot; below</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">CALL</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">approve_invoice</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="n">reason</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;reviewed&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">idempotency_key</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;req-42&#39;</span><span class="p">);</span>
+</code></pre></div>
+<p>Either way the invoke is <strong>fail-closed and governed</strong>. In order:</p>
+<ol>
+<li><strong>Authorization</strong> — the caller must be an administrator <em>or</em> hold an explicit
+   <code>ontology:InvokeAction</code> grant on the action's FQN. Denied by default. An <code>OPERATION</code>-mode
+   action additionally requires <code>ontology:InvokeOperation</code> on
+   <code>operation:&lt;operationCatalog&gt;:&lt;operation&gt;</code> — writing into an external system is a different
+   power from reading the warehouse (<code>data:table:…</code>), so it is granted separately. That second
+   check is report-only until <code>ontul.iam.operation.permission.enforced=true</code>; while it is off, a
+   missing grant is audited as <code>action:invoke:grant-missing</code> naming the exact resource, so the
+   grants can be added before enforcement is switched on.</li>
+<li><strong>Idempotency</strong> — an optional <code>idempotencyKey</code> is checked against a ledger
+   (<code>actionrun:</code>); a retried key returns the prior result without re-applying the
+   write.</li>
+<li><strong>Parameter validation</strong> — every required parameter must be present, else <code>400</code>.</li>
+<li><strong>Approval gate</strong> — if <code>requiresApproval</code> is set, the invoke is <em>staged</em>
+   (returns <code>202 pending_approval</code>) rather than applied.</li>
+<li><strong>Execution</strong>:<ul>
+<li><strong>DML</strong> — the template is rendered into injection-safe SQL and executed
+   through the query engine against the source of record; the result is
+   audited and the idempotency outcome recorded.</li>
+<li><strong>OPERATION</strong> — the action's <code>operationCatalog</code> is resolved to a connector
+   exposing an operation surface (see below) and the named operation is
+   invoked; the result is audited and recorded identically.</li>
+</ul>
+</li>
+</ol>
+<h3 id="calling-an-action-from-sql">Calling an action from SQL</h3>
+<p>Ontul's catalog concept comes from Trino, where a catalog is the namespace of <strong>everything a
+connector exposes</strong> — procedures included, not only tables. An action is reachable as a
+procedure:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">CALL</span><span class="w"> </span><span class="n">erp</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">post_invoice</span><span class="p">(</span><span class="n">order_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;1001&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">250</span><span class="p">.</span><span class="mi">00</span><span class="p">);</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1">-- retry-safe: the same key returns the prior outcome instead of posting twice</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">CALL</span><span class="w"> </span><span class="n">erp</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">post_invoice</span><span class="p">(</span><span class="n">order_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;1001&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">idempotency_key</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;req-42&#39;</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Named arguments only.</strong> Positional arguments are rejected: an action writes to a system of
+  record, and a mis-ordered positional argument is exactly the mistake that is expensive to
+  discover afterwards.</li>
+<li><strong><code>idempotency_key</code> is reserved</strong>, not an action parameter. It carries the same de-duplication
+  token the REST body passes and shares the same ledger, so retrying a statement — or switching
+  from REST to SQL — never re-applies the write.</li>
+<li>Returns one row: <code>action | status | detail</code>, where <code>detail</code> is the JSON document the REST
+  endpoint returns. <code>status</code> is <code>OK</code>, <code>REPLAYED</code> (idempotent retry), or <code>PENDING_APPROVAL</code> —
+  the last one means the call was <em>staged for a human</em>, not applied.</li>
+<li>Approval gates, validation, audit and lineage behave exactly as on the REST path.</li>
+</ul>
+<p>Discover what can be called:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">routine_catalog</span><span class="p">,</span><span class="w"> </span><span class="k">routine_schema</span><span class="p">,</span><span class="w"> </span><span class="k">routine_name</span><span class="p">,</span><span class="w"> </span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="k">parameters</span><span class="p">,</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">       </span><span class="n">requires_approval</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">routines</span><span class="p">;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROUTINE_CATALOG</code> / <code>_SCHEMA</code> / <code>_NAME</code></td>
+<td>the action's FQN, i.e. what <code>CALL</code> addresses</td>
+</tr>
+<tr>
+<td><code>ROUTINE_TYPE</code></td>
+<td>always <code>PROCEDURE</code></td>
+</tr>
+<tr>
+<td><code>MODE</code></td>
+<td><code>DML</code> (writes the warehouse) or <code>OPERATION</code> (writes an external system)</td>
+</tr>
+<tr>
+<td><code>TARGET</code></td>
+<td>for <code>OPERATION</code>: <code>&lt;operationCatalog&gt;:&lt;operation&gt;</code></td>
+</tr>
+<tr>
+<td><code>PARAMETERS</code></td>
+<td>declared parameters with type and nullability</td>
+</tr>
+<tr>
+<td><code>REQUIRES_APPROVAL</code></td>
+<td><code>YES</code> → a <code>CALL</code> returns <code>PENDING_APPROVAL</code>, it does not apply</td>
+</tr>
+<tr>
+<td><code>STATUS</code></td>
+<td>lifecycle status of the action definition</td>
+</tr>
+</tbody>
+</table>
+<p>The same rows back JDBC <code>DatabaseMetaData.getProcedures()</code>, so a BI tool or an agent finds
+actions without a side channel. This is also why an operation catalog shows no tables: its
+surface is procedures, and that surface is listed here.</p>
+<h3 id="injection-safety">Injection safety</h3>
+<p>The same explicit model as retrievers applies: <strong>the template is admin-authored
+and trusted; the arguments are caller-supplied and untrusted.</strong> Each parameter's
+declared <code>type</code> governs how its value is rendered — <code>STRING</code> becomes a
+single-quote-escaped literal (<code>'…''…'</code>), <code>LONG</code>/<code>DOUBLE</code>/<code>BOOLEAN</code> are validated
+and inlined bare, and <code>IDENT</code> is restricted to <code>[A-Za-z0-9_.]</code>. A caller cannot
+smuggle SQL through an argument, and an argument referencing an undeclared
+parameter is dropped.</p>
+<hr />
+<h2 id="action-workflows-saga-dag">Action workflows (Saga / DAG)</h2>
+<p>A single write is one action. A real operation is often <strong>several</strong> — reserve
+stock, charge payment, create a shipment — that must run <strong>as one governed unit</strong>
+and, if a later step fails, <strong>undo</strong> what already ran. An <strong>action workflow</strong> is
+that unit: a <strong>DAG of action types</strong> executed server-side as a <strong>Saga</strong>.</p>
+<p>Because the writes target external systems of record over REST (which cannot join
+a distributed transaction and cannot be rolled back), "all-or-nothing" here means
+<strong>run to completion, or compensate what ran</strong> — a best-effort <em>logical</em> inverse
+call per completed step, not a database rollback. Orchestration, compensation,
+idempotency, and audit are the platform's responsibility, so a caller — an agent,
+an app, the admin UI — invokes <strong>one</strong> workflow and gets the whole guarantee.</p>
+<h3 id="dag-not-just-a-chain">DAG, not just a chain</h3>
+<p>Each step names an already-registered action and its place in the graph:</p>
+<table>
+<thead>
+<tr>
+<th>Step field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Step id (referenced by other steps' <code>requires</code>).</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>FQN of a registered action type to run.</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td><code>param → workflow-input key</code> (or <code>=literal</code>) — builds the action's args from the workflow's <code>input</code>.</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>Ids of steps that must complete first. Empty = a root.</td>
+</tr>
+<tr>
+<td><code>compensate</code></td>
+<td><em>(optional)</em> FQN of a registered action that <strong>undoes</strong> this step on rollback.</td>
+</tr>
+<tr>
+<td><code>compensateArgs</code></td>
+<td><em>(optional)</em> arg mapping for the compensate action; defaults to this step's own <code>args</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Steps run in <strong>topological order</strong>: a step runs once its <code>requires</code> are done, so
+independent branches (a "diamond") both run and a join step waits for both. A
+workflow where <strong>no</strong> step declares <code>requires</code> degenerates to declared (linear)
+order — so a simple sequence is just the trivial DAG. Cycles and references to
+unknown steps are <strong>rejected at registration</strong> (<code>400</code>).</p>
+<h3 id="authoring-in-yaml">Authoring in YAML</h3>
+<p>Workflows are authored as <strong>YAML</strong> (the admin UI is a full-width YAML editor; the
+same document round-trips via the REST API). A step's <code>compensate</code> is <strong>optional</strong>
+— omit it and that step is simply skipped on rollback.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">catalog</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ops</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fulfill_order</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fulfill order</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nt">steps</span><span class="p">:</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reserve</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp.ops.reserve_stock</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> orderId</span><span class="p">:</span><span class="w"> </span><span class="nv">orderId</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="nt">compensate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp.ops.release_stock</span><span class="w">          </span><span class="c1"># registered action; undoes reserve</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">charge</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp.ops.charge_payment</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> orderId</span><span class="p">:</span><span class="w"> </span><span class="nv">orderId</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nt">requires</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">reserve</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nt">compensate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp.ops.refund_payment</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="nt">compensateArgs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> orderId</span><span class="p">:</span><span class="w"> </span><span class="nv">orderId</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">        </span><span class="c1"># optional; else the step&#39;s own args</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ship</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">erp.ops.create_shipment</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">    </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> orderId</span><span class="p">:</span><span class="w"> </span><span class="nv">orderId</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">    </span><span class="nt">requires</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">charge</span><span class="p p-Indicator">]</span><span class="w">                           </span><span class="c1"># no compensate → nothing to undo</span>
+</code></pre></div>
+<p>Register it with <code>POST /api/v1/action-workflows/yaml</code> (body = the YAML) and export
+the editable YAML back with <code>GET /api/v1/action-workflows/{fqn}/yaml</code> (server-
+managed/computed fields — <code>fqn</code>, <code>createdAt</code>, <code>owner</code>, … — are stripped so you see
+only what you can edit). A JSON form of the same document works via
+<code>POST /api/v1/action-workflows</code>.</p>
+<h3 id="invoke-run-or-roll-back">Invoke → run, or roll back</h3>
+<p><code>POST /api/v1/action-workflows/{fqn}/invoke</code> runs the Saga:</p>
+<ol>
+<li><strong>Authorization</strong> — gated on <code>ontology:InvokeWorkflow</code> for the workflow FQN
+   (admin-bypass, fail-closed). An optional <code>requiresApproval</code> stages it instead.</li>
+<li><strong>Idempotency</strong> — an optional <code>idempotencyKey</code> returns the prior run's result.</li>
+<li><strong>Forward pass</strong> — steps execute in topological order; each result records
+   <code>ok</code>, and where it ran (<code>driver</code>).</li>
+<li><strong>Failure → compensation</strong> — the first hard failure (a step that isn't
+   <code>continueOnError</code>) stops the forward pass and runs each <strong>completed</strong> step's
+   <code>compensate</code> action in <strong>reverse order</strong>. Final status is <code>completed</code>,
+   <code>completed_with_errors</code>, or <code>rolled_back</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ADMIN</span><span class="s2">/api/v1/action-workflows/erp.ops.fulfill_order/invoke&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;input&quot;: { &quot;orderId&quot;: 42, &quot;amount&quot;: 199.90 }, &quot;idempotencyKey&quot;: &quot;order-42&quot; }&#39;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># → { &quot;status&quot;: &quot;rolled_back&quot;, &quot;steps&quot;: [...], &quot;compensations&quot;: [ {&quot;via&quot;:&quot;erp.ops.refund_payment&quot;,...}, {&quot;via&quot;:&quot;erp.ops.release_stock&quot;,...} ] }</span>
+</code></pre></div>
+<h3 id="governance-every-action-stays-governed">Governance — every action stays governed</h3>
+<p>Compensation is a <strong>workflow</strong> concern, so it lives on the step (<code>compensate</code>), not
+as a property of the action type. And crucially, a <code>compensate</code> must be a
+<strong>registered action</strong> — never inline ad-hoc REST — because both the forward step
+<strong>and</strong> the compensation run through the same governed path: each is IAM-checked on
+<strong>its own</strong> <code>ontology:InvokeAction</code> (fail-closed, admin-bypass), parameter-
+validated, and audited. RBAC is thereby delegated to each registered action: a
+compensation runs only if the caller may invoke that action. There is no way to
+smuggle an ungoverned call into a rollback.</p>
+<h3 id="execution-master-coordinates-workers-act">Execution — master coordinates, workers act</h3>
+<p>The master is the <strong>logical driver</strong>: it owns the DAG scheduling, compensation
+order, idempotency ledger, IAM, and audit. The <strong>actual</strong> work — the (possibly
+slow) outbound REST call of an <code>OPERATION</code> action — is <strong>delegated to a worker</strong>,
+exactly the way batch/streaming jobs are dispatched (<code>TASK_ASSIGN</code>). The master
+resolves the concrete request (base URL + auth from the operation catalog /
+<a href="../connection-id/">Connection ID</a>) and hands the worker a self-contained call to
+perform; it falls back to running the call in-process only when no worker is ready.
+So a long-running action doesn't tie up the master, and action execution scales
+across the worker fleet.</p>
+<p>Relevant timeouts are configurable:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># ontul.properties</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="na">ontul.action.exec.timeout.ms</span><span class="o">=</span><span class="s">600000       # master awaiting a worker&#39;s action result</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="na">ontul.action.http.timeout.seconds</span><span class="o">=</span><span class="s">60      # the action&#39;s outbound HTTP request</span>
+</code></pre></div>
+<hr />
+<h2 id="the-operation-surface-rest-connector">The operation surface (REST connector)</h2>
+<p>Not every write is SQL DML. To let an Action write back to an external operational
+system of record over REST, Ontul provides a generic <strong><code>rest-operation</code> connector</strong>
+— the substrate for <code>OPERATION</code>-mode actions. A catalog registered with this
+connector exposes a set of named, parameterized HTTP operations. Any operational
+system with an API fits: ERP, CRM, payment, ticketing, an internal service. An ERP
+integration, for instance, is simply this connector plus an ERP <strong>profile</strong>
+(default headers / conventions) and the ERP's operation set — the connector is
+generic, and a "profile" adapts it to a given system.</p>
+<p>Config keys for a <code>rest-operation</code> catalog:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseUrl</code></td>
+<td>The external base URL (e.g. <code>https://erp.example.com/api</code>).</td>
+</tr>
+<tr>
+<td><code>authType</code></td>
+<td><code>NONE</code> / <code>BASIC</code> / <code>BEARER</code> / <code>HEADER</code>; credentials via <code>user</code>/<code>password</code>, <code>token</code>, or <code>authHeaderName</code>/<code>authHeaderValue</code> (resolvable through a <a href="../connection-id/">Connection ID</a>).</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td><code>generic</code> / <code>sap-odata</code> / … — supplies default request headers (content type / accept conventions).</td>
+</tr>
+<tr>
+<td><code>operations</code></td>
+<td>A JSON array of operations, each <code>{ id, method, path, body, headers?, successCodes? }</code> with <code>${param}</code> placeholders.</td>
+</tr>
+</tbody>
+</table>
+<p>Rendering is injection-safe: path values are URL-encoded and body values are
+JSON-escaped (the template author supplies the surrounding JSON structure and
+quoting, the same contract as the SQL template). The connector is a write target,
+not a readable source, so it exposes no tables.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">&quot;connector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rest-operation&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">&quot;baseUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://erp.example.com/api&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">&quot;profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;generic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;authType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BEARER&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;[{\&quot;id\&quot;:\&quot;post_invoice\&quot;,\&quot;method\&quot;:\&quot;POST\&quot;,\&quot;path\&quot;:\&quot;/invoices\&quot;,\&quot;body\&quot;:\&quot;{\\\&quot;id\\\&quot;: ${id}, \\\&quot;amount\\\&quot;: ${amount}}\&quot;,\&quot;successCodes\&quot;:[200,201]}]&quot;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="agent-access-mcp">Agent access (MCP)</h2>
+<p>Every primitive is exposed on the <a href="../../reference/mcp-server/">Ontul MCP server</a>
+so an agent discovers and uses the ontology through one governed surface — the
+read tools and the write tool are symmetric:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ontul_list_object_types</code> / <code>ontul_describe_object_type</code></td>
+<td>Discover object types + their property contracts.</td>
+</tr>
+<tr>
+<td><code>ontul_query_object_type</code></td>
+<td>Read instances (ObjectSet query) by property filters.</td>
+</tr>
+<tr>
+<td><code>ontul_list_link_types</code> / <code>ontul_describe_link_type</code></td>
+<td>Discover relationships.</td>
+</tr>
+<tr>
+<td><code>ontul_traverse_link</code></td>
+<td>Walk a relationship from a source object to its related objects.</td>
+</tr>
+<tr>
+<td><code>ontul_list_action_types</code> / <code>ontul_describe_action_type</code></td>
+<td>Discover write actions + their parameter contracts.</td>
+</tr>
+<tr>
+<td><code>ontul_invoke_action_type</code></td>
+<td>Invoke a governed write-back (DML or OPERATION).</td>
+</tr>
+<tr>
+<td><code>ontul_list_action_workflows</code> / <code>ontul_describe_action_workflow</code></td>
+<td>Discover multi-action workflows + their step DAG.</td>
+</tr>
+<tr>
+<td><code>ontul_invoke_action_workflow</code></td>
+<td>Run a workflow as one governed Saga (with reverse compensation on failure).</td>
+</tr>
+</tbody>
+</table>
+<p>Because governance (IAM, idempotency, audit) is enforced by the master beneath
+these tools, an agent gets the ontology's read/write power without a path around
+its controls.</p>
+<hr />
+<h2 id="admin-ui">Admin UI</h2>
+<p>The admin UI manages the whole ontology under dedicated pages — <strong>Object Types</strong>,
+<strong>Link Types</strong>, <strong>Action Types</strong> (with a parameter editor and an invoke tester),
+and <strong>Action Workflows</strong> (a full-width YAML editor with a diamond-DAG starter
+template, plus a DAG visualization and an invoke panel that shows the run outcome
+and any compensations). The <strong>Catalogs</strong> page gains a <em>REST</em> catalog type (base
+URL, profile, auth, and a JSON operations editor) for the operation surface, and a
+<strong>Drivers</strong> page manages uploaded JDBC driver JARs (one JAR per driver class;
+uploading a newer version replaces the old one, streamed to every worker). Both
+REST and NeorunBase catalogs can reference a registered <a href="../connection-id/">Connection ID</a>
+instead of inlining credentials.</p>
+<hr />
+<h2 id="row-caps">Row caps</h2>
+<p>An ObjectSet query or link traversal is bounded by each request's own <code>limit</code> and
+by a hard cluster-wide ceiling — the effective cap is the smaller of the two:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># ontul.properties — hard cluster-wide cap on rows returned by an ontology read</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># (ObjectSet query or link traversal). Applied on top of each request&#39;s own limit.</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="na">ontul.ontology.read.max.rows.ceiling</span><span class="o">=</span><span class="s">10000</span>
+</code></pre></div>
+<p>Both the relational (JOIN / ObjectSet) path and the GRAPH pushdown honour this
+ceiling.</p>
+<hr />
+<h2 id="certification-trust-an-agent-can-act-on">Certification (trust an agent can act on)</h2>
+<p>Every ontology definition carries a <code>status</code> of <code>DRAFT</code> / <code>CERTIFIED</code> / <code>DEPRECATED</code>. On its own
+a status is only a label, so Ontul adds two things that make it mean something, and folds the
+result into one read-only field: <strong><code>effectiveStatus</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th><code>effectiveStatus</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CERTIFIED</code></td>
+<td>Signed off, unchanged since, and everything it is built on is certified too.</td>
+</tr>
+<tr>
+<td><code>STALE</code></td>
+<td>Was certified — then the definition changed underneath the signature.</td>
+</tr>
+<tr>
+<td><code>DRAFT</code></td>
+<td>Never certified (or capped there by a dependency).</td>
+</tr>
+<tr>
+<td><code>DEPRECATED</code></td>
+<td>Retired.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Certifying</strong> is its own endpoint, never a field you send:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>curl<span class="w"> </span>-XPOST<span class="w"> </span><span class="nv">$ADMIN</span>/api/v1/object-types/ontology.sales.Customer/certify<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$AUTH</span><span class="s2">&quot;</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;{}&#39;</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># → { …, &quot;status&quot;: &quot;CERTIFIED&quot;, &quot;certifiedBy&quot;: &quot;alice&quot;, &quot;effectiveStatus&quot;: &quot;CERTIFIED&quot; }</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># Undo, or retire:</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>curl<span class="w"> </span>-XPOST<span class="w"> </span><span class="nv">$ADMIN</span>/api/v1/object-types/ontology.sales.Customer/decertify<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$AUTH</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;status&quot;:&quot;DEPRECATED&quot;}&#39;</span>
+</code></pre></div>
+<p>The certifier is <strong>the caller</strong> — <code>status</code>, <code>certifiedBy</code>, <code>certifiedAt</code> and the fingerprint are
+server-owned and ignored on register/update, so nobody can register a definition that declares
+itself certified, or name someone else as the approver.</p>
+<h3 id="certification-breaks-when-the-definition-changes">Certification breaks when the definition changes</h3>
+<p>Certifying stamps a fingerprint of the parts that decide what the definition <em>resolves to</em> — the
+read source, the property→column bindings, the primary key, the join keys. Change any of them and
+<code>effectiveStatus</code> drops to <code>STALE</code> on the next read:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;fqn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontology.sales.Customer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CERTIFIED&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">&quot;effectiveStatus&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;STALE&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="nt">&quot;certificationNote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;the definition changed after it was certified&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Wording is deliberately excluded: editing a description, a title, a synonym or a tag never revokes
+a sign-off. Re-certify to sign off on the new shape.</p>
+<h3 id="trust-cannot-exceed-what-it-is-built-on">Trust cannot exceed what it is built on</h3>
+<p><code>effectiveStatus</code> is capped by dependencies:</p>
+<ul>
+<li>an <strong>object type</strong> cannot be more trusted than the semantic view it reads from;</li>
+<li>a <strong>link type</strong> cannot be more trusted than either of the object types it connects;</li>
+<li>an <strong>action type</strong> cannot be more trusted than the object type it mutates.</li>
+</ul>
+<p>So a CERTIFIED object type over a DRAFT view reports <code>DRAFT</code>, with the reason in
+<code>certificationNote</code>. An agent asking "is everything behind this answer certified?" reads one field
+per object instead of walking the graph itself.</p>
+<h3 id="where-it-shows-up">Where it shows up</h3>
+<ul>
+<li><strong>Reads carry it.</strong> <code>GET /api/v1/object-types</code>, <code>GET .../{fqn}</code>, the ObjectSet
+  <code>POST .../query</code> response and the link <code>POST .../traverse</code> response all include
+  <code>effectiveStatus</code> (+ <code>certificationNote</code>), so a client rendering rows knows what they are worth
+  without a second round-trip.</li>
+<li><strong>MCP</strong> returns the same fields through <code>list_object_types</code> / <code>describe_object_type</code>.</li>
+<li><strong>Admin UI</strong> shows the badge on the Object Types page, with a Certify button and the reason as
+  a tooltip on a STALE badge.</li>
+</ul>
+<h3 id="who-may-certify">Who may certify</h3>
+<p>Certification is an ownership decision, not an editing one, so it has its own IAM action —
+<code>ontology:Certify</code> — separate from the administrator rights needed to <em>edit</em> the ontology. That
+lets a domain owner bless their own subtree without being made an admin:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">      </span><span class="nt">&quot;Sid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CertifySalesOntology&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontology:Certify&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontology.sales.*&quot;</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>Shipped in the Admin UI's policy editor as <strong>Ontology Certifier (Domain Owner)</strong> —
+see <a href="../iam-policy-templates/#ontology-certifier-domain-owner">IAM Policy Templates</a>.</p>
+<p>Administrators may always certify. Every certify / decertify is written to the
+<a href="../audit-log/">Audit Log</a> as <code>ontology:certify</code> / <code>ontology:decertify</code>, and a refusal as
+<code>ontology:certify:denied</code>.</p>
+<h2 id="rest-api-summary">REST API summary</h2>
+<p>All routes are under the master's admin HTTP port and reuse the same IAM token
+as the rest of the admin surface. Reads are IAM-filtered on the backing read
+source; registration/deletion is administrator-gated; action invoke is gated on
+<code>ontology:InvokeAction</code>; certification on <code>ontology:Certify</code>.</p>
+<p>For a non-administrator, link types, action types and workflows follow the object types they rest on: a link
+type is listed (and fetchable) only when both of its object types are, an action type only when its object
+type is (its SQL template names the target table), a workflow only when every step's action type is;
+otherwise <code>GET</code> answers <code>403</code>. An action type with no object type (a pure OPERATION) stays visible.</p>
+<table>
+<thead>
+<tr>
+<th>Method + path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET/POST /api/v1/object-types</code></td>
+<td>List / register object types.</td>
+</tr>
+<tr>
+<td><code>GET/DELETE /api/v1/object-types/{fqn}</code></td>
+<td>Fetch / delete one.</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/object-types/{fqn}/query</code></td>
+<td>ObjectSet query (filters / select / limit).</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/v1/link-types</code></td>
+<td>List / register link types.</td>
+</tr>
+<tr>
+<td><code>GET/DELETE /api/v1/link-types/{fqn}</code></td>
+<td>Fetch / delete one.</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/link-types/{fqn}/traverse</code></td>
+<td>Traverse from a source object (JOIN or GRAPH).</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/v1/action-types</code></td>
+<td>List / register action types.</td>
+</tr>
+<tr>
+<td><code>GET/DELETE /api/v1/action-types/{fqn}</code></td>
+<td>Fetch / delete one.</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/action-types/{fqn}/invoke</code></td>
+<td>Governed write-back (DML or OPERATION).</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/v1/action-workflows</code></td>
+<td>List / register workflows (JSON).</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/action-workflows/yaml</code></td>
+<td>Register a workflow from YAML.</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/action-workflows/{fqn}</code> · <code>/yaml</code></td>
+<td>Fetch one (JSON) · export editable YAML.</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/action-workflows/{fqn}</code></td>
+<td>Delete one.</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/action-workflows/{fqn}/invoke</code></td>
+<td>Run the Saga (gated on <code>ontology:InvokeWorkflow</code>).</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/{object-types,link-types,action-types,action-workflows,retrievers}/{fqn}/certify</code></td>
+<td>Sign off (gated on <code>ontology:Certify</code>).</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/…/{fqn}/decertify</code></td>
+<td>Return to <code>DRAFT</code>, or <code>{"status":"DEPRECATED"}</code> to retire.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../semantic-layer/">Semantic Layer</a> — metrics + dimensions the engine rewrites.</li>
+<li><a href="../retrievers/">Retrievers</a> — vector / graph / full-text retrieval pushdown.</li>
+<li><a href="../connector-architecture/">Connector Architecture</a> — how catalogs and
+  connectors (including <code>rest-operation</code>) are registered.</li>
+<li><a href="../iam/">IAM</a> — the actions and grants the ontology's governance builds on.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
