@@ -69,7 +69,7 @@ curl -s http://localhost:8090/api/v1/bi/connection-info
 ```json
 {
   "server": "Ontul",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "arrowFlightSql": {
     "host": "localhost",
     "port": 47470,

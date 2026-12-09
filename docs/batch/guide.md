@@ -456,7 +456,7 @@ var summary = joined
 ### Setup
 
 ```bash
-cd ontul-1.0.0
+cd ontul-1.1.0
 docker compose -f examples/docker-compose-iceberg.yml up -d
 examples/bin/setup-iceberg.sh
 ```

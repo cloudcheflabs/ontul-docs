@@ -3,9 +3,9 @@
 ## Download
 
 ```bash
-curl -L -O https://github.com/cloudcheflabs/ontul-pack/releases/download/ontul-archive/ontul-1.0.0.tar.gz
-tar xzf ontul-1.0.0.tar.gz
-cd ontul-1.0.0
+curl -L -O https://github.com/cloudcheflabs/ontul-pack/releases/download/ontul-archive/ontul-1.1.0.tar.gz
+tar xzf ontul-1.1.0.tar.gz
+cd ontul-1.1.0
 ```
 
 ### Prerequisites

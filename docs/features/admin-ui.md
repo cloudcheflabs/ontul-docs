@@ -8,8 +8,8 @@ Ontul includes a built-in web-based Admin UI for monitoring, managing, and opera
   can be collapsed to icons with the button at its top edge; collapsed links keep their name as a tooltip.
 - The version shown under the sidebar and on the login page is the running server's own
   (`GET /admin/health` returns it from the build), not a string compiled into the UI. Every release of a
-  version is labelled the same (`1.0.0`), so `/admin/health` also returns `build` — the commit the
-  package was built from and its time, e.g. `{"status":"ok","version":"1.0.0","build":"e52b9527ee
+  version is labelled the same (`1.1.0`), so `/admin/health` also returns `build` — the commit the
+  package was built from and its time, e.g. `{"status":"ok","version":"1.1.0","build":"e52b9527ee
   2026-10-26T07:44:13+09:00"}` — and each master logs it at startup. Quote it in a problem report to
   say exactly which build is running.
 - The header shows who is signed in and whether they are an **Administrator** or a **User**, a

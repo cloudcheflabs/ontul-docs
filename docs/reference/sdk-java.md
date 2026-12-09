@@ -15,7 +15,7 @@ java -cp "lib/*" com.example.MyApp
 The distribution also ships a **self-contained, shaded SDK bundle** at `sdk/ontul-sdk-<version>-all.jar`. Use this when adding the SDK to your own application rather than pulling in the full `lib/*`: its heavy transitive dependencies (Jackson, AWS SDK, Parquet, Hadoop, ORC, Avro) — **and the Flight transport internals, gRPC and Netty** — are **relocated** under `com.cloudcheflabs.ontul.shaded.*`, so they won't clash with whatever versions your application already uses. Netty runs in pure-NIO mode (the JNI native transports are excluded), which is what makes relocating it safe.
 
 ```bash
-java -cp "sdk/ontul-sdk-1.0.0-all.jar:your-app.jar" com.example.MyApp
+java -cp "sdk/ontul-sdk-1.1.0-all.jar:your-app.jar" com.example.MyApp
 ```
 
 !!! note
