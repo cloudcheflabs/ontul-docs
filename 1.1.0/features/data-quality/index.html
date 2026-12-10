@@ -2983,6 +2983,9 @@ refused with the reason and is not stored.</p>
 <li><code>FAILED</code> — a <code>fail</code> rule failed;</li>
 <li><code>ERROR</code> — a rule (or the run) could not be evaluated.</li>
 </ul>
+<p>A run is <strong>finished when <code>finishedAt</code> is set</strong> (it is <code>0</code> until then). <code>status</code> is decided as soon as the
+rules are judged, but copying rows to the quarantine table and sending notifications happen after that:
+a client that polls <code>GET /runs/{id}</code> should wait for <code>finishedAt</code>, not only for a final <code>status</code>.</p>
 <p>Each result records the rows examined, the number of violations and a message such as
 <code>1 of 5 rows break amount &gt;= 0</code>. A run also records which snapshot it judged and who wrote that snapshot
 (operation, engine, record counts from the snapshot summary), and — where lineage knows them — the
