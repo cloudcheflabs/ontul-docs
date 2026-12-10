@@ -254,6 +254,30 @@ Both forms are stripped by a SQL preprocessor and routed through `TableScan.useS
 | `MERGE INTO catalog.ns.t [[AS] t] USING (<query>) \| <table> [[AS] s] ON <cond> WHEN MATCHED [AND <cond>] THEN UPDATE SET ... \| DELETE ... WHEN NOT MATCHED [AND <cond>] THEN INSERT [(...)] VALUES (...)` | Source is a subquery / `VALUES` or a table name (any catalog). Several `WHEN` clauses, evaluated in order (SQL standard / Trino). Composite-key joins and non-equi remainder predicates are supported. Single-RowDelta commit. |
 | `OPTIMIZE catalog.ns.t` | Delete-aware compaction: small data files are read with their position-/equality-deletes applied, written as one or more compacted files, deletes dropped. |
 
+**`UPDATE … SET` values.** From Ontul 1.1.0 a `SET` value is a literal or an expression over the row:
+
+```sql
+UPDATE ice.sales.orders SET amount = amount + 1 WHERE id = 3;
+UPDATE ice.sales.orders
+SET    name   = UPPER(name) || '-' || CAST(id AS VARCHAR),
+       amount = CASE WHEN amount >= 100 THEN amount / 10 ELSE amount * 2 END
+WHERE  id IN (1, 7);
+```
+
+- Every expression sees the row **as it was before the UPDATE** (`SET a = b, b = a` swaps), and the result is
+  cast to the column's type. The whole UPDATE is one snapshot; when an expression fails on any row
+  (`CAST('x' AS BIGINT)`), nothing is changed.
+- An expression is computed from the row itself: arithmetic, string, date and conditional functions, `CASE`,
+  `COALESCE`, `CAST`, other columns. A subquery, an aggregate or a window function is refused; so is an
+  expression that reads a `timestamp`/`time` value with a sub-millisecond part, which it could not pass on
+  unchanged.
+- An expression may read only what you may `SELECT` as stored: the UPDATE is refused when a column it reads
+  is denied to you or masked for you, or when a row filter applies to you on the table. Literal values are
+  not affected.
+- A partition source column cannot be the target of `SET`.
+- For a value that needs another table, use `MERGE` and compute it in the `USING` query. (`MERGE … UPDATE SET`
+  itself takes a literal or a column of the source or target.)
+
 **Writing into many partitions.** An `INSERT`, CTAS or streaming sink into a partitioned table used to keep one
 open Parquet writer per partition until commit. Each holds per-column buffers and its whole row group, so one
 statement spanning a few thousand day partitions ran a worker with `-Xmx896m` out of heap. The writer now works
@@ -362,6 +386,12 @@ ontul.iceberg.default.format.version=2
 ```
 
 Existing v2 tables keep their version, and v2 and v3 tables are read, written and joined side by side — upgrading the engine never drops v2 support. Equality deletes (used by streaming upsert) remain valid in v3.
+
+!!! warning "Other engines must read deletion vectors"
+    A v3 table that has had a `DELETE`, `UPDATE` or `MERGE` carries deletion vectors until it is compacted.
+    Trino **484** reads them and returns the same rows as Ontul (verified end to end); Trino 476 fails with
+    `Unexpected PUFFIN file format`. If an older engine reads tables Ontul writes, keep them on format
+    version 2.
 
 ### Streaming ingestion
 
