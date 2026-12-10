@@ -3064,6 +3064,10 @@ Start/Stop/Delete actions. <strong>New flow</strong> opens the editor; clicking 
 <p>All five relational <strong>Debezium</strong> connectors are bundled — Postgres, MySQL/MariaDB, SQL Server, Oracle
 and Db2 — with their JDBC drivers. Credentials resolve from the registered
 <a href="../../features/connection-id/">connection</a> by id, so no database password lives in the flow spec.</p>
+<p>From Ontul 1.1.0 the bundled libraries are Debezium <strong>3.5.2.Final</strong> (on Kafka Connect 4.2.2), the Kafka
+client <strong>4.2.2</strong> and Apache Iceberg <strong>1.12.0</strong> (1.0.0 shipped Debezium 2.6.2, Kafka client 3.7.0 and
+Iceberg 1.11.0). The change-event envelope (<code>before</code> / <code>after</code> / <code>op</code> / <code>source</code>) is the one Debezium 3.x
+produces on Kafka Connect.</p>
 <h3 id="sinks">Sinks</h3>
 <table>
 <thead>
