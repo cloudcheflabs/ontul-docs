@@ -47,6 +47,10 @@ A check pins the table to one snapshot and evaluates every enabled rule on it. I
 - `FAILED` — a `fail` rule failed;
 - `ERROR` — a rule (or the run) could not be evaluated.
 
+A run is **finished when `finishedAt` is set** (it is `0` until then). `status` is decided as soon as the
+rules are judged, but copying rows to the quarantine table and sending notifications happen after that:
+a client that polls `GET /runs/{id}` should wait for `finishedAt`, not only for a final `status`.
+
 Each result records the rows examined, the number of violations and a message such as
 `1 of 5 rows break amount >= 0`. A run also records which snapshot it judged and who wrote that snapshot
 (operation, engine, record counts from the snapshot summary), and — where lineage knows them — the
