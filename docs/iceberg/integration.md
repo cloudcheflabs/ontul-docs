@@ -1,6 +1,6 @@
 # Iceberg Integration
 
-Ontul integrates with Apache Iceberg as a first-class catalog. The integration is **format-version 2** native — every write is a v2 snapshot — and includes the full operator surface that production tables need: hidden partitioning, position-delete DELETE, RowDelta UPDATE/MERGE, schema evolution with safe-type promotion, partition evolution, snapshot rollback, branches and tags, time travel, and Iceberg-spec views.
+Ontul integrates with Apache Iceberg as a first-class catalog. From 1.1.0 a new table is **format-version 3** (deletion vectors); format-version 2 tables are read and written next to them. The integration includes the full operator surface that production tables need: hidden partitioning, position-delete DELETE, RowDelta UPDATE/MERGE, schema evolution with safe-type promotion, partition evolution, snapshot rollback, branches and tags, time travel, and Iceberg-spec views.
 
 The data path is implemented in Ontul. The Apache Iceberg JAR is used only as a metadata library (catalog client, manifest schema, snapshot bookkeeping). Parquet writes, parquet reads with Iceberg field-id resolution, partition transforms, partition path encoding, predicate evaluation against position deletes, and snapshot commits are all Ontul code. This is what lets Ontul distribute every write and read across workers and bypass Polaris-side credential vending entirely.
 
@@ -350,14 +350,18 @@ Ontul reads and writes Iceberg **format-version 3**. The headline v3 feature is 
 
 On a v3 table, `DELETE` / `UPDATE` / `MERGE` write deletion vectors (one per touched data file, packed into a Puffin file) and commit a `RowDelta`; the read path detects the `PUFFIN`-format delete files and applies the bitmap. A repeated row-level operation on the same data file reads the existing vector, unions the new positions, and supersedes the old vector (a data file carries at most one deletion vector). The deletion-vector codec is hand-rolled to the Iceberg/Delta byte layout and verified against Iceberg's own reference reader, so other v3 engines read Ontul-written vectors.
 
-Format version is **per-table** and **opt-in**: v2 (position-delete files) is the default. Set the server default to create new tables on v3:
+Format version is **per-table**. From Ontul 1.1.0 a new table is v3 by default; a table can ask for v2, and the server default can be set back to 2 when another engine that reads these tables cannot read v3:
 
-```properties
-# ontul.properties
-ontul.iceberg.default.format.version=3
+```sql
+CREATE TABLE ice.sales.orders (id BIGINT, amount BIGINT) TBLPROPERTIES ('format-version'='2');
 ```
 
-Existing v2 tables keep their version, and the library reads/writes v1/v2/v3 regardless — upgrading the engine never drops v2 support. Equality deletes (used by streaming upsert) remain valid in v3.
+```properties
+# ontul.properties — only to keep new tables on v2
+ontul.iceberg.default.format.version=2
+```
+
+Existing v2 tables keep their version, and v2 and v3 tables are read, written and joined side by side — upgrading the engine never drops v2 support. Equality deletes (used by streaming upsert) remain valid in v3.
 
 ### Streaming ingestion
 

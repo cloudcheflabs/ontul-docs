@@ -81,6 +81,11 @@ All five relational **Debezium** connectors are bundled — Postgres, MySQL/Mari
 and Db2 — with their JDBC drivers. Credentials resolve from the registered
 [connection](../features/connection-id.md) by id, so no database password lives in the flow spec.
 
+From Ontul 1.1.0 the bundled libraries are Debezium **3.5.2.Final** (on Kafka Connect 4.2.2), the Kafka
+client **4.2.2** and Apache Iceberg **1.12.0** (1.0.0 shipped Debezium 2.6.2, Kafka client 3.7.0 and
+Iceberg 1.11.0). The change-event envelope (`before` / `after` / `op` / `source`) is the one Debezium 3.x
+produces on Kafka Connect.
+
 ### Sinks
 
 | Sink | Description | Write modes |

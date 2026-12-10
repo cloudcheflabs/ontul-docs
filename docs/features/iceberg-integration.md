@@ -1,6 +1,6 @@
 # Iceberg Integration
 
-Ontul integrates with Apache Iceberg as a first-class, **format-version 2 native** catalog: every
+Ontul integrates with Apache Iceberg as a first-class catalog (new tables are **format-version 3** from 1.1.0; v2 tables stay fully supported): every
 write is a v2 snapshot, with hidden partitioning, position-delete `DELETE`, RowDelta `UPDATE`/`MERGE`,
 schema and partition evolution, snapshot rollback, branches/tags, time travel, and Iceberg-spec views.
 The data path (Parquet read/write, field-id resolution, partition transforms, predicate evaluation,
