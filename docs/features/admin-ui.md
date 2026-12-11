@@ -241,7 +241,7 @@ Arrow type under its name and `NULL` shown as such.
 
     - **Catalog Browser** — schemas and tables 100 at a time with a name filter (`GET /admin/catalog/browse/schemas?catalog=&q=&offset=&limit=` and `…/tables?catalog=&schema=&…`, answering `{items, total, offset, limit}` of what the caller may see). A column list cut by the row cap says so.
     - **Jobs & Queries** — *History* 20 jobs at a time (`GET /admin/job/history?offset=&limit=` → `{jobs, total, offset, limit}`; without parameters the newest 100 as before). A running job's log fetches only new lines and draws the last 2,000, with *Show earlier lines*. *Queries* pages through the stored query history.
-    - **SQL Query → Query History** — every statement of the last `ontul.query.history.retention.days` days, from all masters, 50 at a time with a text filter (`GET /admin/query/history?limit=&before=&q=&status=&user=` → `{history, nextBefore, hasMore}`; without parameters the newest 200 as before).
+    - **SQL Query → Query History** — the recent statements of the master that serves the console (in memory, the newest `ontul.query.history.max.size`, default 200; not kept across a restart). The durable record of every statement on every master is the [audit log](audit-log.md).
     - **Audit Search**, **Data Quality** (runs, tables) and **Maintenance → Job History** (20 at a time, filter by table name and status).
     - **IAM** — Users, Groups, Policies and STS Sessions 20 at a time with a name filter.
 

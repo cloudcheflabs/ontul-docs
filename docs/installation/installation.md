@@ -140,6 +140,30 @@ bin/stop-zk.sh
 With no argument, `bin/stop-master.sh` stops the Master running from this installation. The start script names the PID file after the instance's port (`bin/master-<port>.pid`, the admin port), and the stop script looks there. When several Masters run from the same installation it does not guess: it lists their ports and exits 1, and you pass the port of the one to stop, e.g. `bin/stop-master.sh 8080`. It reports "not running" only when no Master from this installation is running.
 `bin/stop-worker.sh` works the same way with the Worker's internal port.
 
+### Upgrading to 1.1.0
+
+Stop every Master and Worker, replace the installation on all nodes, then start the cluster again.
+A rolling replacement is not supported for 1.0.0 → 1.1.0:
+
+- The internal master/worker port now **refuses requests that are not encrypted** with the cluster key
+  (`ontul.kms.encrypt.internal.protocol=true`, the default). A 1.0.0 node sends some requests unencrypted,
+  so a mixed cluster refuses them.
+- The single sign-on core checks OIDC `nonce` and SAML `InResponseTo`; with masters of different releases a
+  login can fail.
+
+Behaviour that changes with 1.1.0 — check before upgrading:
+
+- A single sign-on user whose name is also a local account is **refused** (see
+  [Single Sign-On](../features/sso.md#a-directory-name-that-is-also-a-local-account)).
+- Changing a password ends the other console sessions of that user; JDBC / Flight SQL connections opened
+  with the old password or a deleted access key end at their next call (see
+  [IAM](../features/iam.md#sessions-password-changes-and-revocation-110)).
+- New Iceberg tables default to format version 3 (`ontul.iceberg.default.format.version`).
+- The query history is in memory only; `ontul.query.history.retention.days` and
+  `ontul.query.history.max.entries` were removed (the audit log is the durable record).
+- New keys in `conf/ontul.properties`: `ontul.iceberg.s3.credentials`, `ontul.iceberg.fileio.http.client.type`,
+  `ontul.internal.nio.max.frame.bytes`, `ontul.cdc.stop.timeout.ms` (see [Configuration](../reference/configuration.md)).
+
 ### Nginx Reverse Proxy
 
 In production, place Nginx in front of the Ontul Masters to provide TLS termination, load balancing, and a single entry point for clients.
