@@ -130,6 +130,13 @@ All under `/admin/dq`, with the usual `Authorization` header.
 
 Snapshot ids are sent as text: they are 64-bit numbers a browser would round.
 
+`GET /runs` and `GET /overview` answer one page when `offset` is given: `?offset=0&limit=20` (limit 1–500,
+default 20) returns `{"runs"|"tables": […], "total", "offset", "limit"}`, newest run first, where `total`
+counts only what the caller may read; `runs` also takes `onMain=true` (finished runs on main only) and
+`overview` takes `q` (case-insensitive part of the table name). Out-of-range or non-numeric values are
+refused with `400`. Without `offset` both answer as before (`runs`: the newest `limit` runs, default 50).
+The Admin UI pages both lists; the pass rate shown for a table is always that of its last 20 runs on main.
+
 ## Triggers
 
 Besides a manual run and the publish gate, a table can be checked

@@ -272,8 +272,11 @@ the master log (with the stack trace).
 
 **History per table.** `GET /admin/maintenance/history` filters on one table (exact `catalog.schema.table`) by
 `?table=`, the `X-Table-Key` header, or the older `X-Table-Filter` header; plus `status` (`ok`, `skipped`,
-`error`), `operation`, `since`, `until` and `limit`. The Maintenance page has the same table filter above the
-Job History. `POST /admin/maintenance/run` without `tableKey`, with an unknown `operation`, or with a body that
+`error`), `operation`, `since`, `until` and `limit` (default 100). With `offset` the answer is one page —
+`{"history": [...], "total": n, "offset": 0, "limit": 20, "tables": [...]}`, newest first, `limit` 1–1000
+(default 20), `tables` being every table that has history — instead of the plain array. History is kept for
+30 days. The Maintenance page shows the Job History 20 entries at a time with *Previous* / *Next*, and
+filters it by status and by table name: type any part of the name (`tableLike=`, case-insensitive; `table=` remains the exact match). `POST /admin/maintenance/run` without `tableKey`, with an unknown `operation`, or with a body that
 is not a JSON object answers `400` with a message (it used to be a `500`).
 
 **Finding tables and saved configurations.** `GET /admin/maintenance/tables?q=&limit=` returns the Iceberg

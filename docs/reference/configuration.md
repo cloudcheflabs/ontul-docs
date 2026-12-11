@@ -146,6 +146,8 @@ Many path properties default to a subdirectory of `${ontul.base.data.dir}` (for 
 | `ontul.query.max.global.concurrency` | `100` | Cluster-wide admission limit: max queries allowed to run concurrently across all users. Enforced by a global semaphore; excess queries wait (see acquire timeout) then are rejected. |
 | `ontul.query.max.per.user.concurrency` | `10` | Per-user admission limit: max concurrent queries a single IAM identity may run. Prevents one user from starving others within the global limit. |
 | `ontul.query.default.timeout.ms` | `300000` | Default per-query execution timeout (ms, 5 minutes) when a query/job does not specify its own. Long-running queries exceeding this are cancelled. |
+| `ontul.query.history.retention.days` | `7` | Days a statement stays in the query history. The history is stored on each master's disk (`<base data dir>/query-history`) and survives a restart; SQL text and errors are stored with secrets masked |
+| `ontul.query.history.max.entries` | `100000` | Most statements kept per master; the oldest are dropped first |
 | `ontul.query.max.memory.bytes` | `1073741824` | Soft memory budget (bytes) per query for in-memory (Arrow) execution before operators spill intermediate data to disk via the exchange manager. Default is 1 GiB. |
 | `ontul.query.semaphore.acquire.timeout.seconds` | `30` | Maximum time (seconds) a query waits to acquire a concurrency admission slot before it is rejected as overloaded. |
 | `ontul.iam.operation.permission.enforced` | `false` | Whether a missing `ontology:InvokeOperation` grant BLOCKS an ontology action that writes to an EXTERNAL system, or is only reported. The grant's resource namespace is `operation:<operationCatalog>:<operation>` — separate from `data:table:…` used for reads, so broad read access cannot imply the right to post into an ERP. Report-only by default so upgrading does not revoke working actions: the missing grant is logged and audited as `action:invoke:grant-missing` with the exact resource, then set this to `true` to enforce. Applies to both the REST invoke endpoint and SQL `CALL`. |
@@ -456,6 +458,40 @@ if the file won, a console change would be reverted by the next restart, silentl
 | `ontul.lineage.openlineage.url` | _(commented / optional)_ | OpenLineage-compatible HTTP endpoint (Marquez, DataHub, ...) to emit a `RunEvent` on every CTAS/INSERT/MERGE/CREATE VIEW. Leave empty to disable emission (lineage is still captured and stored locally). |
 | `ontul.lineage.openlineage.namespace` | `ontul` | Namespace string reported in emitted OpenLineage events, used by the lineage backend to group datasets/jobs under this Ontul instance. |
 | `ontul.lineage.openlineage.timeout.ms` | `5000` | HTTP timeout (ms) for the POST that emits a single OpenLineage event. Kept short so lineage emission never blocks query completion for long. |
+
+## Operational Tunables
+
+Values that were constants in the code before 1.1.0. The defaults are the former constants; they are read
+at startup. `ontul.connector.batch.size` (see [Connector](#connector)) is honoured by every reader from
+1.1.0 — before, the file, Iceberg, JDBC and CDC readers used 4096 whatever the setting said.
+
+| Property | Default | Description |
+|---|---|---|
+| `ontul.maintenance.scheduler.tick.ms` | `60000` | How often the Iceberg maintenance scheduler looks for due tables. Cron schedules are matched per minute: keep it at or below 60000 |
+| `ontul.dq.scheduler.tick.ms` | `60000` | How often the Data Quality scheduler looks for due schedules and new snapshots |
+| `ontul.backup.scheduler.tick.ms` | `30000` | How often the backup scheduler wakes up |
+| `ontul.session.cleanup.interval.minutes` | `10` | Sweep of expired console sessions |
+| `ontul.iam.sts.cleanup.interval.minutes` | `60` | Sweep of expired temporary (STS) credentials |
+| `ontul.audit.log.cleanup.interval.hours` | `12` | Pruning of local audit entries past `ontul.audit.log.retention.days` |
+| `ontul.job.log.max.lines` | `10000` | Log lines kept per job in memory |
+| `ontul.job.log.roll.lines` | `2000` | Lines buffered before a segment of the job log is written |
+| `ontul.dq.runs.max` | `2000` | Data Quality runs kept; the oldest are dropped |
+| `ontul.iam.policy.cache.max.entries` | `10000` | Entries of the policy-evaluation cache |
+| `ontul.query.topn.heap.max.rows` | `100000` | `ORDER BY … LIMIT n` keeps a heap of n rows up to this n; above it the rows are sorted |
+| `ontul.ontology.query.max.rows` | `10000` | Most rows one ontology read returns |
+| `ontul.cdc.preview.max.empty.polls` | `3` | Empty polls before a CDC preview stops waiting |
+| `ontul.neorunbase.sink.batch.size` | `500` | Rows per JDBC batch of the NeorunBase sink |
+| `ontul.lance.read.batch.size` | `8192` | Rows per batch read from Lance |
+| `ontul.lance.polaris.max.list.pages` | `10000` | Most pages followed when listing a Polaris generic-table namespace |
+| `ontul.lance.polaris.connect.timeout.seconds` / `.request.timeout.seconds` | `10` / `30` | Lance catalog calls to Polaris |
+| `ontul.connector.rest.connect.timeout.seconds` | `10` | REST operation connector |
+| `ontul.dq.webhook.connect.timeout.seconds` / `.request.timeout.seconds` | `5` / `10` | Data Quality webhook notifications |
+| `ontul.stream.sink.http.connect.timeout.seconds` / `.request.timeout.seconds` | `10` / `30` | HTTP and Elasticsearch streaming sinks |
+| `ontul.stream.kafka.metadata.timeout.seconds` | `10` | Kafka source: waiting for partition metadata and offsets |
+| `ontul.worker.failure.report.retry.ms` | `60000` | A worker that could not report a failed streaming task tries again after this long |
+
+The MCP server is a separate process: pass `-Dontul.mcp.query.default.rows=100` (rows returned when the
+caller gives no limit) and `-Dontul.mcp.query.max.rows=1000` on its command line.
 
 ## Client / SDK Properties (`ontul.user.*`)
 

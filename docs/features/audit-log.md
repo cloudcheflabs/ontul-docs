@@ -274,11 +274,14 @@ The audit log supports rich search over the collected events — the filters app
 | `q` | Free-text substring over query, details, resource, user, action, and tables (case-insensitive) |
 | `from` / `to` | Time range on the event time, epoch millis, both inclusive |
 | `limit` | Max events returned, newest first. Default `200`, capped at `ontul.audit.viewer.max.page` (default `5000`) |
+| `before` | Page through older events: `before=0` starts at the newest, then pass the answer's `nextBefore`. The answer gains `hasMore` and, while it is true, `nextBefore`. A page never ends inside a millisecond, so no event is skipped or repeated and a page may hold a few more or fewer events than `limit`. Without `before` the answer is unchanged |
 
 ```
 GET /admin/audit?engine=trino&action=read&q=orders&limit=200
 GET /admin/audit?from=1792281600000&to=1792368000000&table=sales.orders
 ```
+
+The Admin UI's **Audit Search** page uses `before`: it shows a page of results (50 / 100 / 500 rows) with *Older* / *Newer*, so older events are reached by paging instead of by narrowing the time range.
 
 The cap exists because one request merges the local store with a scan of the tiered tables; narrow with `from` / `to` and filters to reach further back rather than raising `limit`.
 

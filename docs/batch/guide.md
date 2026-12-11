@@ -344,6 +344,10 @@ curl http://localhost:8080/v1/api/job/history \
   -H "Authorization: Token $TOKEN"
 ```
 
+An administrator gets every user's jobs, anyone else their own (before 1.1.0 a non-administrator's list was
+always empty). The Admin UI reads the history a page at a time: `GET /admin/job/history?offset=0&limit=20`
+answers `{"jobs": [...], "total", "offset", "limit"}`, where `total` counts only the caller's jobs.
+
 ### Stream Job Logs
 
 ```bash
