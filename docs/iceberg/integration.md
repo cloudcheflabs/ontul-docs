@@ -171,6 +171,8 @@ The first of these that is set wins:
 
 Work with no user (system maintenance without an owner) always uses static keys.
 
+A catalog can have `vended` as its default and **no static keys at all**. Its tables and columns are still discovered and described (that needs only the catalog's answer, no file access), and every query by a user reads with issued credentials. Only work that reads files with static keys on it — an operation that chooses `static`, or work with no user — is refused with the reason (*has no static S3 keys*); add static keys or an S3 connection to the catalog if such work must run on it.
+
 ### When the catalog refuses
 
 With `vended`, the catalog decides as the user. Ontul does not retry a refusal; it says what it means:
