@@ -3433,6 +3433,7 @@
 <li><code>static</code></li>
 </ol>
 <p>Work with no user (system maintenance without an owner) always uses static keys.</p>
+<p>A catalog can have <code>vended</code> as its default and <strong>no static keys at all</strong>. Its tables and columns are still discovered and described (that needs only the catalog's answer, no file access), and every query by a user reads with issued credentials. Only work that reads files with static keys on it — an operation that chooses <code>static</code>, or work with no user — is refused with the reason (<em>has no static S3 keys</em>); add static keys or an S3 connection to the catalog if such work must run on it.</p>
 <h3 id="when-the-catalog-refuses">When the catalog refuses</h3>
 <p>With <code>vended</code>, the catalog decides as the user. Ontul does not retry a refusal; it says what it means:</p>
 <ul>
