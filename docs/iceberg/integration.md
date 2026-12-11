@@ -120,9 +120,9 @@ Each master builds its own connector for every catalog. If the REST catalog cann
 
 A reload of a catalog that is still serving keeps the current connector if the new one cannot be built.
 
-### Polaris catalog: `stsUnavailable: true` is required
+### Polaris catalog for static keys: `stsUnavailable: true`
 
-When the Polaris catalog itself is created (a one-time admin step on the Polaris side), its `storageConfigInfo` **must** include `stsUnavailable: true`:
+When Ontul uses **static keys** (`s3.credentials=static`, the default) against an S3 server that has no STS shared with Polaris (ShannonStore, most S3-compatible servers), create the Polaris catalog with `stsUnavailable: true` in its `storageConfigInfo`:
 
 ```json
 {
@@ -143,9 +143,44 @@ When the Polaris catalog itself is created (a one-time admin step on the Polaris
 
 Without `stsUnavailable`, Polaris transparently calls AssumeRole on its bootstrap credentials and hands the resulting `ASIA*`-prefixed temporary key to the Iceberg client. ShannonStore and other S3-compatible servers that don't share an STS endpoint with Polaris cannot validate those temporary keys, and every S3 request returns `401 Forbidden: The security token included in the request is invalid`. The `POLARIS_FEATURES_SKIP_CREDENTIAL_SUBSCOPING_INDIRECTION` environment flag only suppresses the second AssumeRole; the first still happens unless the catalog itself opts out via `stsUnavailable: true`.
 
-### No vended credentials
+## S3 credentials per operation
 
-Ontul sends `header.X-Iceberg-Access-Delegation: ""` on every catalog call so Polaris does not vend credentials, and additionally **reflectively replaces the `io` field of `RESTTableOperations`** with a `S3FileIO` wired to the static `s3.accessKey` / `s3.secretKey` from the catalog config. This second step is required because Iceberg's commit path writes the new `metadata.json` through the operations' internal `io` field directly, not via the public `io()` accessor a wrapper can override. With both layers in place, every read and write — including the metadata write that lands a new snapshot — uses Ontul-managed credentials. Polaris-side table IAM is intentionally bypassed; Ontul IAM is the authoritative policy boundary across catalogs/jobs/sources/sinks.
+From 1.1.0, Ontul reads and writes a table's files with one of two kinds of S3 credentials:
+
+| `s3.credentials` | What Ontul uses | Needs |
+| --- | --- | --- |
+| `static` (default) | Ontul's own S3 keys from the catalog config (or its S3 connection). The catalog's credential vending is not used, whether the catalog has STS on or off. Ontul IAM is the only access boundary. | nothing on the catalog side |
+| `vended` | Temporary credentials the catalog issues **for that table, as the user the operation runs for** (`X-Iceberg-Access-Delegation: vended-credentials`). No static keys are used. | a catalog that issues credentials (Polaris with STS on) **and** verifies Ontul users — the Ontul authorization extension of Polaris enabled and pointing at this cluster |
+
+The two are never mixed: a catalog that issues no credentials in `vended` mode is an error, never a fallback to static keys. Any value other than `static` or `vended` is refused with the accepted values.
+
+### Who decides
+
+The first of these that is set wins:
+
+1. **The operation**
+    - SQL session (JDBC, Flight SQL, SDK session): `SET ontul.iceberg.s3.credentials = 'vended'`
+    - REST `POST /admin/query/execute`: `"s3Credentials": "vended"` next to the statement (a `SET` over REST is refused — no session keeps it)
+    - Batch / Python / jar job config: `"ontul.iceberg.s3.credentials": "vended"`; `bin/submit.sh --s3-credentials vended`
+    - Java SDK: `OntulSession.builder()...s3Credentials("vended")`; Python SDK: `Session(..., s3_credentials="vended")`; or the system property `ontul.job.s3.credentials` / environment variable `ONTUL_JOB_S3_CREDENTIALS`
+    - Streaming jobs and Flows: the job / Flow setting (Flow screen: *S3 credentials for this flow*)
+    - Table maintenance: per table (*S3 credentials for this table's maintenance*) and per manual run. Scheduled runs use the credentials of the user who saved the table's settings.
+2. **The catalog**: catalog property `s3.credentials`
+3. **The server**: `ontul.iceberg.s3.credentials` (see [Configuration](../reference/configuration.md#iceberg-catalog-rest))
+4. `static`
+
+Work with no user (system maintenance without an owner) always uses static keys.
+
+### When the catalog refuses
+
+With `vended`, the catalog decides as the user. Ontul does not retry a refusal; it says what it means:
+
+- **The catalog did not accept the user's token** — the Ontul authorization extension is not enabled on the catalog service, or points at another cluster. Enable it, or use `static`.
+- **The catalog's authorization does not allow the operation** — the user has no IAM policy for it in Ontul, **or the table has column, row-filter or masking policies for this user**. A catalog cannot issue storage credentials that honour those (the credentials open whole files). Grant the policy, or run the operation with `static` — Ontul then enforces column, row and masking policies itself.
+
+### Lance
+
+A Lance catalog on Polaris (generic tables) supports `static` only: Polaris generic tables do not issue storage credentials. Registering one with `s3.credentials=vended` is refused with that reason.
 
 ## DDL
 

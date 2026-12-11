@@ -39,6 +39,12 @@ mirroring Ontul's Iceberg credential-vending bypass):
 }
 ```
 
+!!! note "S3 credentials"
+    A Lance catalog on Polaris uses Ontul's **static** S3 keys only. Polaris generic tables do not issue
+    storage credentials, so registering a Lance catalog with `s3.credentials=vended` is refused with that
+    reason — also when the Polaris catalog has STS on. See
+    [S3 credentials per operation](../iceberg/integration.md#s3-credentials-per-operation).
+
 ## Query and search
 
 Standard SQL scans flow straight into the Arrow engine; IAM column masking and row-level

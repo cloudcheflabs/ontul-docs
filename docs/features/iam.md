@@ -16,6 +16,16 @@ Ontul supports five authentication methods that can co-exist on the same cluster
 
 The MCP server and the SDK accept whichever credential is supplied via `ONTUL_USER_TOKEN`. Whatever IAM policies attach to that credential apply automatically — there is no separate authorization layer to configure on the client.
 
+### Sessions, password changes and revocation (1.1.0)
+
+A credential authenticates only while it is still valid — signed and unexpired is not enough:
+
+- **Deleted user** — every token of the user (console session, JWT used as a JDBC/Flight SQL token, refresh token) is refused at once.
+- **Password change** — a console session is tied to the password it was opened with. Changing the password (by the user, or a reset through the local recovery channel) ends every session opened before it at its next renewal (the access token itself lasts at most 15 minutes); the sign-in screen says why. The session that made the change goes on: it receives a session of the new password.
+- **Flight SQL / JDBC connections** — a connection authenticates once and then uses a bearer the server issued. That bearer stays tied to the credential the connection opened with: after the password is changed, the access key is deleted, deactivated or expires, or the user is removed, the next call is refused with *"Flight SQL session ended … Connect again"*. Long-lived connection pools must reconnect on that error.
+- **STS temporary credentials** — end when the access key they were issued from is deleted, deactivated or expires, not only at their own expiry.
+- **An access key id alone** is never a credential: it authenticates only together with its secret (an id in a token field is refused).
+
 ### Default admin and password rotation
 
 The cluster is bootstrapped with a default `admin` user. When the master starts with the literal password `admin` (the out-of-the-box value), the user is flagged `requirePasswordChange=true` and **every privileged REST and Flight SQL endpoint returns 403 until the password is rotated**. This gate applies only to:

@@ -229,6 +229,33 @@ safer.
 A federated session gets no refresh token for the same reason: renewing would keep
 someone signed in after the directory disabled them.
 
+## A directory name that is also a local account
+
+From 1.1.0, a federated login whose user name is also an account of this cluster is
+**refused**, with the reason shown on the sign-in screen (or a 403 from
+`POST /v1/api/auth/sso`). Before, such a login was handed the local account with its
+policies — whoever held `admin` in the directory became the administrator here,
+without that account's password.
+
+To let the person sign in through single sign-on, an administrator deletes or renames
+the local account. Clusters that created local accounts to give single sign-on users
+their own policies move those policies to groups and map the provider's groups to
+them.
+
+## Stricter assertion checks (ccl-sso 1.0.1)
+
+1.1.0 ships the shared single sign-on core 1.0.1, which fixes SAML signature wrapping
+(a signed assertion could carry another, unsigned one) and checks more of what the
+provider sends:
+
+- **SAML** — an assertion must name this service provider as its audience when an SP
+  entity id is configured; a browser login's `Recipient` must be the ACS URL, it must
+  have `NotOnOrAfter`, and `InResponseTo` must be the request this cluster sent.
+  An assertion posted to the REST API on its own is checked for these when present.
+- **OpenID Connect** — the login sends a `nonce` and the ID token must carry it back.
+
+Every master must run the same release; with mixed versions a login can fail once.
+
 ## Password storage
 
 Independent of SSO, local passwords are stored as PBKDF2-HMAC-SHA256 hashes.
