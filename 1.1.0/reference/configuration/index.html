@@ -2511,6 +2511,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#operational-tunables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Tunables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#client-sdk-properties-ontuluser" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3664,6 +3675,16 @@
 <td>Default per-query execution timeout (ms, 5 minutes) when a query/job does not specify its own. Long-running queries exceeding this are cancelled.</td>
 </tr>
 <tr>
+<td><code>ontul.query.history.retention.days</code></td>
+<td><code>7</code></td>
+<td>Days a statement stays in the query history. The history is stored on each master's disk (<code>&lt;base data dir&gt;/query-history</code>) and survives a restart; SQL text and errors are stored with secrets masked</td>
+</tr>
+<tr>
+<td><code>ontul.query.history.max.entries</code></td>
+<td><code>100000</code></td>
+<td>Most statements kept per master; the oldest are dropped first</td>
+</tr>
+<tr>
 <td><code>ontul.query.max.memory.bytes</code></td>
 <td><code>1073741824</code></td>
 <td>Soft memory budget (bytes) per query for in-memory (Arrow) execution before operators spill intermediate data to disk via the exchange manager. Default is 1 GiB.</td>
@@ -4718,6 +4739,133 @@ if the file won, a console change would be reverted by the next restart, silentl
 </tr>
 </tbody>
 </table>
+<h2 id="operational-tunables">Operational Tunables</h2>
+<p>Values that were constants in the code before 1.1.0. The defaults are the former constants; they are read
+at startup. <code>ontul.connector.batch.size</code> (see <a href="#connector">Connector</a>) is honoured by every reader from
+1.1.0 — before, the file, Iceberg, JDBC and CDC readers used 4096 whatever the setting said.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ontul.maintenance.scheduler.tick.ms</code></td>
+<td><code>60000</code></td>
+<td>How often the Iceberg maintenance scheduler looks for due tables. Cron schedules are matched per minute: keep it at or below 60000</td>
+</tr>
+<tr>
+<td><code>ontul.dq.scheduler.tick.ms</code></td>
+<td><code>60000</code></td>
+<td>How often the Data Quality scheduler looks for due schedules and new snapshots</td>
+</tr>
+<tr>
+<td><code>ontul.backup.scheduler.tick.ms</code></td>
+<td><code>30000</code></td>
+<td>How often the backup scheduler wakes up</td>
+</tr>
+<tr>
+<td><code>ontul.session.cleanup.interval.minutes</code></td>
+<td><code>10</code></td>
+<td>Sweep of expired console sessions</td>
+</tr>
+<tr>
+<td><code>ontul.iam.sts.cleanup.interval.minutes</code></td>
+<td><code>60</code></td>
+<td>Sweep of expired temporary (STS) credentials</td>
+</tr>
+<tr>
+<td><code>ontul.audit.log.cleanup.interval.hours</code></td>
+<td><code>12</code></td>
+<td>Pruning of local audit entries past <code>ontul.audit.log.retention.days</code></td>
+</tr>
+<tr>
+<td><code>ontul.job.log.max.lines</code></td>
+<td><code>10000</code></td>
+<td>Log lines kept per job in memory</td>
+</tr>
+<tr>
+<td><code>ontul.job.log.roll.lines</code></td>
+<td><code>2000</code></td>
+<td>Lines buffered before a segment of the job log is written</td>
+</tr>
+<tr>
+<td><code>ontul.dq.runs.max</code></td>
+<td><code>2000</code></td>
+<td>Data Quality runs kept; the oldest are dropped</td>
+</tr>
+<tr>
+<td><code>ontul.iam.policy.cache.max.entries</code></td>
+<td><code>10000</code></td>
+<td>Entries of the policy-evaluation cache</td>
+</tr>
+<tr>
+<td><code>ontul.query.topn.heap.max.rows</code></td>
+<td><code>100000</code></td>
+<td><code>ORDER BY … LIMIT n</code> keeps a heap of n rows up to this n; above it the rows are sorted</td>
+</tr>
+<tr>
+<td><code>ontul.ontology.query.max.rows</code></td>
+<td><code>10000</code></td>
+<td>Most rows one ontology read returns</td>
+</tr>
+<tr>
+<td><code>ontul.cdc.preview.max.empty.polls</code></td>
+<td><code>3</code></td>
+<td>Empty polls before a CDC preview stops waiting</td>
+</tr>
+<tr>
+<td><code>ontul.neorunbase.sink.batch.size</code></td>
+<td><code>500</code></td>
+<td>Rows per JDBC batch of the NeorunBase sink</td>
+</tr>
+<tr>
+<td><code>ontul.lance.read.batch.size</code></td>
+<td><code>8192</code></td>
+<td>Rows per batch read from Lance</td>
+</tr>
+<tr>
+<td><code>ontul.lance.polaris.max.list.pages</code></td>
+<td><code>10000</code></td>
+<td>Most pages followed when listing a Polaris generic-table namespace</td>
+</tr>
+<tr>
+<td><code>ontul.lance.polaris.connect.timeout.seconds</code> / <code>.request.timeout.seconds</code></td>
+<td><code>10</code> / <code>30</code></td>
+<td>Lance catalog calls to Polaris</td>
+</tr>
+<tr>
+<td><code>ontul.connector.rest.connect.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>REST operation connector</td>
+</tr>
+<tr>
+<td><code>ontul.dq.webhook.connect.timeout.seconds</code> / <code>.request.timeout.seconds</code></td>
+<td><code>5</code> / <code>10</code></td>
+<td>Data Quality webhook notifications</td>
+</tr>
+<tr>
+<td><code>ontul.stream.sink.http.connect.timeout.seconds</code> / <code>.request.timeout.seconds</code></td>
+<td><code>10</code> / <code>30</code></td>
+<td>HTTP and Elasticsearch streaming sinks</td>
+</tr>
+<tr>
+<td><code>ontul.stream.kafka.metadata.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Kafka source: waiting for partition metadata and offsets</td>
+</tr>
+<tr>
+<td><code>ontul.worker.failure.report.retry.ms</code></td>
+<td><code>60000</code></td>
+<td>A worker that could not report a failed streaming task tries again after this long</td>
+</tr>
+</tbody>
+</table>
+<p>The MCP server is a separate process: pass <code>-Dontul.mcp.query.default.rows=100</code> (rows returned when the
+caller gives no limit) and <code>-Dontul.mcp.query.max.rows=1000</code> on its command line.</p>
 <h2 id="client-sdk-properties-ontuluser">Client / SDK Properties (<code>ontul.user.*</code>)</h2>
 <p>These properties are <strong>not</strong> used by the server directly. They are set on the client side — by the SDK, JDBC driver, or job submission — via system properties (<code>-D</code>) or environment variables. They are listed in <code>ontul.properties</code> for reference only.</p>
 <table>

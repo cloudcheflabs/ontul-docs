@@ -3597,6 +3597,9 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>curl<span class="w"> </span>http://localhost:8080/v1/api/job/history<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Token </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span>
 </code></pre></div>
+<p>An administrator gets every user's jobs, anyone else their own (before 1.1.0 a non-administrator's list was
+always empty). The Admin UI reads the history a page at a time: <code>GET /admin/job/history?offset=0&amp;limit=20</code>
+answers <code>{"jobs": [...], "total", "offset", "limit"}</code>, where <code>total</code> counts only the caller's jobs.</p>
 <h3 id="stream-job-logs">Stream Job Logs</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># All logs</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>curl<span class="w"> </span>http://localhost:8080/v1/api/job/<span class="o">{</span>jobId<span class="o">}</span>/log<span class="w"> </span><span class="se">\</span>

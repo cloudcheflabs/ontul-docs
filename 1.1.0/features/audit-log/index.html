@@ -3384,11 +3384,16 @@ window. Adding the column to the tiered schema is planned.</p>
 <td><code>limit</code></td>
 <td>Max events returned, newest first. Default <code>200</code>, capped at <code>ontul.audit.viewer.max.page</code> (default <code>5000</code>)</td>
 </tr>
+<tr>
+<td><code>before</code></td>
+<td>Page through older events: <code>before=0</code> starts at the newest, then pass the answer's <code>nextBefore</code>. The answer gains <code>hasMore</code> and, while it is true, <code>nextBefore</code>. A page never ends inside a millisecond, so no event is skipped or repeated and a page may hold a few more or fewer events than <code>limit</code>. Without <code>before</code> the answer is unchanged</td>
+</tr>
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GET /admin/audit?engine=trino&amp;action=read&amp;q=orders&amp;limit=200
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>GET /admin/audit?from=1792281600000&amp;to=1792368000000&amp;table=sales.orders
 </code></pre></div>
+<p>The Admin UI's <strong>Audit Search</strong> page uses <code>before</code>: it shows a page of results (50 / 100 / 500 rows) with <em>Older</em> / <em>Newer</em>, so older events are reached by paging instead of by narrowing the time range.</p>
 <p>The cap exists because one request merges the local store with a scan of the tiered tables; narrow with <code>from</code> / <code>to</code> and filters to reach further back rather than raising <code>limit</code>.</p>
 <p>In the Admin UI's Audit overview, <strong>Fetch max</strong> sets <code>limit</code> (how many events are fetched; the toolbar
 shows how many came back), while the <strong>Rows</strong> selector of the <em>Recent events</em> and drill-down tables

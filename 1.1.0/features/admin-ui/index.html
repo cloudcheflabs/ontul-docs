@@ -3385,6 +3385,18 @@ Arrow type under its name and <code>NULL</code> shown as such.</p>
   text are masked. <strong>Clear view</strong> hides the list in this browser; the server keeps its history.</li>
 </ul>
 <h3 id="catalog-browser">Catalog Browser</h3>
+<div class="admonition note">
+<p class="admonition-title">Long lists (1.1.0)</p>
+<p>Lists that grow are shown a page at a time, and none is cut off silently:</p>
+<ul>
+<li><strong>Catalog Browser</strong> — schemas and tables 100 at a time with a name filter (<code>GET /admin/catalog/browse/schemas?catalog=&amp;q=&amp;offset=&amp;limit=</code> and <code>…/tables?catalog=&amp;schema=&amp;…</code>, answering <code>{items, total, offset, limit}</code> of what the caller may see). A column list cut by the row cap says so.</li>
+<li><strong>Jobs &amp; Queries</strong> — <em>History</em> 20 jobs at a time (<code>GET /admin/job/history?offset=&amp;limit=</code> → <code>{jobs, total, offset, limit}</code>; without parameters the newest 100 as before). A running job's log fetches only new lines and draws the last 2,000, with <em>Show earlier lines</em>. <em>Queries</em> pages through the stored query history.</li>
+<li><strong>SQL Query → Query History</strong> — every statement of the last <code>ontul.query.history.retention.days</code> days, from all masters, 50 at a time with a text filter (<code>GET /admin/query/history?limit=&amp;before=&amp;q=&amp;status=&amp;user=</code> → <code>{history, nextBefore, hasMore}</code>; without parameters the newest 200 as before).</li>
+<li><strong>Audit Search</strong>, <strong>Data Quality</strong> (runs, tables) and <strong>Maintenance → Job History</strong> (20 at a time, filter by table name and status).</li>
+<li><strong>IAM</strong> — Users, Groups, Policies and STS Sessions 20 at a time with a name filter.</li>
+</ul>
+<p>A non-administrator's pages and totals cover only what they may see.</p>
+</div>
 <p>Point-and-click walk through a catalog: <strong>Catalogs → Schemas → Tables</strong>, then the selected table's
 column list and a sample of up to 100 rows. It is the counterpart to typing <code>SHOW SCHEMAS</code>,
 <code>SHOW TABLES</code>, <code>DESCRIBE</code> and <code>SELECT</code> by hand — for the times you do not yet know what to type.</p>

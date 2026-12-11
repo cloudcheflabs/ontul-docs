@@ -3234,8 +3234,11 @@ request: s3-host &lt;- UnknownHostException: s3-host</code> — in the SQL error
 the master log (with the stack trace).</p>
 <p><strong>History per table.</strong> <code>GET /admin/maintenance/history</code> filters on one table (exact <code>catalog.schema.table</code>) by
 <code>?table=</code>, the <code>X-Table-Key</code> header, or the older <code>X-Table-Filter</code> header; plus <code>status</code> (<code>ok</code>, <code>skipped</code>,
-<code>error</code>), <code>operation</code>, <code>since</code>, <code>until</code> and <code>limit</code>. The Maintenance page has the same table filter above the
-Job History. <code>POST /admin/maintenance/run</code> without <code>tableKey</code>, with an unknown <code>operation</code>, or with a body that
+<code>error</code>), <code>operation</code>, <code>since</code>, <code>until</code> and <code>limit</code> (default 100). With <code>offset</code> the answer is one page —
+<code>{"history": [...], "total": n, "offset": 0, "limit": 20, "tables": [...]}</code>, newest first, <code>limit</code> 1–1000
+(default 20), <code>tables</code> being every table that has history — instead of the plain array. History is kept for
+30 days. The Maintenance page shows the Job History 20 entries at a time with <em>Previous</em> / <em>Next</em>, and
+filters it by status and by table name: type any part of the name (<code>tableLike=</code>, case-insensitive; <code>table=</code> remains the exact match). <code>POST /admin/maintenance/run</code> without <code>tableKey</code>, with an unknown <code>operation</code>, or with a body that
 is not a JSON object answers <code>400</code> with a message (it used to be a <code>500</code>).</p>
 <p><strong>Finding tables and saved configurations.</strong> <code>GET /admin/maintenance/tables?q=&amp;limit=</code> returns the Iceberg
 tables whose <code>catalog.schema.table</code> contains <code>q</code> (case-insensitive; exact name first, then names starting

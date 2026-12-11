@@ -3080,6 +3080,12 @@ plus <code>dq_run_id</code> and <code>dq_rule</code>, so one row appears once pe
 </tbody>
 </table>
 <p>Snapshot ids are sent as text: they are 64-bit numbers a browser would round.</p>
+<p><code>GET /runs</code> and <code>GET /overview</code> answer one page when <code>offset</code> is given: <code>?offset=0&amp;limit=20</code> (limit 1–500,
+default 20) returns <code>{"runs"|"tables": […], "total", "offset", "limit"}</code>, newest run first, where <code>total</code>
+counts only what the caller may read; <code>runs</code> also takes <code>onMain=true</code> (finished runs on main only) and
+<code>overview</code> takes <code>q</code> (case-insensitive part of the table name). Out-of-range or non-numeric values are
+refused with <code>400</code>. Without <code>offset</code> both answer as before (<code>runs</code>: the newest <code>limit</code> runs, default 50).
+The Admin UI pages both lists; the pass rate shown for a table is always that of its last 20 runs on main.</p>
 <h2 id="triggers">Triggers</h2>
 <p>Besides a manual run and the publish gate, a table can be checked</p>
 <ul>
