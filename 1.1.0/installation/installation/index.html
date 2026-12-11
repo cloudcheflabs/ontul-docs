@@ -783,6 +783,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#upgrading-to-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading to 1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#nginx-reverse-proxy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3046,6 +3057,29 @@
 </code></pre></div>
 <p>With no argument, <code>bin/stop-master.sh</code> stops the Master running from this installation. The start script names the PID file after the instance's port (<code>bin/master-&lt;port&gt;.pid</code>, the admin port), and the stop script looks there. When several Masters run from the same installation it does not guess: it lists their ports and exits 1, and you pass the port of the one to stop, e.g. <code>bin/stop-master.sh 8080</code>. It reports "not running" only when no Master from this installation is running.
 <code>bin/stop-worker.sh</code> works the same way with the Worker's internal port.</p>
+<h3 id="upgrading-to-110">Upgrading to 1.1.0</h3>
+<p>Stop every Master and Worker, replace the installation on all nodes, then start the cluster again.
+A rolling replacement is not supported for 1.0.0 → 1.1.0:</p>
+<ul>
+<li>The internal master/worker port now <strong>refuses requests that are not encrypted</strong> with the cluster key
+  (<code>ontul.kms.encrypt.internal.protocol=true</code>, the default). A 1.0.0 node sends some requests unencrypted,
+  so a mixed cluster refuses them.</li>
+<li>The single sign-on core checks OIDC <code>nonce</code> and SAML <code>InResponseTo</code>; with masters of different releases a
+  login can fail.</li>
+</ul>
+<p>Behaviour that changes with 1.1.0 — check before upgrading:</p>
+<ul>
+<li>A single sign-on user whose name is also a local account is <strong>refused</strong> (see
+  <a href="../../features/sso/#a-directory-name-that-is-also-a-local-account">Single Sign-On</a>).</li>
+<li>Changing a password ends the other console sessions of that user; JDBC / Flight SQL connections opened
+  with the old password or a deleted access key end at their next call (see
+  <a href="../../features/iam/#sessions-password-changes-and-revocation-110">IAM</a>).</li>
+<li>New Iceberg tables default to format version 3 (<code>ontul.iceberg.default.format.version</code>).</li>
+<li>The query history is in memory only; <code>ontul.query.history.retention.days</code> and
+  <code>ontul.query.history.max.entries</code> were removed (the audit log is the durable record).</li>
+<li>New keys in <code>conf/ontul.properties</code>: <code>ontul.iceberg.s3.credentials</code>, <code>ontul.iceberg.fileio.http.client.type</code>,
+  <code>ontul.internal.nio.max.frame.bytes</code>, <code>ontul.cdc.stop.timeout.ms</code> (see <a href="../../reference/configuration/">Configuration</a>).</li>
+</ul>
 <h3 id="nginx-reverse-proxy">Nginx Reverse Proxy</h3>
 <p>In production, place Nginx in front of the Ontul Masters to provide TLS termination, load balancing, and a single entry point for clients.</p>
 <p>Ontul exposes two protocols that require separate Nginx configurations:</p>

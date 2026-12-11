@@ -2981,6 +2981,13 @@ mirroring Ontul's Iceberg credential-vending bypass):</p>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">&quot;s3.endpoint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;s3.accessKey&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;s3.secretKey&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;s3.region&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;us-east-1&quot;</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">S3 credentials</p>
+<p>A Lance catalog on Polaris uses Ontul's <strong>static</strong> S3 keys only. Polaris generic tables do not issue
+storage credentials, so registering a Lance catalog with <code>s3.credentials=vended</code> is refused with that
+reason — also when the Polaris catalog has STS on. See
+<a href="../../iceberg/integration/#s3-credentials-per-operation">S3 credentials per operation</a>.</p>
+</div>
 <h2 id="query-and-search">Query and search</h2>
 <p>Standard SQL scans flow straight into the Arrow engine; IAM column masking and row-level
 filters apply at the scan output (engine-side, connector-agnostic).</p>

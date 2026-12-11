@@ -1581,6 +1581,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-directory-name-that-is-also-a-local-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A directory name that is also a local account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stricter-assertion-checks-ccl-sso-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stricter assertion checks (ccl-sso 1.0.1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#password-storage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3093,6 +3115,28 @@ issued keep working until they expire — this cluster is not told about the cha
 safer.</p>
 <p>A federated session gets no refresh token for the same reason: renewing would keep
 someone signed in after the directory disabled them.</p>
+<h2 id="a-directory-name-that-is-also-a-local-account">A directory name that is also a local account</h2>
+<p>From 1.1.0, a federated login whose user name is also an account of this cluster is
+<strong>refused</strong>, with the reason shown on the sign-in screen (or a 403 from
+<code>POST /v1/api/auth/sso</code>). Before, such a login was handed the local account with its
+policies — whoever held <code>admin</code> in the directory became the administrator here,
+without that account's password.</p>
+<p>To let the person sign in through single sign-on, an administrator deletes or renames
+the local account. Clusters that created local accounts to give single sign-on users
+their own policies move those policies to groups and map the provider's groups to
+them.</p>
+<h2 id="stricter-assertion-checks-ccl-sso-101">Stricter assertion checks (ccl-sso 1.0.1)</h2>
+<p>1.1.0 ships the shared single sign-on core 1.0.1, which fixes SAML signature wrapping
+(a signed assertion could carry another, unsigned one) and checks more of what the
+provider sends:</p>
+<ul>
+<li><strong>SAML</strong> — an assertion must name this service provider as its audience when an SP
+  entity id is configured; a browser login's <code>Recipient</code> must be the ACS URL, it must
+  have <code>NotOnOrAfter</code>, and <code>InResponseTo</code> must be the request this cluster sent.
+  An assertion posted to the REST API on its own is checked for these when present.</li>
+<li><strong>OpenID Connect</strong> — the login sends a <code>nonce</code> and the ID token must carry it back.</li>
+</ul>
+<p>Every master must run the same release; with mixed versions a login can fail once.</p>
 <h2 id="password-storage">Password storage</h2>
 <p>Independent of SSO, local passwords are stored as PBKDF2-HMAC-SHA256 hashes.
 Values written under the previous unsalted SHA-256 still verify and are rewritten

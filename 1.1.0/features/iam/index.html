@@ -1426,6 +1426,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#sessions-password-changes-and-revocation-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions, password changes and revocation (1.1.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#default-admin-and-password-rotation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3131,6 +3142,15 @@
 </tbody>
 </table>
 <p>The MCP server and the SDK accept whichever credential is supplied via <code>ONTUL_USER_TOKEN</code>. Whatever IAM policies attach to that credential apply automatically — there is no separate authorization layer to configure on the client.</p>
+<h3 id="sessions-password-changes-and-revocation-110">Sessions, password changes and revocation (1.1.0)</h3>
+<p>A credential authenticates only while it is still valid — signed and unexpired is not enough:</p>
+<ul>
+<li><strong>Deleted user</strong> — every token of the user (console session, JWT used as a JDBC/Flight SQL token, refresh token) is refused at once.</li>
+<li><strong>Password change</strong> — a console session is tied to the password it was opened with. Changing the password (by the user, or a reset through the local recovery channel) ends every session opened before it at its next renewal (the access token itself lasts at most 15 minutes); the sign-in screen says why. The session that made the change goes on: it receives a session of the new password.</li>
+<li><strong>Flight SQL / JDBC connections</strong> — a connection authenticates once and then uses a bearer the server issued. That bearer stays tied to the credential the connection opened with: after the password is changed, the access key is deleted, deactivated or expires, or the user is removed, the next call is refused with <em>"Flight SQL session ended … Connect again"</em>. Long-lived connection pools must reconnect on that error.</li>
+<li><strong>STS temporary credentials</strong> — end when the access key they were issued from is deleted, deactivated or expires, not only at their own expiry.</li>
+<li><strong>An access key id alone</strong> is never a credential: it authenticates only together with its secret (an id in a token field is refused).</li>
+</ul>
 <h3 id="default-admin-and-password-rotation">Default admin and password rotation</h3>
 <p>The cluster is bootstrapped with a default <code>admin</code> user. When the master starts with the literal password <code>admin</code> (the out-of-the-box value), the user is flagged <code>requirePasswordChange=true</code> and <strong>every privileged REST and Flight SQL endpoint returns 403 until the password is rotated</strong>. This gate applies only to:</p>
 <ol>

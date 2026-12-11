@@ -3408,7 +3408,12 @@
 <tr>
 <td><code>ontul.kms.encrypt.internal.protocol</code></td>
 <td><code>true</code></td>
-<td>When <code>true</code>, internal NIO control-protocol message payloads are KMS envelope-encrypted in transit between master and workers using the key id below.</td>
+<td>When <code>true</code>, internal NIO control-protocol message payloads are KMS envelope-encrypted in transit between master and workers using the key id below, <strong>and the receiving side enforces it</strong> (from 1.1.0): the internal port has no login, so a request that is not encrypted with the cluster key — or does not decrypt — is refused with a reason and never processed. Only the KMS key exchange and the health/readiness checks are accepted in plaintext. Must be the same on every node, and every master and worker must run the same release (restart the whole cluster when upgrading; see <a href="../../installation/installation/#upgrading-to-110">Upgrading to 1.1.0</a>). <code>false</code> = payloads cross the network in the clear and anyone who reaches the port can send requests.</td>
+</tr>
+<tr>
+<td><code>ontul.internal.nio.max.frame.bytes</code></td>
+<td><code>268435456</code></td>
+<td>Largest frame (bytes, 256 MB) the internal master/worker port reads. A connection announcing a larger or a negative/too-small length — bytes that are not this protocol, such as an HTTP request sent to the port — is closed with a warning; other connections are not affected. Raise it only if a legitimate internal message is refused (the warning names this key).</td>
 </tr>
 <tr>
 <td><code>ontul.kms.internal.protocol.key.id</code></td>
@@ -3657,7 +3662,7 @@
 <tr>
 <td><code>ontul.query.history.max.size</code></td>
 <td><code>200</code></td>
-<td>Maximum number of finished queries retained in the in-memory query history (shown in the Admin UI). Oldest entries are evicted once the cap is reached.</td>
+<td>Maximum number of finished queries retained in the in-memory query history (shown in the Admin UI). Oldest entries are evicted once the cap is reached. The history is per master and is not kept across a restart: the durable record of every statement is the audit log. (<code>ontul.query.history.retention.days</code> and <code>ontul.query.history.max.entries</code> of earlier 1.1.0 builds were removed.)</td>
 </tr>
 <tr>
 <td><code>ontul.query.max.global.concurrency</code></td>
@@ -3673,16 +3678,6 @@
 <td><code>ontul.query.default.timeout.ms</code></td>
 <td><code>300000</code></td>
 <td>Default per-query execution timeout (ms, 5 minutes) when a query/job does not specify its own. Long-running queries exceeding this are cancelled.</td>
-</tr>
-<tr>
-<td><code>ontul.query.history.retention.days</code></td>
-<td><code>7</code></td>
-<td>Days a statement stays in the query history. The history is stored on each master's disk (<code>&lt;base data dir&gt;/query-history</code>) and survives a restart; SQL text and errors are stored with secrets masked</td>
-</tr>
-<tr>
-<td><code>ontul.query.history.max.entries</code></td>
-<td><code>100000</code></td>
-<td>Most statements kept per master; the oldest are dropped first</td>
 </tr>
 <tr>
 <td><code>ontul.query.max.memory.bytes</code></td>
@@ -3750,14 +3745,29 @@
 <td>Default AWS region used whenever none is otherwise specified — for S3 data access (when <code>s3.region</code> is absent) and for SigV4-signing Glue REST requests (when neither <code>catalog.rest.signing.region</code> nor <code>s3.region</code> is set). The single fallback for every Iceberg AWS region.</td>
 </tr>
 <tr>
-<td><code>ontul.iceberg.rest.credential.vending.bypass</code></td>
-<td><code>true</code></td>
-<td>Suppress catalog-vended S3 credentials (Polaris STS-subscoped tokens / Glue Lake Formation) so Ontul reads and writes S3 directly with the configured static keys, keeping Ontul IAM the authoritative access boundary. Leave <code>true</code> (the only tested path; S3-compatible servers reject the STS temp keys Polaris would otherwise vend).</td>
+<td><code>ontul.iceberg.s3.credentials</code></td>
+<td><code>static</code></td>
+<td>Whose S3 credentials an Iceberg (REST) catalog uses for table files — the server default for catalogs registered without the catalog property <code>s3.credentials</code>. <code>static</code>: Ontul's own S3 keys from the catalog config (or its S3 connection); the catalog's credential vending is not used, whether the catalog has STS on or off. <code>vended</code>: no static keys; Ontul asks the catalog for temporary credentials per table, <strong>as the user the operation runs for</strong>, and uses them only for that table's files. A catalog that issues none is an error, never a fallback to static keys. Any other value is refused. Each operation can choose for itself — see <a href="../../iceberg/integration/#s3-credentials-per-operation">S3 credentials per operation</a>.</td>
 </tr>
 <tr>
-<td><code>ontul.iceberg.default.format.version</code></td>
-<td><code>3</code></td>
-<td>Default Iceberg table format version for newly created tables (<code>3</code> from 1.1.0; it was <code>2</code> in 1.0.0). <code>2</code> = position-delete files; <code>3</code> = deletion vectors (Puffin), row lineage, variant. Existing tables keep their own version, <code>TBLPROPERTIES ('format-version'='2')</code> keeps one table on v2, and all versions are read and written. On <code>3</code>, <code>DELETE</code>/<code>UPDATE</code>/<code>MERGE</code> write deletion vectors instead of position-delete files. See <a href="../../iceberg/integration/#format-version-3-deletion-vectors">Iceberg Integration</a>.</td>
+<td><code>ontul.iceberg.vended.table.reuse.ms</code></td>
+<td><code>60000</code></td>
+<td>Vended mode, on workers: a table loaded for one split of a scan is reused for the other splits for this long (each load makes the catalog issue credentials), while its schema is the one the query planned with.</td>
+</tr>
+<tr>
+<td><code>ontul.iceberg.vended.refresh.margin.ms</code></td>
+<td><code>300000</code></td>
+<td>Vended mode: a reused table is loaded again this long before its credentials expire.</td>
+</tr>
+<tr>
+<td><code>ontul.iceberg.fileio.http.client.type</code></td>
+<td><code>urlconnection</code></td>
+<td>HTTP client of the S3 clients Iceberg builds itself (with catalog-issued credentials, every one): <code>urlconnection</code> (shipped) or <code>apache</code>. Iceberg 1.12's <code>apache</code> is the AWS SDK's Apache 5 client, which this distribution does not ship — choosing it fails the first read or write with <code>NoClassDefFoundError</code>. A catalog may set <code>http-client.type</code> itself.</td>
+</tr>
+<tr>
+<td><code>ontul.iceberg.rest.credential.vending.bypass</code></td>
+<td><code>true</code></td>
+<td><strong>Superseded by <code>ontul.iceberg.s3.credentials</code></strong> (read only when that key is absent; <code>false</code> = vended). Suppress catalog-vended S3 credentials (Polaris STS-subscoped tokens / Glue Lake Formation) so Ontul reads and writes S3 directly with the configured static keys, keeping Ontul IAM the authoritative access boundary. Leave <code>true</code> (the only tested path; S3-compatible servers reject the STS temp keys Polaris would otherwise vend).</td>
 </tr>
 </tbody>
 </table>
@@ -4183,6 +4193,11 @@ list and History tab are consistent regardless of which master serves the reques
 <td><code>ontul.flow.history.max.runs</code></td>
 <td><code>20</code></td>
 <td>Maximum run records retained per flow in the replicated run history (History tab).</td>
+</tr>
+<tr>
+<td><code>ontul.cdc.stop.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Milliseconds a stopped CDC source waits for its Debezium engine to finish stopping (closing its replication connection) before it is forced. A forced stop can leave the PostgreSQL WAL sender running, which keeps the replication slot active: the slot is then not dropped when the flow is deleted and PostgreSQL keeps its WAL.</td>
 </tr>
 </tbody>
 </table>

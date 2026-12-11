@@ -1882,10 +1882,38 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#polaris-catalog-stsunavailable-true-is-required" class="md-nav__link">
+  <a href="#polaris-catalog-for-static-keys-stsunavailable-true" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Polaris catalog: stsUnavailable: true is required
+        Polaris catalog for static keys: stsUnavailable: true
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-credentials-per-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 credentials per operation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S3 credentials per operation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who decides
       
     </span>
   </a>
@@ -1893,10 +1921,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#no-vended-credentials" class="md-nav__link">
+  <a href="#when-the-catalog-refuses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        No vended credentials
+        When the catalog refuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lance
       
     </span>
   </a>
@@ -3335,8 +3374,8 @@
 </li>
 </ul>
 <p>A reload of a catalog that is still serving keeps the current connector if the new one cannot be built.</p>
-<h3 id="polaris-catalog-stsunavailable-true-is-required">Polaris catalog: <code>stsUnavailable: true</code> is required</h3>
-<p>When the Polaris catalog itself is created (a one-time admin step on the Polaris side), its <code>storageConfigInfo</code> <strong>must</strong> include <code>stsUnavailable: true</code>:</p>
+<h3 id="polaris-catalog-for-static-keys-stsunavailable-true">Polaris catalog for static keys: <code>stsUnavailable: true</code></h3>
+<p>When Ontul uses <strong>static keys</strong> (<code>s3.credentials=static</code>, the default) against an S3 server that has no STS shared with Polaris (ShannonStore, most S3-compatible servers), create the Polaris catalog with <code>stsUnavailable: true</code> in its <code>storageConfigInfo</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">&quot;catalog&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my_catalog&quot;</span><span class="p">,</span>
@@ -3353,8 +3392,55 @@
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="p">}</span>
 </code></pre></div>
 <p>Without <code>stsUnavailable</code>, Polaris transparently calls AssumeRole on its bootstrap credentials and hands the resulting <code>ASIA*</code>-prefixed temporary key to the Iceberg client. ShannonStore and other S3-compatible servers that don't share an STS endpoint with Polaris cannot validate those temporary keys, and every S3 request returns <code>401 Forbidden: The security token included in the request is invalid</code>. The <code>POLARIS_FEATURES_SKIP_CREDENTIAL_SUBSCOPING_INDIRECTION</code> environment flag only suppresses the second AssumeRole; the first still happens unless the catalog itself opts out via <code>stsUnavailable: true</code>.</p>
-<h3 id="no-vended-credentials">No vended credentials</h3>
-<p>Ontul sends <code>header.X-Iceberg-Access-Delegation: ""</code> on every catalog call so Polaris does not vend credentials, and additionally <strong>reflectively replaces the <code>io</code> field of <code>RESTTableOperations</code></strong> with a <code>S3FileIO</code> wired to the static <code>s3.accessKey</code> / <code>s3.secretKey</code> from the catalog config. This second step is required because Iceberg's commit path writes the new <code>metadata.json</code> through the operations' internal <code>io</code> field directly, not via the public <code>io()</code> accessor a wrapper can override. With both layers in place, every read and write — including the metadata write that lands a new snapshot — uses Ontul-managed credentials. Polaris-side table IAM is intentionally bypassed; Ontul IAM is the authoritative policy boundary across catalogs/jobs/sources/sinks.</p>
+<h2 id="s3-credentials-per-operation">S3 credentials per operation</h2>
+<p>From 1.1.0, Ontul reads and writes a table's files with one of two kinds of S3 credentials:</p>
+<table>
+<thead>
+<tr>
+<th><code>s3.credentials</code></th>
+<th>What Ontul uses</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static</code> (default)</td>
+<td>Ontul's own S3 keys from the catalog config (or its S3 connection). The catalog's credential vending is not used, whether the catalog has STS on or off. Ontul IAM is the only access boundary.</td>
+<td>nothing on the catalog side</td>
+</tr>
+<tr>
+<td><code>vended</code></td>
+<td>Temporary credentials the catalog issues <strong>for that table, as the user the operation runs for</strong> (<code>X-Iceberg-Access-Delegation: vended-credentials</code>). No static keys are used.</td>
+<td>a catalog that issues credentials (Polaris with STS on) <strong>and</strong> verifies Ontul users — the Ontul authorization extension of Polaris enabled and pointing at this cluster</td>
+</tr>
+</tbody>
+</table>
+<p>The two are never mixed: a catalog that issues no credentials in <code>vended</code> mode is an error, never a fallback to static keys. Any value other than <code>static</code> or <code>vended</code> is refused with the accepted values.</p>
+<h3 id="who-decides">Who decides</h3>
+<p>The first of these that is set wins:</p>
+<ol>
+<li><strong>The operation</strong><ul>
+<li>SQL session (JDBC, Flight SQL, SDK session): <code>SET ontul.iceberg.s3.credentials = 'vended'</code></li>
+<li>REST <code>POST /admin/query/execute</code>: <code>"s3Credentials": "vended"</code> next to the statement (a <code>SET</code> over REST is refused — no session keeps it)</li>
+<li>Batch / Python / jar job config: <code>"ontul.iceberg.s3.credentials": "vended"</code>; <code>bin/submit.sh --s3-credentials vended</code></li>
+<li>Java SDK: <code>OntulSession.builder()...s3Credentials("vended")</code>; Python SDK: <code>Session(..., s3_credentials="vended")</code>; or the system property <code>ontul.job.s3.credentials</code> / environment variable <code>ONTUL_JOB_S3_CREDENTIALS</code></li>
+<li>Streaming jobs and Flows: the job / Flow setting (Flow screen: <em>S3 credentials for this flow</em>)</li>
+<li>Table maintenance: per table (<em>S3 credentials for this table's maintenance</em>) and per manual run. Scheduled runs use the credentials of the user who saved the table's settings.</li>
+</ul>
+</li>
+<li><strong>The catalog</strong>: catalog property <code>s3.credentials</code></li>
+<li><strong>The server</strong>: <code>ontul.iceberg.s3.credentials</code> (see <a href="../../reference/configuration/#iceberg-catalog-rest">Configuration</a>)</li>
+<li><code>static</code></li>
+</ol>
+<p>Work with no user (system maintenance without an owner) always uses static keys.</p>
+<h3 id="when-the-catalog-refuses">When the catalog refuses</h3>
+<p>With <code>vended</code>, the catalog decides as the user. Ontul does not retry a refusal; it says what it means:</p>
+<ul>
+<li><strong>The catalog did not accept the user's token</strong> — the Ontul authorization extension is not enabled on the catalog service, or points at another cluster. Enable it, or use <code>static</code>.</li>
+<li><strong>The catalog's authorization does not allow the operation</strong> — the user has no IAM policy for it in Ontul, <strong>or the table has column, row-filter or masking policies for this user</strong>. A catalog cannot issue storage credentials that honour those (the credentials open whole files). Grant the policy, or run the operation with <code>static</code> — Ontul then enforces column, row and masking policies itself.</li>
+</ul>
+<h3 id="lance">Lance</h3>
+<p>A Lance catalog on Polaris (generic tables) supports <code>static</code> only: Polaris generic tables do not issue storage credentials. Registering one with <code>s3.credentials=vended</code> is refused with that reason.</p>
 <h2 id="ddl">DDL</h2>
 <table>
 <thead>
