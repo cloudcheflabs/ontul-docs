@@ -254,6 +254,10 @@ ALTER TABLE ice.sales.orders EXECUTE remove_orphan_files(older_than_hours => 72)
 REMOVE ORPHAN FILES ice.sales.orders;
 ```
 
+Files of every snapshot that still exists are kept, as are the files of a table whose name merely starts with this
+one's (`orders_2025` beside `orders`). If anything needed to decide cannot be read, nothing is deleted and the command
+fails with the reason.
+
 > Verified: after compaction + expiry, `remove_orphan_files(dry_run => true)` reports
 > `scanned=23 wouldDelete=14` yet the table still has all 10 rows (nothing deleted).
 >

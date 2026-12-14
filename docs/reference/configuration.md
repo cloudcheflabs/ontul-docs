@@ -220,6 +220,8 @@ See [Audit Log](../features/audit-log.md) for the full feature description.
 | Property | Default | Description |
 | --- | --- | --- |
 | `ontul.job.history.dir` | `${ontul.base.data.dir}/job-history` | Directory where submitted-job history and job logs are stored. Accepts a local path or an S3 path (e.g. `s3://bucket/ontul/job-history`). If a jobLogs S3 storage connection is configured in the Admin UI, that S3 location overrides this value. |
+| `ontul.job.history.s3.listing.cache.ms` | `5000` | With job logs on S3: how long the list of job records read from there is kept. |
+| `ontul.job.history.s3.cache.jobs` | `2000` | With job logs on S3: how many job records are kept in memory. |
 | `ontul.job.credential.ttl.ms` | `604800000` | Lifetime (ms, default 7 days) of the credential the master mints for a job a **worker** drives (BATCH in worker mode, CLASS, PYTHON). The worker-side driver calls back into Flight SQL **as the job's submitter** with it, so the job has exactly its submitter's rights. When the job config carries `ontul.user.accessKey` / `ontul.user.secretKey`, those are used instead. A job that outlives the TTL can no longer query; raise it for very long batch jobs. The token is never stored in the job config. |
 | `ontul.job.large.row.threshold` | `100000` | Row-count threshold above which a job's result set is treated as "large" and handled via the streaming/spill path rather than buffered fully in memory. |
 | `ontul.driver.sync.chunk.size.bytes` | `4194304` (4 MiB) | Chunk size used when the master streams an uploaded JDBC driver JAR out to the workers. Larger chunks mean fewer round-trips on a fast network; smaller chunks keep each NIO frame (and its retry cost) small on a lossy one. |
@@ -287,6 +289,11 @@ Server-wide defaults for streaming jobs ([Streaming Guide](../streaming/guide.md
 | `ontul.streaming.log.interval.ms` | `30000` | Interval (ms) between streaming progress log lines. |
 | `ontul.streaming.exactly.once` *(JVM system property)* | `true` | Exactly-once Iceberg sink: the master commits every worker's files of a checkpoint in one Iceberg commit stamped with the checkpoint id and offsets. `false` restores per-worker commits (at-least-once). Job override: `ontul.streaming.exactly.once` in the job config. |
 
+## Observability (OpenTelemetry)
+
+Collecting: `ontul.telemetry.*`; sending Ontul's own telemetry: `ontul.otel.export.*`. Both are off by default. See
+[Observability](../features/telemetry.md#settings) for the most used keys; `ontul.properties` describes every one.
+
 ## Ontul Flow
 
 Tuning for the named streaming-pipeline registry ([Ontul Flow](../streaming/flow.md)). A running
@@ -298,6 +305,7 @@ list and History tab are consistent regardless of which master serves the reques
 | `ontul.flow.status.persist.interval.ms` | `5000` | How often the owning master persists a running flow's live status + records to the replicated metadata store (`flow.status.<name>` / `flow.history.<name>`). Lower = fresher Flow list at the cost of more metadata writes/broadcasts. |
 | `ontul.flow.status.freshness.ms` | `15000` | A persisted flow.status snapshot older than this is treated as stale (the flow is shown as not-running until the owner refreshes it). Keep it a few multiples of the persist interval. |
 | `ontul.flow.history.max.runs` | `20` | Maximum run records retained per flow in the replicated run history (History tab). |
+| `ontul.flow.iceberg.batch.rows` | `10000` | Rows an Iceberg source of a flow reads at a time. |
 | `ontul.cdc.stop.timeout.ms` | `10000` | Milliseconds a stopped CDC source waits for its Debezium engine to finish stopping (closing its replication connection) before it is forced. A forced stop can leave the PostgreSQL WAL sender running, which keeps the replication slot active: the slot is then not dropped when the flow is deleted and PostgreSQL keeps its WAL. |
 
 ### Rejected records, schema drift and lag

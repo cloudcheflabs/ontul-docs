@@ -68,6 +68,7 @@ nav:
       - "Admin Password Recovery": features/admin-password-recovery.md
       - "Data Lineage": features/data-lineage.md
       - "Audit Log": features/audit-log.md
+      - "Observability (OpenTelemetry)": features/telemetry.md
       - "Encryption & KMS": features/encryption.md
       - "Geospatial Support": features/geospatial.md
       - "High Availability": features/high-availability.md
