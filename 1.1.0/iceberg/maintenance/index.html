@@ -1545,6 +1545,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability (OpenTelemetry)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/encryption/" class="md-nav__link">
         
   
@@ -3218,6 +3246,9 @@ now-unreferenced physical files behind on some object stores).</p>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1">-- Shorthand</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">REMOVE</span><span class="w"> </span><span class="n">ORPHAN</span><span class="w"> </span><span class="n">FILES</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
 </code></pre></div>
+<p>Files of every snapshot that still exists are kept, as are the files of a table whose name merely starts with this
+one's (<code>orders_2025</code> beside <code>orders</code>). If anything needed to decide cannot be read, nothing is deleted and the command
+fails with the reason.</p>
 <blockquote>
 <p>Verified: after compaction + expiry, <code>remove_orphan_files(dry_run =&gt; true)</code> reports
 <code>scanned=23 wouldDelete=14</code> yet the table still has all 10 rows (nothing deleted).</p>

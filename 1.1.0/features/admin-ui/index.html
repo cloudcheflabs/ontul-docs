@@ -1646,6 +1646,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lance-maintenance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1963,6 +1974,34 @@
     
   
     Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability (OpenTelemetry)
   
 
     
@@ -3571,6 +3610,10 @@ may read and sees only the tables they may read in the graph. See <a href="../da
 <p>Both pages take a <strong>time range</strong> (<em>Any time</em>, <em>Last hour</em>, <em>Last 24h</em>, <em>Last 7 days</em>, <em>Last 30 days</em>,
 or <strong>Custom range…</strong> with From / To pickers) and a maximum number of events, and say so when a result
 is cut at that maximum.</p>
+<h3 id="observability">Observability</h3>
+<p>Logs, Traces, Service map, Metrics and Dashboards (with Alerts) over the telemetry applications send to this cluster,
+and <strong>OpenTelemetry Export</strong> (administrators) for sending Ontul's own. See
+<a href="../telemetry/">Observability (OpenTelemetry)</a>.</p>
 <p>On the overview, <strong>Fetch max</strong> (100 / 400 / 1000 / 5000, capped by <code>ontul.audit.viewer.max.page</code>) is
 how many of the newest events are fetched from the server — the toolbar says how many were — and the
 <strong>Recent events</strong> table and the drill-down table each have a <strong>Rows</strong> selector (50 / 100 / 500, default

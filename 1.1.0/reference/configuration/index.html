@@ -1545,6 +1545,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability (OpenTelemetry)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/encryption/" class="md-nav__link">
         
   
@@ -2349,6 +2377,17 @@
     <span class="md-ellipsis">
       
         Streaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observability-opentelemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability (OpenTelemetry)
       
     </span>
   </a>
@@ -3936,6 +3975,16 @@ See <a href="../../features/cluster-maintenance/">Cluster Maintenance Mode</a>.<
 <td>Directory where submitted-job history and job logs are stored. Accepts a local path or an S3 path (e.g. <code>s3://bucket/ontul/job-history</code>). If a jobLogs S3 storage connection is configured in the Admin UI, that S3 location overrides this value.</td>
 </tr>
 <tr>
+<td><code>ontul.job.history.s3.listing.cache.ms</code></td>
+<td><code>5000</code></td>
+<td>With job logs on S3: how long the list of job records read from there is kept.</td>
+</tr>
+<tr>
+<td><code>ontul.job.history.s3.cache.jobs</code></td>
+<td><code>2000</code></td>
+<td>With job logs on S3: how many job records are kept in memory.</td>
+</tr>
+<tr>
 <td><code>ontul.job.credential.ttl.ms</code></td>
 <td><code>604800000</code></td>
 <td>Lifetime (ms, default 7 days) of the credential the master mints for a job a <strong>worker</strong> drives (BATCH in worker mode, CLASS, PYTHON). The worker-side driver calls back into Flight SQL <strong>as the job's submitter</strong> with it, so the job has exactly its submitter's rights. When the job config carries <code>ontul.user.accessKey</code> / <code>ontul.user.secretKey</code>, those are used instead. A job that outlives the TTL can no longer query; raise it for very long batch jobs. The token is never stored in the job config.</td>
@@ -4166,6 +4215,9 @@ See <a href="../../features/cluster-maintenance/">Cluster Maintenance Mode</a>.<
 </tr>
 </tbody>
 </table>
+<h2 id="observability-opentelemetry">Observability (OpenTelemetry)</h2>
+<p>Collecting: <code>ontul.telemetry.*</code>; sending Ontul's own telemetry: <code>ontul.otel.export.*</code>. Both are off by default. See
+<a href="../../features/telemetry/#settings">Observability</a> for the most used keys; <code>ontul.properties</code> describes every one.</p>
 <h2 id="ontul-flow">Ontul Flow</h2>
 <p>Tuning for the named streaming-pipeline registry (<a href="../../streaming/flow/">Ontul Flow</a>). A running
 flow's live status + run history are replicated across masters via the metadata store so the Flow
@@ -4193,6 +4245,11 @@ list and History tab are consistent regardless of which master serves the reques
 <td><code>ontul.flow.history.max.runs</code></td>
 <td><code>20</code></td>
 <td>Maximum run records retained per flow in the replicated run history (History tab).</td>
+</tr>
+<tr>
+<td><code>ontul.flow.iceberg.batch.rows</code></td>
+<td><code>10000</code></td>
+<td>Rows an Iceberg source of a flow reads at a time.</td>
 </tr>
 <tr>
 <td><code>ontul.cdc.stop.timeout.ms</code></td>
