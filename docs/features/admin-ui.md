@@ -424,6 +424,12 @@ Both pages take a **time range** (*Any time*, *Last hour*, *Last 24h*, *Last 7 d
 or **Custom range…** with From / To pickers) and a maximum number of events, and say so when a result
 is cut at that maximum.
 
+### Observability
+
+Logs, Traces, Service map, Metrics and Dashboards (with Alerts) over the telemetry applications send to this cluster,
+and **OpenTelemetry Export** (administrators) for sending Ontul's own. See
+[Observability (OpenTelemetry)](telemetry.md).
+
 On the overview, **Fetch max** (100 / 400 / 1000 / 5000, capped by `ontul.audit.viewer.max.page`) is
 how many of the newest events are fetched from the server — the toolbar says how many were — and the
 **Recent events** table and the drill-down table each have a **Rows** selector (50 / 100 / 500, default

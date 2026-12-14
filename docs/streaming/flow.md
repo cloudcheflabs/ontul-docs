@@ -60,7 +60,7 @@ The editor has three areas:
     - **Metrics** — status, source phase, records processed, and an ingestion-throughput sparkline.
     - **Logs** — the running job's log, streamed and auto-scrolled (like the cluster topology log
       viewer).
-    - **History** — every run of this flow with start/end time, duration, records and who ran it.
+    - **History** — every run of this flow with start/end time, duration, records, who ran it and, when it failed, why.
 - **Inspector** (right) — per-node configuration.
 
 ## Connectors
@@ -74,8 +74,17 @@ Every connector shown is backed by a real engine `StreamSource` / `StreamSink`.
 | **Kafka** | Consume a topic | connection (KAFKA), topic, format (`json`/`avro`), consumer group |
 | **Database CDC** | Debezium change-data-capture | database (`postgres`/`mysql`/`sqlserver`/`oracle`/`db2`), connection, tables, snapshot (`initial`/`never`) |
 | **Iceberg** | Incremental read of an Iceberg table | table (`catalog.schema.table`), mode (`append` or `changelog` — the latter emits I/U/D with a `__op` column), start (`latest` — only snapshots committed after the flow starts, or `all` — the whole table first; `earliest` is accepted as a synonym for `all`) |
+| **Receiver** | OpenTelemetry logs, traces or metrics sent to this cluster; see [Observability](../features/telemetry.md) | signal (`logs`/`traces`/`metrics`); one running flow per signal |
 | **File / object** | Poll an S3 prefix for new newline-delimited objects | connection (S3), path (`s3://bucket/prefix/`), format |
 | **NeorunBase** | Poll a NeorunBase (Lakebase OLTP) table | mode (`rest`/`jdbc`), endpoint/JDBC URL, poll query, cursor column |
+
+An **Iceberg** source in `append` mode reads each new data file once, also after a restart and with another number of
+workers. The position is part of the flow's checkpoint. When the snapshot it would go on from has been expired, the flow
+stops and says so; reset it to start from the current data, or set `failOnDataLoss: false` on the source to go on and
+accept the gap. Keep snapshots at least as long as a flow may stand still.
+
+**New flow from a template…** on the Flow page fills in a flow that goes on from the collected telemetry: errors to a
+table, to Kafka or to a webhook, and requests per minute with percentiles.
 
 All five relational **Debezium** connectors are bundled — Postgres, MySQL/MariaDB, SQL Server, Oracle
 and Db2 — with their JDBC drivers. Credentials resolve from the registered
@@ -101,6 +110,19 @@ produces on Kafka Connect.
 Iceberg, JDBC (without a window) and transactional Kafka (from a Kafka source) are **exactly-once**
 across failures and Stop/Start; the others are at-least-once and never drop a record — see
 [Delivery guarantees](guide.md#delivery-guarantees).
+
+A window can compute `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` and the percentiles `P50`, `P90`, `P95` and `P99`. Percentiles
+are estimated to within about 1 % of the value, with a fixed amount of memory for each group:
+
+```json
+{ "type": "WINDOW", "value": "TUMBLING(SIZE 1 MINUTES)|ts" },
+{ "type": "GROUP_BY", "value": "service_name, name" },
+{ "type": "AGG", "value": "COUNT(*) AS requests, P95(duration_nanos) AS p95_nanos" }
+```
+
+Rows may arrive up to `allowedLatenessMs` (by event time) after newer ones; later rows are left out of a window that
+is already written. The files of one Iceberg commit are always taken together, so a flow that catches up after a stop
+gives the same result as one that kept running.
 
 ### CDC apply — Iceberg & JDBC
 
