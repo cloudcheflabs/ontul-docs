@@ -154,7 +154,15 @@ UPDATE ice.sales.orders SET price = 99.99, order_date = DATE '2024-03-01' WHERE 
 
 `CREATE TABLE ... AS SELECT` takes each column's type from the query, so
 `CAST(o_orderdate AS TIMESTAMP)` becomes a `timestamp` column and `CAST(x AS DECIMAL(12,2))` becomes a
-`decimal(12,2)` column. `ALTER TABLE ... ADD COLUMN` accepts the same type names.
+`decimal(12,2)` column. `ALTER TABLE ... ADD COLUMN` and `ALTER COLUMN ... SET DATA TYPE` accept the
+same type names.
+
+A precision on `TIMESTAMP(p)` / `TIME(p)` is accepted from 0 to 6 (Iceberg keeps microseconds), so DDL
+written for Trino or Spark — `TIMESTAMP(6) WITH TIME ZONE`, `TIMESTAMP(3)` — creates `timestamptz` and
+`timestamp` columns. `VARCHAR(n)`, `CHAR(n)`, `CHARACTER VARYING(n)` and `NVARCHAR(n)` are `string`.
+Since 1.1.0 a type `CREATE TABLE` cannot map is **refused** with the list of accepted types — a precision
+above 6 (`TIMESTAMP(9)`), `TIME WITH TIME ZONE`, or an unknown name. Earlier releases created such a
+column silently as `string`.
 
 Every write path — `INSERT`, CTAS, `UPDATE`, `MERGE` and streaming sinks — converts a value to the
 column's type in one place. A value the column cannot hold fails the write and names the column. It is

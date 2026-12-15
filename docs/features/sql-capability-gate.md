@@ -116,7 +116,15 @@ signature — which reads as if the function did not exist.
 - **`DELETE`, `UPDATE`, `MERGE INTO` predicates.** These never reach the operator pipeline: they are
   evaluated row-by-row by a separate evaluator that handles composite and non-equi conditions, typed
   literals and n-ary `AND`/`OR`. A `DELETE FROM t WHERE a = 1 AND b = 2 AND c = 3` or a `MERGE … ON
-  t.id = s.id AND t.region = s.region` works exactly as before.
+  t.id = s.id AND t.region = s.region` works exactly as before. Since 1.1.0 a side of a comparison may
+  also be arithmetic over numeric columns and literals — `+`, `-`, `*` and `MOD` (for example
+  `DELETE FROM t WHERE MOD(id, 2) = 0` or `WHERE amount - id * 10 > 0`). A `NULL` operand never matches,
+  and `MOD(x, 0)` fails the statement. Anything the evaluator cannot compile (division, other
+  functions) refuses the statement with *"Cannot compile DELETE predicate"* — it never deletes by a
+  guess.
+- **Row counts of `DELETE` / `UPDATE`.** The command tag (`DELETE n`) counts the rows the statement
+  actually removed: rows an earlier delete already removed (position deletes or deletion vectors) are
+  not counted again, and a statement that matches nothing commits no snapshot.
 - **`CREATE VIEW`.** Only the view's output schema is derived at creation time. An Iceberg view is a
   catalog object other engines (Trino, Spark) also read, so creating one does not require the body to
   be Ontul-executable. The gate applies when the view is **queried** through Ontul.

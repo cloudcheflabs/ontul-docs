@@ -116,9 +116,18 @@ Response: `{"status":"ok","ingested":2}`.
 - The body may be a single event or an array.
 - `ts` (epoch millis) is the time the access happened. It is optional — when omitted, the server time is used. A plugin that reports asynchronously should send the access time; the event is still tiered correctly even if it arrives after newer events have been tiered (see [How tiering picks events](#how-tiering-picks-events)).
 - `decision` is optional (older plugins omit it); when present it is stored and searchable.
-- Recording an event for **another** user (`userId` different from the caller) needs administrator access —
-  engine plugins use an administrator's token. Any other caller may only record events as themselves, so a
-  user cannot forge another person's audit trail (`403`).
+- Recording an event for **another** user (`userId` different from the caller) needs administrator access,
+  or (1.1.0) the action `audit:Record` on `audit:user:<that user>` — so an engine plugin can run as a
+  dedicated, non-administrator service principal. For example, a policy that lets a Spark plugin record
+  events only for users whose names start with `spark-`:
+
+    ```json
+    {"Version": "2012-10-17", "Statement": [
+      {"Effect": "Allow", "Action": ["audit:Record"], "Resource": ["audit:user:spark-*"]}]}
+    ```
+
+  Any other caller may only record events as themselves, so a user cannot forge another person's audit
+  trail (`403`, with the user and the grant it would need in the message).
 - `GET /admin/audit` returns a non-administrator's own events only; changing the audit settings needs
   administrator access.
 - Ingested events are indistinguishable from native ones in search, filters, and the Admin UI, other than their `source`.

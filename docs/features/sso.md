@@ -43,6 +43,13 @@ whose account lives in LDAP or Active Directory types their normal password into
 the normal form, which is the point of supporting that provider: there is nothing
 extra to learn.
 
+The same holds for SQL clients (1.1.0): a JDBC / Arrow Flight SQL connection that
+signs in with a user name and password tries the local account first and then the
+directory, so `jdbc:arrow-flight-sql://…?user=alice&password=<directory password>`
+works without a token. The directory's group mapping decides what the connection may
+do, exactly as for the console; a directory name that is also a local account is
+refused with the same reason (see below).
+
 ## What decides permissions
 
 Nothing about the provider does. A federated identity arrives carrying group
