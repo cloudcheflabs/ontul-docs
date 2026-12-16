@@ -129,6 +129,22 @@ bin/start-worker.sh \
   -Dontul.worker.internal.port=29998
 ```
 
+### Object Storage over HTTPS with a Private CA
+
+When the S3 endpoint (an `s3.endpoint` of a connection or catalog) is HTTPS with a certificate signed by your own CA, every Master and Worker must trust that CA, in two places:
+
+- **The JVM** (Iceberg, Hadoop S3A for files and `WRITE_S3`, `read_s3()`, connection tests): a trust store holding the JDK's CAs plus yours, given in `JAVA_OPTS` before the start scripts run. A store set this way replaces the JDK default, so start from the JDK's `cacerts`:
+
+```bash
+cp "$JAVA_HOME/lib/security/cacerts" /etc/ontul/truststore.jks
+keytool -importcert -noprompt -alias my-ca -file my-ca.pem -keystore /etc/ontul/truststore.jks -storepass changeit
+export JAVA_OPTS="$JAVA_OPTS -Djavax.net.ssl.trustStore=/etc/ontul/truststore.jks -Djavax.net.ssl.trustStorePassword=changeit"
+```
+
+- **The operating system** (Lance, whose storage client is native and does not read the JVM trust store): add the CA to the OS store (`update-ca-certificates` / `update-ca-trust`), or set `SSL_CERT_FILE` to a PEM bundle of the system CAs plus yours before starting the node.
+
+Without the first, Iceberg and file reads fail with a certificate path error. Without the second, Lance tables fail with `Generic S3 error: Error performing list request`.
+
 ### Stopping
 
 ```bash
