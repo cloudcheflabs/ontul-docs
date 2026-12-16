@@ -69,9 +69,27 @@ If a connection breaks before the answer arrives, the client sends the batch aga
 
 **Traces.** Search by service, operation, duration or errors; a trace opens as a timeline with the attributes, events and logs of each span. **Service Map** shows which service calls which, with rate, errors and duration.
 
-**Metrics.** Gauges, sums (as a rate) and histograms (as percentiles), split by an attribute.
+**Metrics.** Pick a metric and how it is drawn: lines, bars, a table of the values, or a heatmap for a histogram. A **query** has these parts:
 
-**Dashboards** put metric and log panels together. **Alerts** compare a metric or a number of log lines with a limit every minute and use the notification targets of [Data Quality](data-quality.md).
+| Part | What it does |
+|---|---|
+| Statistic | gauges: `avg`, `min`, `max`, `last`; counters: `rate` (per second), `increase` (per step); histograms: `p50`, `p90`, `p95`, `p99`, `avg`, `rate` |
+| Aggregate | how the exporters of one line are put together: `sum`, `avg`, `min`, `max`. For example, the heap of a process is the `sum` of the `last` value of each memory pool |
+| Split by | one line per value of a label: `service`, `instance` (service.instance.id), `host` (host.name), a point attribute such as `http.route`, or a resource attribute as `resource.<key>`. Several labels are separated by commas |
+| Filter | `key=value`, `key!=value`, `key=~regex`, `key!~regex`, separated by commas, on the same labels. Example: `jvm.memory.type=heap,http.response.status_code=~5..` |
+
+The time step adapts to the range and is never shorter than the interval between points, so an agent that exports every 60 seconds draws 1-minute steps without gaps. As in Prometheus, a cumulative counter or histogram counts from its first point in the range.
+
+**Dashboards** arrange panels on a 12-column grid. A panel shows one or more queries as a **time series**, **bars**, **stat** (one large number with a sparkline), **gauge**, **bar gauge**, **heatmap**, **table**, or a count of **log lines**. Each panel has a unit (bytes, seconds, percent, requests per second, …), decimals, min and max, stacking, fill, log scale, a legend (a list, or a table with mean, max, min, last, first, sum) and **thresholds** that color the value and draw lines on the chart.
+
+- The panels of a dashboard share one crosshair. Drag across a chart to zoom in. **Zoom out** doubles the range, and the arrows move it earlier or later.
+- Click a legend entry to draw only that series; Ctrl/⌘-click adds or removes series.
+- **Variables** (for example `$service` and `$instance`) are lists above the panels, read from the collected data. Queries use them in a service, filter or split. Choosing **All** leaves the filter out. The choice is part of the link.
+- **Inspect** shows the values of a panel, **Explore** opens its query on the Metrics screen, and **View** shows it full screen.
+- Panels below the visible part of the page are read when they are scrolled to.
+- **Built-in dashboards** come with Ontul: **JVM** (memory, threads, CPU, GC; for the OpenTelemetry Java agent and Cloud Chef Labs products), **HTTP servers** (rate, errors, latency percentiles and heatmap, from `http.server.request.duration`) and **Kafka** (the JMX metrics of the agent's `kafka-broker` rules). They are read-only: **Save as copy** to change one.
+
+**Alerts** compare a metric or a number of log lines with a limit every minute and use the notification targets of [Data Quality](data-quality.md). A metric alert can filter and aggregate in the same way as a query.
 
 ## Who may see what
 
@@ -129,6 +147,10 @@ All keys start with `ontul.telemetry.` (collecting) or `ontul.otel.export.` (sen
 | `ontul.telemetry.retention.days.logs`, `.traces`, `.metrics` | 14, 14, 90 | Used when collecting is started |
 | `ontul.telemetry.search.max.lines` | 5000 | Lines in one answer |
 | `ontul.telemetry.tail.buffer.bytes` | 16 MB per worker | Newest lines kept in memory for **Live** |
+| `ontul.telemetry.metrics.max.points` | 200000 | Points one metric query may read |
+| `ontul.telemetry.metrics.max.steps` | 240 | Most time steps on one chart |
+| `ontul.telemetry.metrics.max.series` | 20 | Lines one query draws (the largest) |
+| `ontul.telemetry.dashboard.max.panels`, `.max.queries` | 30, 8 | Panels on one dashboard, queries in one panel |
 
 ## Limits
 

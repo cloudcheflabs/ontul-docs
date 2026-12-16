@@ -73,7 +73,6 @@ Two consequences worth knowing:
 | A `LIMIT` / `OFFSET` that is not a number (a parameter) | Inline the number |
 | Scalar functions the gate does not admit — `POWER`, `SQRT`, `CHAR_LENGTH`, `POSITION`, `TRIM`, … | A [UDF](udf.md), or a built-in extension (see [below](#functions-the-gate-admits)) |
 | Unary minus (`-x`) | `(0 - x)` |
-| `IN (...)` / `BETWEEN` in the **SELECT list** (they survive as `SEARCH(Sarg[…])`) | Explicit `OR` / `AND` comparisons. Both are fine in `WHERE` |
 | String literal containing `'` | — |
 | `LIKE … ESCAPE` | Plain `LIKE`; `%` and `_` are the only wildcards, everything else is literal |
 | Dynamic parameters (`?`) | Inline the value — the plan is shipped as text |
