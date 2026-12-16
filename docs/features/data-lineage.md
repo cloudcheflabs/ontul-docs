@@ -119,8 +119,10 @@ Ontul is not only the source of lineage — it is also a **collection point** fo
 
 The endpoint lives at the server root, **not** under `/admin`:
 
-Recording lineage needs administrator access (engine plugins use an administrator's token): the graph is
-governance metadata every user reads, so a non-administrator gets `403`.
+Recording lineage needs administrator access, or (1.1.0) the action `lineage:Record` on
+`lineage:table:<target>` (for example `lineage:table:lake.curated.*`), so an engine plugin can run as a
+non-administrator service principal limited to the tables it writes. The graph is governance metadata
+every user reads, so any other caller gets `403`.
 
 ```
 POST /v1/api/lineage

@@ -192,6 +192,19 @@ Equivalent for JDBC and S3 sinks:
 
 When a `connectionId` is present, any per-property override (`source.kafka.bootstrap.servers`, `accessKey`, `password`, …) is **merged on top** of the stored properties. This is the recommended way to override a single value (e.g., a per-job consumer group) without restating credentials.
 
+### SQL: `WRITE_S3` and `read_s3()`
+
+The server-side S3 statements take the connection as an option; its endpoint and keys are used, and an inline option still wins:
+
+```sql
+WRITE_S3 's3://warehouse/exports/regions' 'parquet' 'connectionId=warehouse-s3'
+  AS SELECT r_regionkey AS id, r_name AS name FROM tpch.tiny.region;
+
+SELECT count(*) FROM read_s3('s3://warehouse/exports/regions', 'parquet', 'connectionId=warehouse-s3');
+```
+
+`WRITE_S3` with neither a `connectionId` nor `accessKey` / `secretKey` is refused with what it needs. A `read_s3()` that cannot answer says why (`read_s3 failed: no data at …` when nothing is at the path, or the read error).
+
 ## Catalogs Reference Connections by ID
 
 Catalogs use the same mechanism — the catalog config carries the connection ID, not raw credentials:

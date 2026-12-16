@@ -180,6 +180,9 @@ working and an existing Deny cannot be stepped around by the rename.
 | Semantic views, retrievers, object types: list / get / invoke | `data:SelectTable` | `<catalog>.<schema>.<name>` (no prefix) | |
 | UDF in a query / register / drop (`GLOBAL` scope: `_GLOBAL`) | `UDF:EXECUTE` / `UDF:CREATE` / `UDF:DROP` | `udf:<name>` | |
 | `ai_verdict()` / `ai_verdict_one()` | `AI:DECIDE` | `connection:<connectionId>` | |
+| Record an audit event for another user (`POST /v1/api/audit`, engine plugins) | `audit:Record` | `audit:user:<user>` | |
+| Record a lineage edge (`POST /v1/api/lineage`, engine plugins) | `lineage:Record` | `lineage:table:<catalog>.<schema>.<table>` (the target) | |
+| Send telemetry to the gateway / run a telemetry receiver (see [Telemetry](telemetry.md)) | `telemetry:Write` / `telemetry:Receive` | `telemetry:signal:<logs\|traces\|metrics>` | |
 | `CALL` an action / workflow / operation | `ontology:InvokeAction` / `InvokeWorkflow` / `InvokeOperation` | `<catalog>.<schema>.<action>` (operation: `operation:<catalog>:<op>`) | |
 | Certify an ontology object | `ontology:Certify` | `ontology.<schema>.<name>` | |
 
