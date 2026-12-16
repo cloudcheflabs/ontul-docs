@@ -2975,8 +2975,44 @@
 </table>
 <p>1,000 lines are shown at first (up to 5,000 at a time) with <strong>Load older lines</strong> for more; the bars count every line that matches. <strong>Live</strong> shows new lines within about a second, from the receivers' memory, before they are in the table. A line opens to its full text, attributes and, when it has one, its trace.</p>
 <p><strong>Traces.</strong> Search by service, operation, duration or errors; a trace opens as a timeline with the attributes, events and logs of each span. <strong>Service Map</strong> shows which service calls which, with rate, errors and duration.</p>
-<p><strong>Metrics.</strong> Gauges, sums (as a rate) and histograms (as percentiles), split by an attribute.</p>
-<p><strong>Dashboards</strong> put metric and log panels together. <strong>Alerts</strong> compare a metric or a number of log lines with a limit every minute and use the notification targets of <a href="../data-quality/">Data Quality</a>.</p>
+<p><strong>Metrics.</strong> Pick a metric and how it is drawn: lines, bars, a table of the values, or a heatmap for a histogram. A <strong>query</strong> has these parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statistic</td>
+<td>gauges: <code>avg</code>, <code>min</code>, <code>max</code>, <code>last</code>; counters: <code>rate</code> (per second), <code>increase</code> (per step); histograms: <code>p50</code>, <code>p90</code>, <code>p95</code>, <code>p99</code>, <code>avg</code>, <code>rate</code></td>
+</tr>
+<tr>
+<td>Aggregate</td>
+<td>how the exporters of one line are put together: <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>. For example, the heap of a process is the <code>sum</code> of the <code>last</code> value of each memory pool</td>
+</tr>
+<tr>
+<td>Split by</td>
+<td>one line per value of a label: <code>service</code>, <code>instance</code> (service.instance.id), <code>host</code> (host.name), a point attribute such as <code>http.route</code>, or a resource attribute as <code>resource.&lt;key&gt;</code>. Several labels are separated by commas</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td><code>key=value</code>, <code>key!=value</code>, <code>key=~regex</code>, <code>key!~regex</code>, separated by commas, on the same labels. Example: <code>jvm.memory.type=heap,http.response.status_code=~5..</code></td>
+</tr>
+</tbody>
+</table>
+<p>The time step adapts to the range and is never shorter than the interval between points, so an agent that exports every 60 seconds draws 1-minute steps without gaps. As in Prometheus, a cumulative counter or histogram counts from its first point in the range.</p>
+<p><strong>Dashboards</strong> arrange panels on a 12-column grid. A panel shows one or more queries as a <strong>time series</strong>, <strong>bars</strong>, <strong>stat</strong> (one large number with a sparkline), <strong>gauge</strong>, <strong>bar gauge</strong>, <strong>heatmap</strong>, <strong>table</strong>, or a count of <strong>log lines</strong>. Each panel has a unit (bytes, seconds, percent, requests per second, …), decimals, min and max, stacking, fill, log scale, a legend (a list, or a table with mean, max, min, last, first, sum) and <strong>thresholds</strong> that color the value and draw lines on the chart.</p>
+<ul>
+<li>The panels of a dashboard share one crosshair. Drag across a chart to zoom in. <strong>Zoom out</strong> doubles the range, and the arrows move it earlier or later.</li>
+<li>Click a legend entry to draw only that series; Ctrl/⌘-click adds or removes series.</li>
+<li><strong>Variables</strong> (for example <code>$service</code> and <code>$instance</code>) are lists above the panels, read from the collected data. Queries use them in a service, filter or split. Choosing <strong>All</strong> leaves the filter out. The choice is part of the link.</li>
+<li><strong>Inspect</strong> shows the values of a panel, <strong>Explore</strong> opens its query on the Metrics screen, and <strong>View</strong> shows it full screen.</li>
+<li>Panels below the visible part of the page are read when they are scrolled to.</li>
+<li><strong>Built-in dashboards</strong> come with Ontul: <strong>JVM</strong> (memory, threads, CPU, GC; for the OpenTelemetry Java agent and Cloud Chef Labs products), <strong>HTTP servers</strong> (rate, errors, latency percentiles and heatmap, from <code>http.server.request.duration</code>) and <strong>Kafka</strong> (the JMX metrics of the agent's <code>kafka-broker</code> rules). They are read-only: <strong>Save as copy</strong> to change one.</li>
+</ul>
+<p><strong>Alerts</strong> compare a metric or a number of log lines with a limit every minute and use the notification targets of <a href="../data-quality/">Data Quality</a>. A metric alert can filter and aggregate in the same way as a query.</p>
 <h2 id="who-may-see-what">Who may see what</h2>
 <p>The screens run as the signed-in user, so <code>data:Select</code>, row filters and column masks on the three tables apply exactly as in SQL. To show a team only its own service:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
@@ -3043,6 +3079,26 @@
 <td><code>ontul.telemetry.tail.buffer.bytes</code></td>
 <td>16 MB per worker</td>
 <td>Newest lines kept in memory for <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>ontul.telemetry.metrics.max.points</code></td>
+<td>200000</td>
+<td>Points one metric query may read</td>
+</tr>
+<tr>
+<td><code>ontul.telemetry.metrics.max.steps</code></td>
+<td>240</td>
+<td>Most time steps on one chart</td>
+</tr>
+<tr>
+<td><code>ontul.telemetry.metrics.max.series</code></td>
+<td>20</td>
+<td>Lines one query draws (the largest)</td>
+</tr>
+<tr>
+<td><code>ontul.telemetry.dashboard.max.panels</code>, <code>.max.queries</code></td>
+<td>30, 8</td>
+<td>Panels on one dashboard, queries in one panel</td>
 </tr>
 </tbody>
 </table>
