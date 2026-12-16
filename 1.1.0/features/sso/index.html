@@ -2970,6 +2970,12 @@ server and every <code>/v1/api/*</code> endpoint accept it as they always did.</
 whose account lives in LDAP or Active Directory types their normal password into
 the normal form, which is the point of supporting that provider: there is nothing
 extra to learn.</p>
+<p>The same holds for SQL clients (1.1.0): a JDBC / Arrow Flight SQL connection that
+signs in with a user name and password tries the local account first and then the
+directory, so <code>jdbc:arrow-flight-sql://…?user=alice&amp;password=&lt;directory password&gt;</code>
+works without a token. The directory's group mapping decides what the connection may
+do, exactly as for the console; a directory name that is also a local account is
+refused with the same reason (see below).</p>
 <h2 id="what-decides-permissions">What decides permissions</h2>
 <p>Nothing about the provider does. A federated identity arrives carrying group
 names; those are mapped to groups <strong>on this cluster</strong>, and the policies attached

@@ -3150,7 +3150,14 @@ coordinator's final combine. <code>SUM</code> of a <code>DECIMAL(p, s)</code> is
 </code></pre></div>
 <p><code>CREATE TABLE ... AS SELECT</code> takes each column's type from the query, so
 <code>CAST(o_orderdate AS TIMESTAMP)</code> becomes a <code>timestamp</code> column and <code>CAST(x AS DECIMAL(12,2))</code> becomes a
-<code>decimal(12,2)</code> column. <code>ALTER TABLE ... ADD COLUMN</code> accepts the same type names.</p>
+<code>decimal(12,2)</code> column. <code>ALTER TABLE ... ADD COLUMN</code> and <code>ALTER COLUMN ... SET DATA TYPE</code> accept the
+same type names.</p>
+<p>A precision on <code>TIMESTAMP(p)</code> / <code>TIME(p)</code> is accepted from 0 to 6 (Iceberg keeps microseconds), so DDL
+written for Trino or Spark — <code>TIMESTAMP(6) WITH TIME ZONE</code>, <code>TIMESTAMP(3)</code> — creates <code>timestamptz</code> and
+<code>timestamp</code> columns. <code>VARCHAR(n)</code>, <code>CHAR(n)</code>, <code>CHARACTER VARYING(n)</code> and <code>NVARCHAR(n)</code> are <code>string</code>.
+Since 1.1.0 a type <code>CREATE TABLE</code> cannot map is <strong>refused</strong> with the list of accepted types — a precision
+above 6 (<code>TIMESTAMP(9)</code>), <code>TIME WITH TIME ZONE</code>, or an unknown name. Earlier releases created such a
+column silently as <code>string</code>.</p>
 <p>Every write path — <code>INSERT</code>, CTAS, <code>UPDATE</code>, <code>MERGE</code> and streaming sinks — converts a value to the
 column's type in one place. A value the column cannot hold fails the write and names the column. It is
 never stored as text, and never replaced with <code>NULL</code>.</p>

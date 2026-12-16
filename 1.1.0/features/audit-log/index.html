@@ -3197,13 +3197,21 @@ window. Adding the column to the tiered schema is planned.</p>
 <li>The body may be a single event or an array.</li>
 <li><code>ts</code> (epoch millis) is the time the access happened. It is optional — when omitted, the server time is used. A plugin that reports asynchronously should send the access time; the event is still tiered correctly even if it arrives after newer events have been tiered (see <a href="#how-tiering-picks-events">How tiering picks events</a>).</li>
 <li><code>decision</code> is optional (older plugins omit it); when present it is stored and searchable.</li>
-<li>Recording an event for <strong>another</strong> user (<code>userId</code> different from the caller) needs administrator access —
-  engine plugins use an administrator's token. Any other caller may only record events as themselves, so a
-  user cannot forge another person's audit trail (<code>403</code>).</li>
-<li><code>GET /admin/audit</code> returns a non-administrator's own events only; changing the audit settings needs
-  administrator access.</li>
-<li>Ingested events are indistinguishable from native ones in search, filters, and the Admin UI, other than their <code>source</code>.</li>
+<li>
+<p>Recording an event for <strong>another</strong> user (<code>userId</code> different from the caller) needs administrator access,
+  or (1.1.0) the action <code>audit:Record</code> on <code>audit:user:&lt;that user&gt;</code> — so an engine plugin can run as a
+  dedicated, non-administrator service principal. For example, a policy that lets a Spark plugin record
+  events only for users whose names start with <code>spark-</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2012-10-17&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p">{</span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;audit:Record&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;audit:user:spark-*&quot;</span><span class="p">]}]}</span>
+</code></pre></div>
+</li>
 </ul>
+<p>Any other caller may only record events as themselves, so a user cannot forge another person's audit
+  trail (<code>403</code>, with the user and the grant it would need in the message).
+- <code>GET /admin/audit</code> returns a non-administrator's own events only; changing the audit settings needs
+  administrator access.
+- Ingested events are indistinguishable from native ones in search, filters, and the Admin UI, other than their <code>source</code>.</p>
 <p>The companion lineage endpoint is <code>POST /v1/api/lineage</code> — see <a href="../data-lineage/#external-engine-lineage-ingestion">Data Lineage</a>.</p>
 <h2 id="access-model">Access Model</h2>
 <p>The audit log deliberately splits its read and write paths:</p>
@@ -3264,18 +3272,18 @@ window. Adding the column to the tiered schema is planned.</p>
 <p>A valid target is accepted, and its namespace is created as part of the check. The settings request may change only some keys (for example only the table); validation merges the request over what is already stored.</p>
 <h3 id="sweep-health">Sweep health</h3>
 <p><code>GET /admin/audit/settings</code> returns the stored settings plus the leader's sweep status:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;audit.tier.mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;audit.tier.iceberg.table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.ops.audit_events&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;audit.tier.retain.local.days&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;7&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&quot;tierStatus&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">&quot;lastSuccessMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1792287336163</span><span class="p">,</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">&quot;lastFailureMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">&quot;lastError&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">&quot;retainLocalDays&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;audit.tier.mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">&quot;audit.tier.iceberg.table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.ops.audit_events&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">&quot;audit.tier.retain.local.days&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;7&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">&quot;tierStatus&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">&quot;lastSuccessMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1792287336163</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">&quot;lastFailureMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">&quot;lastError&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">&quot;retainLocalDays&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>lastError</code> is <code>null</code> while the sweep is healthy. When a sweep fails, the error is kept here (as well as in the master log, as <code>Audit tiering sweep failed (retry in Ns); RocksDB keeps collecting: …</code>) and the sweep retries with exponential backoff (30 s doubling up to 10 min). Records keep accumulating locally in the meantime — nothing is pruned until it has been tiered.</p>
 <h3 id="only-the-leader-tiers">Only the leader tiers</h3>
@@ -3355,10 +3363,10 @@ window. Adding the column to the tiered schema is planned.</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="n">audit_events</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">source</span><span class="p">;</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="n">audit_events</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">&#39;2026-10-01 00:00:00&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">tables</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;%sales.orders%&#39;</span><span class="p">;</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="ss">&quot;audit_events$snapshots&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">-- commit history</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="n">audit_events</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">source</span><span class="p">;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="n">audit_events</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">event_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">&#39;2026-10-01 00:00:00&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">tables</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;%sales.orders%&#39;</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ops</span><span class="p">.</span><span class="ss">&quot;audit_events$snapshots&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">-- commit history</span>
 </code></pre></div>
 <h3 id="automatic-table-maintenance-itm">Automatic Table Maintenance (ITM)</h3>
 <p>The audit table receives one commit per tiering sweep, so it accrues many small data files and snapshots. When tiering to Iceberg is enabled, Ontul <strong>auto-registers the audit table for periodic <a href="../../iceberg/maintenance/">Iceberg Table Maintenance</a></strong> — by default an <strong>hourly</strong> job that runs compaction, snapshot expiry (retaining the last 24 commits), and orphan-file cleanup. The registration is refreshed on every settings save (so renaming the target table re-registers the new name) and the entry is visible and editable on the Admin UI <strong>Maintenance</strong> page. See <code>ontul.audit.tier.maintenance.*</code> in the configuration table.</p>
@@ -3372,7 +3380,7 @@ window. Adding the column to the tiered schema is planned.</p>
 <p>Step 2 is skipped only when it cannot change the answer: when the local store alone fills the page with events newer than the local-retention cutoff — everything that recent is still local, so no tiered-only event can rank above them.</p>
 <p>Only <strong>Iceberg</strong> tiers are read back. History tiered in <code>parquet</code> mode is durable in S3 but is not shown by the viewer once it has been pruned locally — query the Parquet files directly (for example with <code>read_s3()</code>), or keep <code>audit.tier.retain.local.days</code> long enough to cover the period you review in the UI.</p>
 <p>If a tiered table cannot be read, the local and readable results are still returned, with a <code>tierNote</code> explaining what was skipped:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tierNote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tiered audit partly unavailable: ice.old.audit_events: …&quot;</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tierNote&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tiered audit partly unavailable: ice.old.audit_events: …&quot;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <h2 id="search-and-filters">Search and Filters</h2>
 <p>The audit log supports rich search over the collected events — the filters apply to the local store and to the tiered tables alike:</p>
@@ -3418,8 +3426,8 @@ window. Adding the column to the tiered schema is planned.</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GET /admin/audit?engine=trino&amp;action=read&amp;q=orders&amp;limit=200
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>GET /admin/audit?from=1792281600000&amp;to=1792368000000&amp;table=sales.orders
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET /admin/audit?engine=trino&amp;action=read&amp;q=orders&amp;limit=200
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>GET /admin/audit?from=1792281600000&amp;to=1792368000000&amp;table=sales.orders
 </code></pre></div>
 <p>The Admin UI's <strong>Audit Search</strong> page uses <code>before</code>: it shows a page of results (50 / 100 / 500 rows) with <em>Older</em> / <em>Newer</em>, so older events are reached by paging instead of by narrowing the time range.</p>
 <p>The cap exists because one request merges the local store with a scan of the tiered tables; narrow with <code>from</code> / <code>to</code> and filters to reach further back rather than raising <code>limit</code>.</p>
@@ -3440,8 +3448,8 @@ server's order.</p>
 <p>Both pages show local and tiered events together (see <a href="#reading-the-full-history">Reading the Full History</a>); they can be opened directly by URL (<code>/admin/audit</code>, <code>/admin/audit/search</code>) or reloaded.</p>
 <h2 id="settings-api">Settings API</h2>
 <p>The runtime settings behind the Storage &amp; Retention panel:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET  /admin/audit/settings          # stored settings + tierStatus
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>POST /admin/audit/settings          # change any subset; validated, 400 on a bad target
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>GET  /admin/audit/settings          # stored settings + tierStatus
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>POST /admin/audit/settings          # change any subset; validated, 400 on a bad target
 </code></pre></div>
 <table>
 <thead>

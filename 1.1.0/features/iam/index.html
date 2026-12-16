@@ -3528,6 +3528,24 @@ working and an existing Deny cannot be stepped around by the rename.</p>
 <td></td>
 </tr>
 <tr>
+<td>Record an audit event for another user (<code>POST /v1/api/audit</code>, engine plugins)</td>
+<td><code>audit:Record</code></td>
+<td><code>audit:user:&lt;user&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Record a lineage edge (<code>POST /v1/api/lineage</code>, engine plugins)</td>
+<td><code>lineage:Record</code></td>
+<td><code>lineage:table:&lt;catalog&gt;.&lt;schema&gt;.&lt;table&gt;</code> (the target)</td>
+<td></td>
+</tr>
+<tr>
+<td>Send telemetry to the gateway / run a telemetry receiver (see <a href="../telemetry/">Telemetry</a>)</td>
+<td><code>telemetry:Write</code> / <code>telemetry:Receive</code></td>
+<td><code>telemetry:signal:&lt;logs\|traces\|metrics&gt;</code></td>
+<td></td>
+</tr>
+<tr>
 <td><code>CALL</code> an action / workflow / operation</td>
 <td><code>ontology:InvokeAction</code> / <code>InvokeWorkflow</code> / <code>InvokeOperation</code></td>
 <td><code>&lt;catalog&gt;.&lt;schema&gt;.&lt;action&gt;</code> (operation: <code>operation:&lt;catalog&gt;:&lt;op&gt;</code>)</td>

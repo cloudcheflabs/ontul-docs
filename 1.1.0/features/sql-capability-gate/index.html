@@ -3091,7 +3091,15 @@ allow list, not a new operator.</p>
 <li><strong><code>DELETE</code>, <code>UPDATE</code>, <code>MERGE INTO</code> predicates.</strong> These never reach the operator pipeline: they are
   evaluated row-by-row by a separate evaluator that handles composite and non-equi conditions, typed
   literals and n-ary <code>AND</code>/<code>OR</code>. A <code>DELETE FROM t WHERE a = 1 AND b = 2 AND c = 3</code> or a <code>MERGE … ON
-  t.id = s.id AND t.region = s.region</code> works exactly as before.</li>
+  t.id = s.id AND t.region = s.region</code> works exactly as before. Since 1.1.0 a side of a comparison may
+  also be arithmetic over numeric columns and literals — <code>+</code>, <code>-</code>, <code>*</code> and <code>MOD</code> (for example
+  <code>DELETE FROM t WHERE MOD(id, 2) = 0</code> or <code>WHERE amount - id * 10 &gt; 0</code>). A <code>NULL</code> operand never matches,
+  and <code>MOD(x, 0)</code> fails the statement. Anything the evaluator cannot compile (division, other
+  functions) refuses the statement with <em>"Cannot compile DELETE predicate"</em> — it never deletes by a
+  guess.</li>
+<li><strong>Row counts of <code>DELETE</code> / <code>UPDATE</code>.</strong> The command tag (<code>DELETE n</code>) counts the rows the statement
+  actually removed: rows an earlier delete already removed (position deletes or deletion vectors) are
+  not counted again, and a statement that matches nothing commits no snapshot.</li>
 <li><strong><code>CREATE VIEW</code>.</strong> Only the view's output schema is derived at creation time. An Iceberg view is a
   catalog object other engines (Trino, Spark) also read, so creating one does not require the body to
   be Ontul-executable. The gate applies when the view is <strong>queried</strong> through Ontul.</li>
