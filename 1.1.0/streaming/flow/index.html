@@ -2476,10 +2476,43 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choosing-a-write-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a write mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cdc-apply-iceberg-jdbc" class="md-nav__link">
     <span class="md-ellipsis">
       
         CDC apply — Iceberg &amp; JDBC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#history-scd-type-2-iceberg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        History — SCD Type 2 (Iceberg)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iceberg-iceberg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iceberg → Iceberg
       
     </span>
   </a>
@@ -3075,7 +3108,7 @@ Start/Stop/Delete actions. <strong>New flow</strong> opens the editor; clicking 
 <tr>
 <td><strong>Iceberg</strong></td>
 <td>Incremental read of an Iceberg table</td>
-<td>table (<code>catalog.schema.table</code>), mode (<code>append</code> or <code>changelog</code> — the latter emits I/U/D with a <code>__op</code> column), start (<code>latest</code> — only snapshots committed after the flow starts, or <code>all</code> — the whole table first; <code>earliest</code> is accepted as a synonym for <code>all</code>)</td>
+<td>table (<code>catalog.schema.table</code>), mode (<code>append</code> or <code>changelog</code> — the latter emits inserts, updates and deletes with a <code>__op</code> column), start (<code>latest</code> — only snapshots committed after the flow starts, or <code>all</code> — the rows the table holds first; <code>earliest</code> is accepted as a synonym for <code>all</code>)</td>
 </tr>
 <tr>
 <td><strong>Receiver</strong></td>
@@ -3098,6 +3131,12 @@ Start/Stop/Delete actions. <strong>New flow</strong> opens the editor; clicking 
 workers. The position is part of the flow's checkpoint. When the snapshot it would go on from has been expired, the flow
 stops and says so; reset it to start from the current data, or set <code>failOnDataLoss: false</code> on the source to go on and
 accept the gap. Keep snapshots at least as long as a flow may stand still.</p>
+<p>In <code>changelog</code> mode the source reads what each new snapshot changed: rows of added data files are <code>c</code>, rows hidden by
+added delete files (equality deletes, position deletes and v3 deletion vectors) are <code>d</code>. An <code>UPDATE</code> is a <code>d</code> of the
+old row and a <code>c</code> of the new one in the same snapshot. With start <code>all</code> it first copies the rows of the snapshot that
+is current when the flow starts, as <code>c</code>, read with that snapshot's deletes applied, and then follows the snapshots
+after it. The copy keeps its place in the checkpoint (the file and the rows handed over), so a restart in the middle of
+it goes on where it was. One worker reads a changelog: changes have an order.</p>
 <p><strong>New flow from a template…</strong> on the Flow page fills in a flow that goes on from the collected telemetry: errors to a
 table, to Kafka or to a webhook, and requests per minute with percentiles.</p>
 <p>All five relational <strong>Debezium</strong> connectors are bundled — Postgres, MySQL/MariaDB, SQL Server, Oracle
@@ -3119,8 +3158,8 @@ produces on Kafka Connect.</p>
 <tbody>
 <tr>
 <td><strong>Iceberg</strong></td>
-<td>Write to an Iceberg v2 table</td>
-<td>append · upsert · <strong>CDC apply</strong> (latest row per key, hard/soft/ignore delete)</td>
+<td>Write to an Iceberg table</td>
+<td>append · upsert · <strong>CDC apply</strong> (latest row per key, hard/soft/ignore delete) · <strong>History (SCD 2)</strong> (every version of a key)</td>
 </tr>
 <tr>
 <td><strong>JDBC</strong></td>
@@ -3166,67 +3205,302 @@ are estimated to within about 1 % of the value, with a fixed amount of memory fo
 <p>Rows may arrive up to <code>allowedLatenessMs</code> (by event time) after newer ones; later rows are left out of a window that
 is already written. The files of one Iceberg commit are always taken together, so a flow that catches up after a stop
 gives the same result as one that kept running.</p>
+<h3 id="choosing-a-write-mode">Choosing a write mode</h3>
+<p>A sink's write mode decides what one row of the target is. The same change stream gives very different tables:</p>
+<table>
+<thead>
+<tr>
+<th>Write mode</th>
+<th>One row per</th>
+<th>A delete</th>
+<th>The target is</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Append</strong></td>
+<td>event</td>
+<td>is a row too, with its kind in the operation column</td>
+<td>everything that happened, in order</td>
+<td>events, facts, an audit trail of changes</td>
+</tr>
+<tr>
+<td><strong>Upsert</strong></td>
+<td>key</td>
+<td>is not applied</td>
+<td>the latest row of each key, nothing removed</td>
+<td>rows that only get newer (the last reading of a sensor)</td>
+</tr>
+<tr>
+<td><strong>CDC apply</strong> (SCD Type 1)</td>
+<td>key</td>
+<td>removes the row (hard) or marks it (soft)</td>
+<td>a copy of the source as it is now</td>
+<td>replicas, current dimensions</td>
+</tr>
+<tr>
+<td><strong>History</strong> (SCD Type 2, Iceberg)</td>
+<td>version</td>
+<td>closes the current version</td>
+<td>every state each key was in, with when</td>
+<td>dimensions you report on "as of" a date</td>
+</tr>
+</tbody>
+</table>
+<p>An example. Customer 1 signs up in Seoul, moves to Busan, then to Daejeon, and leaves:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Append adds</th>
+<th>CDC apply holds</th>
+<th>History holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insert (Seoul)</td>
+<td>1 row</td>
+<td><code>1 Seoul</code></td>
+<td><code>1 Seoul  from t1  current</code></td>
+</tr>
+<tr>
+<td>update (Busan)</td>
+<td>1 row</td>
+<td><code>1 Busan</code></td>
+<td><code>1 Seoul  t1..t2</code>, <code>1 Busan  from t2  current</code></td>
+</tr>
+<tr>
+<td>update (Daejeon)</td>
+<td>1 row</td>
+<td><code>1 Daejeon</code></td>
+<td>..., <code>1 Busan  t2..t3</code>, <code>1 Daejeon  from t3  current</code></td>
+</tr>
+<tr>
+<td>delete</td>
+<td>1 row</td>
+<td><em>(no row)</em></td>
+<td>..., <code>1 Daejeon  t3..t4</code> (deleted)</td>
+</tr>
+<tr>
+<td><strong>rows in the end</strong></td>
+<td><strong>4</strong></td>
+<td><strong>0</strong></td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Append keeps the events; CDC apply keeps the present; History keeps the past and the present. A delete adds no row
+to History: it rewrites the current version with its end (and, with a deleted flag column, marks it deleted). The
+Flow builder says under <strong>Write mode</strong> what the chosen mode keeps.</p>
+<p>In Append the operation column of a change source (<code>__op</code>: <code>c</code>, <code>u</code>, <code>r</code> or <code>d</code>) is an ordinary column of the target,
+so the kind of each change is kept; rename it in the transform if you like (for example <code>__op AS change_kind</code>).</p>
 <h3 id="cdc-apply-iceberg-jdbc">CDC apply — Iceberg &amp; JDBC</h3>
-<p>When the source carries change events (a CDC source, or an Iceberg <code>changelog</code> source), the sink can
-<strong>materialize a replica</strong> instead of appending every event. Rows carry an operation column (<code>__op</code>:
-<code>c</code>/<code>u</code>/<code>r</code> = upsert, <code>d</code> = delete); the sink applies them by primary key:</p>
+<p>When the source carries change events (a CDC source, an Iceberg <code>changelog</code> source, or any source whose rows have an
+operation column), the sink can <strong>materialize a replica</strong> instead of appending every event. Rows carry an operation
+column (<code>__op</code>: <code>c</code>/<code>u</code>/<code>r</code> = upsert, <code>d</code> = delete); the sink applies them by primary key and keeps the latest row of
+each key:</p>
 <ul>
-<li><strong>Delete handling</strong> — <code>hard</code> (equality-delete tombstone, row removed at the next commit), <code>soft</code>
-  (row kept, a deleted-flag column set and a deleted-at timestamp stamped), or <code>ignore</code> (drop deletes).</li>
-<li><strong>Slowly-changing dimension</strong> (Iceberg) — <strong>Type 1</strong> overwrites in place; <strong>Type 2</strong> closes the
-  current version (sets <code>valid_to</code> + <code>is_current=false</code>) and appends a new version, using the CDC
-  <em>before</em> image so no re-read is needed.</li>
+<li><strong>Delete handling</strong> (Iceberg) — <code>hard</code> (equality-delete tombstone, row removed at the next commit), <code>soft</code> (row
+  kept, a deleted-flag column set and a deleted-at timestamp stamped), or <code>ignore</code> (drop deletes).</li>
+<li>The operation column is not a column of the target table.</li>
 </ul>
+<p><strong>Keyed writes and one commit.</strong> Upsert, CDC apply and History keep the last change of each key until the commit
+(the checkpoint, or the commit interval without one) and write only that. An Iceberg equality delete hides rows of
+<em>earlier</em> commits only, so a key changed twice before one commit used to keep both rows, and a row inserted and deleted
+before one commit stayed; both are written correctly from 1.1.0 (ontul#46). On a partitioned table a delete is
+written as a delete as well (it was written as an upsert). The changes of one commit count against the writer's memory
+budget (<code>ontul.iceberg.writer.max.buffered.bytes</code> / <code>.heap.fraction</code>); a commit whose changes do not fit fails with the
+reason — commit more often or raise the budget. A key must reach one worker: with several workers, read from a source
+that keeps a key on one partition (a Kafka topic keyed by it), or run the flow on one worker.</p>
+<h3 id="history-scd-type-2-iceberg">History — SCD Type 2 (Iceberg)</h3>
+<p><strong>History (SCD 2)</strong> keeps every version of a key instead of only the latest. The target table has the source's columns
+and three more (their names are settings):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valid_from</code></td>
+<td>timestamp with time zone</td>
+<td>when this version became current</td>
+</tr>
+<tr>
+<td><code>valid_to</code></td>
+<td>timestamp with time zone</td>
+<td>when it was replaced or deleted; <code>NULL</code> for the current version</td>
+</tr>
+<tr>
+<td><code>is_current</code></td>
+<td>boolean</td>
+<td><code>true</code> for the one current version of a key</td>
+</tr>
+<tr>
+<td><code>is_deleted</code> <em>(optional)</em></td>
+<td>boolean</td>
+<td><code>true</code> on the version a delete closed, <code>false</code> on every other; only when a deleted flag column is set</td>
+</tr>
+</tbody>
+</table>
+<p>For each change of a business key:</p>
+<ul>
+<li><strong>insert or update</strong> — the current version is closed (<code>valid_to</code> = the change time, <code>is_current = false</code>) and the
+  change is written as the new current version (<code>valid_from</code> = the change time).</li>
+<li><strong>delete</strong> — the current version is closed; no new version. With a <strong>deleted flag</strong> column, that version says
+  <code>true</code>, so a deleted key is found with <code>WHERE is_deleted</code> (without one: a key with no current version). A key
+  inserted again after a delete starts a new current version; the deleted one stays as it was.</li>
+<li><strong>the same values</strong> as the current version (in every column but the three above) — nothing is written. A source
+  that sends a row again (a replayed snapshot, a compaction read as new files) makes no versions.</li>
+<li>a delete and an insert of the key in the same source batch are one <strong>update</strong> (that is how an Iceberg changelog and
+  Debezium describe an update).</li>
+</ul>
+<p>The <strong>change time</strong> is the value of the <em>change time column</em> when one is set (a timestamp, epoch milliseconds or
+ISO-8601 text: an <code>updated_at</code>, Debezium's <code>ts_ms</code>), otherwise the time the version is written. It always moves forward
+within a key: a change older than the current version gets the current version's start plus one microsecond, so the
+versions of a key never overlap. The closed version ends exactly where the next one starts:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- the dimension as it was at a point in time</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iceberg</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">customer_hist</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">valid_from</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">&#39;2026-12-01 00:00:00 UTC&#39;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span><span class="n">valid_to</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">valid_to</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">&#39;2026-12-01 00:00:00 UTC&#39;</span><span class="p">);</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1">-- the current dimension</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iceberg</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">customer_hist</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">is_current</span><span class="p">;</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1">-- deleted keys and when (with a deleted flag column)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">valid_to</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">deleted_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iceberg</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">customer_hist</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">is_deleted</span><span class="p">;</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1">-- the same without one: keys that have no current version</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">valid_to</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">deleted_at</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">iceberg</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">customer_hist</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">is_current</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>How it is written:</p>
+<ul>
+<li>Versions are upserted on (business key, <code>valid_from</code>): closing a version rewrites that version with its end set. The
+  write goes through the same single committer as every Iceberg sink, so it is exactly-once across failures and
+  Stop / Start.</li>
+<li>To close a version the sink needs its values. A key changed since the last commit the master finished is answered
+  from memory; any other key is read from the target table (its deletes applied), <code>ontul.flow.scd2.lookup.keys</code>
+  (default 500) keys per read. The read is pruned by the key column's bounds when the key is one integer or text column.</li>
+<li>An SCD 2 flow runs on <strong>one worker</strong> (each key's current version is closed in one place); the master gives it one,
+  and a flow saved with more workers is refused with the reason.</li>
+<li>The flow creates the target table with the version columns when it does not exist. An existing table gets a
+  missing deleted flag column added (schema evolution <code>add</code>, the default); versions written before it say <code>NULL</code>.
+  The other columns must be there with these types. The target is written on its main branch (not a WAP branch). A partitioned target must be
+  partitioned by the business key (or <code>valid_from</code>).</li>
+</ul>
+<p>In the Admin UI choose the Iceberg sink, <strong>Write mode → History (SCD 2)</strong>, the <strong>Business keys</strong>, and under
+<strong>History columns</strong> the column names, the optional change time column and the optional deleted flag. In the spec:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg.sales.customer_hist&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scd2&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">&quot;keys&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;customer_id&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">&quot;validFrom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;valid_from&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">&quot;validTo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;valid_to&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">&quot;current&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;is_current&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">&quot;timeColumn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;updated_at&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">&quot;deletedFlag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;is_deleted&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">&quot;opColumn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;__op&quot;</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>timeColumn</code> and <code>deletedFlag</code> are optional. Without an operation column every row is an insert or update.</p>
+<h3 id="iceberg-iceberg">Iceberg → Iceberg</h3>
+<p>An <strong>Iceberg</strong> source in <code>changelog</code> mode starting from <code>all</code>, and an <strong>Iceberg</strong> sink, keep a second table in step with
+the first:</p>
+<table>
+<thead>
+<tr>
+<th>Sink write mode</th>
+<th>The target is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CDC apply</strong> (keys, delete <code>hard</code>)</td>
+<td>a copy: the same rows as the source, row for row</td>
+</tr>
+<tr>
+<td><strong>History (SCD 2)</strong></td>
+<td>the source's history: every version of every key, from the moment the flow started</td>
+</tr>
+<tr>
+<td><strong>Append</strong></td>
+<td>every change as a row (with <code>__op</code> dropped); use it to keep an audit trail</td>
+</tr>
+</tbody>
+</table>
+<p>The copy starts with the rows the source holds (its deletes applied), then follows every <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>
+and <code>MERGE</code> on it, also those of other engines (Trino, Spark) — what counts are the snapshots. A source that is
+partitioned or sorted differently from the target is fine; the target keeps its own layout. The source must keep its
+snapshots at least as long as the flow may stand still (see above).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg.sales.customer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;changelog&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;all&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iceberg.mart.customer_copy&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">            </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cdc&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;keys&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;customer_id&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;delete&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hard&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;opColumn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;__op&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">&quot;numWorkers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
+</code></pre></div>
+<p>A filter or a column list in the transform narrows what is copied: a row the filter leaves out is not written, and
+its delete is not either, so filter on columns that do not change (or on the key).</p>
 <h2 id="submit-streaming-config">SUBMIT STREAMING config</h2>
 <p>The Flow page persists and submits this JSON (also reachable directly via
 <code>POST /v1/api/sql</code> with <code>SUBMIT STREAMING &lt;config&gt;</code>). A source is either a legacy <code>kafka</code> node or a
 generic <code>source</code> node with a <code>type</code>; the sink is a <code>sink</code> node with a <code>type</code> (plus a <code>write</code> block for
 Iceberg CDC apply).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cdc&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">&quot;connector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pg-sales&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">&quot;tables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;public.orders&quot;</span><span class="p">],</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;initial&quot;</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="p">},</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FILTER&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;amount &gt; 50&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SELECT&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;order_id, customer_id, amount&quot;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="p">],</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schemaEvolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="nt">&quot;errorSink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders_rejected&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cdc&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="nt">&quot;keys&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">],</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="nt">&quot;delete&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;soft&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="nt">&quot;opColumn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;__op&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">&quot;deletedFlag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;is_deleted&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nt">&quot;deletedAt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;deleted_at&quot;</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">  </span><span class="p">},</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">  </span><span class="nt">&quot;commitIntervalMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">  </span><span class="nt">&quot;numWorkers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">  </span><span class="nt">&quot;durationMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9999999999</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cdc&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">&quot;connector&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pg-sales&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">&quot;tables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;public.orders&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">&quot;snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;initial&quot;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FILTER&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;amount &gt; 50&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SELECT&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;order_id, customer_id, amount&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="p">],</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schemaEvolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">  </span><span class="nt">&quot;errorSink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders_rejected&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">  </span><span class="nt">&quot;write&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cdc&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="nt">&quot;keys&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;order_id&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">&quot;delete&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;soft&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">&quot;opColumn&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;__op&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="nt">&quot;deletedFlag&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;is_deleted&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">&quot;deletedAt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;deleted_at&quot;</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">  </span><span class="nt">&quot;commitIntervalMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">  </span><span class="nt">&quot;numWorkers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">  </span><span class="nt">&quot;durationMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9999999999</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="p">}</span>
 </code></pre></div>
 <p>A Kafka → JDBC append flow is simpler:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;kafka&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka-prod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;groupId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders-cdc&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FILTER&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;amount &gt; 50&quot;</span><span class="w"> </span><span class="p">}],</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdbc&quot;</span><span class="p">,</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">&quot;jdbcUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdbc:postgresql://pg:5432/app&quot;</span><span class="p">,</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">&quot;tableName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders_sink&quot;</span><span class="p">,</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">&quot;username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;app&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">&quot;batchSize&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span><span class="p">},</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="nt">&quot;commitIntervalMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;numWorkers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">&quot;kafka&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka-prod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;groupId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders-cdc&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">&quot;operations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FILTER&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;amount &gt; 50&quot;</span><span class="w"> </span><span class="p">}],</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdbc&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">&quot;jdbcUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdbc:postgresql://pg:5432/app&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">&quot;tableName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders_sink&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="nt">&quot;username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;app&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;…&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">&quot;batchSize&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">  </span><span class="nt">&quot;commitIntervalMs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;numWorkers&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">}</span>
 </code></pre></div>
 <p>The <code>write</code> block may sit at the top level, as above, or inside the sink node as <code>sink.write</code>; the
 Admin UI's Flow builder saves it as <code>sink.write</code>, and a block inside the sink wins when both exist.
-History-keeping SCD Type 2 (valid-from / valid-to rows) is not implemented; CDC apply keeps the latest
-row per key.</p>
+CDC apply keeps the latest row per key; <strong>History (SCD 2)</strong> keeps every version (see
+<a href="#history-scd-type-2-iceberg">History — SCD Type 2</a>).</p>
 <p>For a JDBC <strong>CDC-apply</strong> sink, put <code>mode</code>/<code>opColumn</code>/<code>keys</code> on the sink node itself (JDBC does not use
 a separate <code>write</code> block).</p>
 <h2 id="data-quality-rejected-records">Data quality — rejected records</h2>
@@ -3241,11 +3515,11 @@ They never overlap, so <code>Rejected &gt; 0</code> always means data did not ar
 </div>
 <p>To keep the rejected records instead of only counting them, name a <strong>quarantine table</strong> with
 <code>errorSink</code> (Admin UI: the sink panel's <em>Rejected records → Quarantine table</em> field):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka-prod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">&quot;errorSink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders_rejected&quot;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;connectionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kafka-prod&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">&quot;errorSink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders_rejected&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>The quarantine table has a <strong>fixed, source-independent schema</strong> — it holds records whose own shape
 could not be trusted:</p>
@@ -3319,7 +3593,7 @@ starts emitting a new JSON field. <code>sink.schemaEvolution</code> decides what
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schemaEvolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;sink&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ice.sales.orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;schemaEvolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;add&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <p>Only additive, read-compatible changes are ever applied — exactly the set Iceberg can make without
 rewriting committed data files. A column the source <strong>dropped</strong> is deliberately left in the table
@@ -3362,12 +3636,12 @@ as it is. Under the state id live:</p>
 files and the checkpoints of that state id, and one worker drops the replication slot and the publication Ontul
 created (a slot nobody reads keeps WAL on the source database forever). <code>DELETE /admin/flows/&lt;name&gt;</code> answers what
 was removed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w"> </span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;stateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-1a2b3c4d&quot;</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">           </span><span class="nt">&quot;workers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removedFiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;cdc-offset-flow_orders_1a2b3c4d.dat&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;checkpointsDeleted&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">                       </span><span class="p">{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removedFiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;checkpointsDeleted&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}],</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">           </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontul_flow_orders_1a2b3c4d&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slotDropped&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">                      </span><span class="nt">&quot;publicationDropped&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontul_pub_flow_orders_1a2b3c4d&quot;</span><span class="p">}}}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w"> </span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;stateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-1a2b3c4d&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">           </span><span class="nt">&quot;workers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removedFiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;cdc-offset-flow_orders_1a2b3c4d.dat&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;checkpointsDeleted&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">                       </span><span class="p">{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-2&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removedFiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;checkpointsDeleted&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}],</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">           </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;worker&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;worker-1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontul_flow_orders_1a2b3c4d&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;slotDropped&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">                      </span><span class="nt">&quot;publicationDropped&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ontul_pub_flow_orders_1a2b3c4d&quot;</span><span class="p">}}}</span>
 </code></pre></div>
 <p>What could not be removed (a worker that is down, a source that cannot be reached) is reported there and does not
 fail the delete. A flow created again with the same name gets a new instance, so it never resumes the deleted
@@ -3378,7 +3652,7 @@ begin from scratch while keeping the definition and run history: no checkpoint, 
 its snapshot again, a Kafka source reads from its starting position (<code>autoOffsetReset</code>) under a new default
 consumer group. The flow must be stopped (<code>409 flow is running — stop it before resetting it</code> otherwise). Its state is
 deleted as on delete, and it gets a new instance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;previousStateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-1a2b3c4d&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;stateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-9f8e7d6c&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">}}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;previousStateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-1a2b3c4d&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;stateId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;flow-orders-9f8e7d6c&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">}}</span>
 </code></pre></div>
 <p>The sink table is not touched by either: to load a CDC snapshot again into an empty table, drop or truncate the
 sink first (<code>DROP TABLE</code>; the flow creates it again), or use a CDC-apply / upsert sink, which applies the snapshot

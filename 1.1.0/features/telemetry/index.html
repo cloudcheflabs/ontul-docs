@@ -2903,6 +2903,10 @@
 <li>Open <strong>Observability &gt; Logs</strong>, choose the Iceberg catalog and the schema (<code>otel</code> by default), and press <strong>Start collecting</strong>. Ontul creates the tables <code>logs</code>, <code>spans</code> and <code>metrics</code>, one flow for each (<code>otel-logs</code>, <code>otel-spans</code>, <code>otel-metrics</code>), and their maintenance: compaction, snapshot expiry and retention (14 days for logs and traces, 90 for metrics; change it on the Maintenance screen).</li>
 <li>Put the masters' port <code>4318</code> behind your load balancer (health check: <code>GET /health</code>). The workers' receiver port (<code>ontul.worker.internal.port</code> + 2000) is internal: only the masters use it, and it refuses anything that is not encrypted with the cluster's key.</li>
 </ol>
+<p>Collection stays on until you stop it. When the master that runs a collection flow is gone, or the whole cluster is
+stopped and started again (a reboot, a patch), the leader starts the flows again by itself within about half a minute
+of the masters and workers being back; what the workers acknowledged meanwhile is in the exchange and is written then.
+Only a flow somebody stopped (or one that failed for good) stays stopped.</p>
 <h2 id="sending">Sending</h2>
 <p>Any OpenTelemetry SDK, agent or Collector works, with the protocol set to <strong><code>http/protobuf</code></strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OTEL_EXPORTER_OTLP_PROTOCOL</span><span class="o">=</span>http/protobuf
