@@ -38,6 +38,9 @@ consistent no matter which master serves the request.
   running**; a running flow is read-only (Stop it to edit).
 - **Start** — deploys the flow to the cluster (IAM-enforced, see below). Status becomes `RUNNING`.
 - **Stop** — cancels the run cluster-wide; the run is retained in history.
+- **Cluster restart** — a running flow goes on by itself when the cluster is stopped and started again
+  (a reboot, a patch), or when the master that ran it is gone: see [Storage & failover](#storage-failover).
+  A flow you stopped stays stopped.
 - **Delete** — removes the flow definition (run history is kept for audit).
 
 ## The Admin UI Flow page
@@ -530,6 +533,26 @@ last completed checkpoint via the **exchange manager** (see [Checkpointing](guid
 so state is not tied to a single worker's disk — configurable at runtime from **Storage** in the Admin
 UI, applied cluster-wide without a restart. See [Configuration](../reference/configuration.md) for the
 `ontul.exchange.*`, `ontul.job.logs.*` and `ontul.flow.*` properties.
+
+**When a master is gone, or the whole cluster restarts.** The master that runs a flow refreshes the flow's
+status in the replicated metadata store every `ontul.flow.status.persist.interval.ms` (5 s), whether or not a
+checkpoint comes. The leader looks at every flow every `ontul.flow.recovery.interval.ms` (10 s). A flow whose
+status says `RUNNING`, or waiting to restart (`SUBMITTED`, `PLANNING`), and has not been refreshed for twice
+`ontul.flow.status.freshness.ms` (30 s) has lost its master. The leader stops whatever is left of that run and
+starts the flow again, as the user who started it, from its last completed checkpoint. So the flow does not
+repeat or skip records.
+
+| Status before the stop | After the cluster is back |
+|---|---|
+| `RUNNING`, or waiting to restart (`SUBMITTED` / `PLANNING`, e.g. the workers went down first) | Started again from its last checkpoint, within about half a minute |
+| `STOPPED` (somebody pressed **Stop**) | Left stopped |
+| `FAILED` / `KILLED` (out of retries, or a fatal error) | Left as it is: fix the cause, then **Start** |
+| Finished (a bounded source reached its end) | Left as it is |
+
+If the flow cannot be started (for example, the user who started it was deleted, or lost the permission), the
+leader logs the reason once and keeps trying. Set `ontul.flow.auto.resume=false` to leave ordinary flows stopped
+after such a restart. [Telemetry](../features/telemetry.md) collection flows are always started again, because
+their senders cannot be asked to send once more.
 
 ## See also
 
