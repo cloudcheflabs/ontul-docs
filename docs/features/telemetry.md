@@ -26,6 +26,11 @@ A request is answered `200` only after it is in the write-ahead log on the objec
 3. Open **Observability > Logs**, choose the Iceberg catalog and the schema (`otel` by default), and press **Start collecting**. Ontul creates the tables `logs`, `spans` and `metrics`, one flow for each (`otel-logs`, `otel-spans`, `otel-metrics`), and their maintenance: compaction, snapshot expiry and retention (14 days for logs and traces, 90 for metrics; change it on the Maintenance screen).
 4. Put the masters' port `4318` behind your load balancer (health check: `GET /health`). The workers' receiver port (`ontul.worker.internal.port` + 2000) is internal: only the masters use it, and it refuses anything that is not encrypted with the cluster's key.
 
+Collection stays on until you stop it. When the master that runs a collection flow is gone, or the whole cluster is
+stopped and started again (a reboot, a patch), the leader starts the flows again by itself within about half a minute
+of the masters and workers being back; what the workers acknowledged meanwhile is in the exchange and is written then.
+Only a flow somebody stopped (or one that failed for good) stays stopped.
+
 ## Sending
 
 Any OpenTelemetry SDK, agent or Collector works, with the protocol set to **`http/protobuf`**:
