@@ -4242,6 +4242,21 @@ list and History tab are consistent regardless of which master serves the reques
 <td>A persisted flow.status snapshot older than this is treated as stale (the flow is shown as not-running until the owner refreshes it). Keep it a few multiples of the persist interval.</td>
 </tr>
 <tr>
+<td><code>ontul.flow.auto.resume</code></td>
+<td><code>true</code></td>
+<td>The leader starts again, from its last checkpoint, a flow whose master is gone (the whole cluster restarted included). Stopped, failed and finished flows are left alone. <code>false</code>: only telemetry collection flows are started again.</td>
+</tr>
+<tr>
+<td><code>ontul.flow.recovery.interval.ms</code></td>
+<td><code>10000</code></td>
+<td>How often the leader looks for such flows.</td>
+</tr>
+<tr>
+<td><code>ontul.flow.recovery.initial.delay.ms</code></td>
+<td><code>15000</code></td>
+<td>How long after a master starts it first looks.</td>
+</tr>
+<tr>
 <td><code>ontul.flow.history.max.runs</code></td>
 <td><code>20</code></td>
 <td>Maximum run records retained per flow in the replicated run history (History tab).</td>

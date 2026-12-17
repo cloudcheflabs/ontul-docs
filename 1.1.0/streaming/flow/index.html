@@ -3058,6 +3058,9 @@ consistent no matter which master serves the request.</p>
   running</strong>; a running flow is read-only (Stop it to edit).</li>
 <li><strong>Start</strong> — deploys the flow to the cluster (IAM-enforced, see below). Status becomes <code>RUNNING</code>.</li>
 <li><strong>Stop</strong> — cancels the run cluster-wide; the run is retained in history.</li>
+<li><strong>Cluster restart</strong> — a running flow goes on by itself when the cluster is stopped and started again
+  (a reboot, a patch), or when the master that ran it is gone: see <a href="#storage-failover">Storage &amp; failover</a>.
+  A flow you stopped stays stopped.</li>
 <li><strong>Delete</strong> — removes the flow definition (run history is kept for audit).</li>
 </ul>
 <h2 id="the-admin-ui-flow-page">The Admin UI Flow page</h2>
@@ -3700,6 +3703,43 @@ last completed checkpoint via the <strong>exchange manager</strong> (see <a href
 so state is not tied to a single worker's disk — configurable at runtime from <strong>Storage</strong> in the Admin
 UI, applied cluster-wide without a restart. See <a href="../../reference/configuration/">Configuration</a> for the
 <code>ontul.exchange.*</code>, <code>ontul.job.logs.*</code> and <code>ontul.flow.*</code> properties.</p>
+<p><strong>When a master is gone, or the whole cluster restarts.</strong> The master that runs a flow refreshes the flow's
+status in the replicated metadata store every <code>ontul.flow.status.persist.interval.ms</code> (5 s), whether or not a
+checkpoint comes. The leader looks at every flow every <code>ontul.flow.recovery.interval.ms</code> (10 s). A flow whose
+status says <code>RUNNING</code>, or waiting to restart (<code>SUBMITTED</code>, <code>PLANNING</code>), and has not been refreshed for twice
+<code>ontul.flow.status.freshness.ms</code> (30 s) has lost its master. The leader stops whatever is left of that run and
+starts the flow again, as the user who started it, from its last completed checkpoint. So the flow does not
+repeat or skip records.</p>
+<table>
+<thead>
+<tr>
+<th>Status before the stop</th>
+<th>After the cluster is back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUNNING</code>, or waiting to restart (<code>SUBMITTED</code> / <code>PLANNING</code>, e.g. the workers went down first)</td>
+<td>Started again from its last checkpoint, within about half a minute</td>
+</tr>
+<tr>
+<td><code>STOPPED</code> (somebody pressed <strong>Stop</strong>)</td>
+<td>Left stopped</td>
+</tr>
+<tr>
+<td><code>FAILED</code> / <code>KILLED</code> (out of retries, or a fatal error)</td>
+<td>Left as it is: fix the cause, then <strong>Start</strong></td>
+</tr>
+<tr>
+<td>Finished (a bounded source reached its end)</td>
+<td>Left as it is</td>
+</tr>
+</tbody>
+</table>
+<p>If the flow cannot be started (for example, the user who started it was deleted, or lost the permission), the
+leader logs the reason once and keeps trying. Set <code>ontul.flow.auto.resume=false</code> to leave ordinary flows stopped
+after such a restart. <a href="../../features/telemetry/">Telemetry</a> collection flows are always started again, because
+their senders cannot be asked to send once more.</p>
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="../guide/">Streaming Guide</a> — the engine, SUBMIT STREAMING, SDK APIs, windowing, Iceberg sink modes.</li>
