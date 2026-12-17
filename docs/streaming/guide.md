@@ -349,7 +349,9 @@ under the same `stateId`, from its last completed checkpoint (like a retained ch
 **Iceberg upsert.** With `upsertKeys`, each commit is a `RowDelta` of the new data file plus a
 key-only equality-delete file, so a newer row replaces the older one at read time without
 rescanning the table. Works on partitioned and unpartitioned tables; run `OPTIMIZE` periodically.
-A `write` block applies CDC (`mode: cdc`, `delete: hard|soft|ignore`) — see [Ontul Flow](flow.md).
+The last change of each key before a commit is the one written (a key changed twice in one commit no longer
+leaves two rows). A `write` block applies CDC (`mode: cdc`, `delete: hard|soft|ignore`) or keeps every version
+(`mode: scd2`, SCD Type 2) — see [Ontul Flow](flow.md#cdc-apply-iceberg-jdbc).
 
 **Schema drift.** An Iceberg sink evolves the table to a drifting source by default (new column
 added, `int`→`long` / `float`→`double`); `"schemaEvolution": "none" | "strict"` ignores or fails on

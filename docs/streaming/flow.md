@@ -73,7 +73,7 @@ Every connector shown is backed by a real engine `StreamSource` / `StreamSink`.
 |---|---|---|
 | **Kafka** | Consume a topic | connection (KAFKA), topic, format (`json`/`avro`), consumer group |
 | **Database CDC** | Debezium change-data-capture | database (`postgres`/`mysql`/`sqlserver`/`oracle`/`db2`), connection, tables, snapshot (`initial`/`never`) |
-| **Iceberg** | Incremental read of an Iceberg table | table (`catalog.schema.table`), mode (`append` or `changelog` — the latter emits I/U/D with a `__op` column), start (`latest` — only snapshots committed after the flow starts, or `all` — the whole table first; `earliest` is accepted as a synonym for `all`) |
+| **Iceberg** | Incremental read of an Iceberg table | table (`catalog.schema.table`), mode (`append` or `changelog` — the latter emits inserts, updates and deletes with a `__op` column), start (`latest` — only snapshots committed after the flow starts, or `all` — the rows the table holds first; `earliest` is accepted as a synonym for `all`) |
 | **Receiver** | OpenTelemetry logs, traces or metrics sent to this cluster; see [Observability](../features/telemetry.md) | signal (`logs`/`traces`/`metrics`); one running flow per signal |
 | **File / object** | Poll an S3 prefix for new newline-delimited objects | connection (S3), path (`s3://bucket/prefix/`), format |
 | **NeorunBase** | Poll a NeorunBase (Lakebase OLTP) table | mode (`rest`/`jdbc`), endpoint/JDBC URL, poll query, cursor column |
@@ -82,6 +82,13 @@ An **Iceberg** source in `append` mode reads each new data file once, also after
 workers. The position is part of the flow's checkpoint. When the snapshot it would go on from has been expired, the flow
 stops and says so; reset it to start from the current data, or set `failOnDataLoss: false` on the source to go on and
 accept the gap. Keep snapshots at least as long as a flow may stand still.
+
+In `changelog` mode the source reads what each new snapshot changed: rows of added data files are `c`, rows hidden by
+added delete files (equality deletes, position deletes and v3 deletion vectors) are `d`. An `UPDATE` is a `d` of the
+old row and a `c` of the new one in the same snapshot. With start `all` it first copies the rows of the snapshot that
+is current when the flow starts, as `c`, read with that snapshot's deletes applied, and then follows the snapshots
+after it. The copy keeps its place in the checkpoint (the file and the rows handed over), so a restart in the middle of
+it goes on where it was. One worker reads a changelog: changes have an order.
 
 **New flow from a template…** on the Flow page fills in a flow that goes on from the collected telemetry: errors to a
 table, to Kafka or to a webhook, and requests per minute with percentiles.
@@ -99,7 +106,7 @@ produces on Kafka Connect.
 
 | Sink | Description | Write modes |
 |---|---|---|
-| **Iceberg** | Write to an Iceberg v2 table | append · upsert · **CDC apply** (latest row per key, hard/soft/ignore delete) |
+| **Iceberg** | Write to an Iceberg table | append · upsert · **CDC apply** (latest row per key, hard/soft/ignore delete) · **History (SCD 2)** (every version of a key) |
 | **JDBC** | Write to a relational table (Postgres/MySQL/…) | append · **CDC apply** (upsert on c/u/r, delete on d, by key) |
 | **Kafka** | Fan out to a topic | at-least-once or transactional |
 | **REST / webhook** | HTTP POST batches of rows as JSON | at-least-once |
@@ -124,17 +131,165 @@ Rows may arrive up to `allowedLatenessMs` (by event time) after newer ones; late
 is already written. The files of one Iceberg commit are always taken together, so a flow that catches up after a stop
 gives the same result as one that kept running.
 
+### Choosing a write mode
+
+A sink's write mode decides what one row of the target is. The same change stream gives very different tables:
+
+| Write mode | One row per | A delete | The target is | Use it for |
+|---|---|---|---|---|
+| **Append** | event | is a row too, with its kind in the operation column | everything that happened, in order | events, facts, an audit trail of changes |
+| **Upsert** | key | is not applied | the latest row of each key, nothing removed | rows that only get newer (the last reading of a sensor) |
+| **CDC apply** (SCD Type 1) | key | removes the row (hard) or marks it (soft) | a copy of the source as it is now | replicas, current dimensions |
+| **History** (SCD Type 2, Iceberg) | version | closes the current version | every state each key was in, with when | dimensions you report on "as of" a date |
+
+An example. Customer 1 signs up in Seoul, moves to Busan, then to Daejeon, and leaves:
+
+| Event | Append adds | CDC apply holds | History holds |
+|---|---|---|---|
+| insert (Seoul) | 1 row | `1 Seoul` | `1 Seoul  from t1  current` |
+| update (Busan) | 1 row | `1 Busan` | `1 Seoul  t1..t2`, `1 Busan  from t2  current` |
+| update (Daejeon) | 1 row | `1 Daejeon` | ..., `1 Busan  t2..t3`, `1 Daejeon  from t3  current` |
+| delete | 1 row | *(no row)* | ..., `1 Daejeon  t3..t4` (deleted) |
+| **rows in the end** | **4** | **0** | **3** |
+
+Append keeps the events; CDC apply keeps the present; History keeps the past and the present. A delete adds no row
+to History: it rewrites the current version with its end (and, with a deleted flag column, marks it deleted). The
+Flow builder says under **Write mode** what the chosen mode keeps.
+
+In Append the operation column of a change source (`__op`: `c`, `u`, `r` or `d`) is an ordinary column of the target,
+so the kind of each change is kept; rename it in the transform if you like (for example `__op AS change_kind`).
+
 ### CDC apply — Iceberg & JDBC
 
-When the source carries change events (a CDC source, or an Iceberg `changelog` source), the sink can
-**materialize a replica** instead of appending every event. Rows carry an operation column (`__op`:
-`c`/`u`/`r` = upsert, `d` = delete); the sink applies them by primary key:
+When the source carries change events (a CDC source, an Iceberg `changelog` source, or any source whose rows have an
+operation column), the sink can **materialize a replica** instead of appending every event. Rows carry an operation
+column (`__op`: `c`/`u`/`r` = upsert, `d` = delete); the sink applies them by primary key and keeps the latest row of
+each key:
 
-- **Delete handling** — `hard` (equality-delete tombstone, row removed at the next commit), `soft`
-  (row kept, a deleted-flag column set and a deleted-at timestamp stamped), or `ignore` (drop deletes).
-- **Slowly-changing dimension** (Iceberg) — **Type 1** overwrites in place; **Type 2** closes the
-  current version (sets `valid_to` + `is_current=false`) and appends a new version, using the CDC
-  *before* image so no re-read is needed.
+- **Delete handling** (Iceberg) — `hard` (equality-delete tombstone, row removed at the next commit), `soft` (row
+  kept, a deleted-flag column set and a deleted-at timestamp stamped), or `ignore` (drop deletes).
+- The operation column is not a column of the target table.
+
+**Keyed writes and one commit.** Upsert, CDC apply and History keep the last change of each key until the commit
+(the checkpoint, or the commit interval without one) and write only that. An Iceberg equality delete hides rows of
+*earlier* commits only, so a key changed twice before one commit used to keep both rows, and a row inserted and deleted
+before one commit stayed; both are written correctly from 1.1.0 (ontul#46). On a partitioned table a delete is
+written as a delete as well (it was written as an upsert). The changes of one commit count against the writer's memory
+budget (`ontul.iceberg.writer.max.buffered.bytes` / `.heap.fraction`); a commit whose changes do not fit fails with the
+reason — commit more often or raise the budget. A key must reach one worker: with several workers, read from a source
+that keeps a key on one partition (a Kafka topic keyed by it), or run the flow on one worker.
+
+### History — SCD Type 2 (Iceberg)
+
+**History (SCD 2)** keeps every version of a key instead of only the latest. The target table has the source's columns
+and three more (their names are settings):
+
+| Column | Type | Meaning |
+|---|---|---|
+| `valid_from` | timestamp with time zone | when this version became current |
+| `valid_to` | timestamp with time zone | when it was replaced or deleted; `NULL` for the current version |
+| `is_current` | boolean | `true` for the one current version of a key |
+| `is_deleted` *(optional)* | boolean | `true` on the version a delete closed, `false` on every other; only when a deleted flag column is set |
+
+For each change of a business key:
+
+- **insert or update** — the current version is closed (`valid_to` = the change time, `is_current = false`) and the
+  change is written as the new current version (`valid_from` = the change time).
+- **delete** — the current version is closed; no new version. With a **deleted flag** column, that version says
+  `true`, so a deleted key is found with `WHERE is_deleted` (without one: a key with no current version). A key
+  inserted again after a delete starts a new current version; the deleted one stays as it was.
+- **the same values** as the current version (in every column but the three above) — nothing is written. A source
+  that sends a row again (a replayed snapshot, a compaction read as new files) makes no versions.
+- a delete and an insert of the key in the same source batch are one **update** (that is how an Iceberg changelog and
+  Debezium describe an update).
+
+The **change time** is the value of the *change time column* when one is set (a timestamp, epoch milliseconds or
+ISO-8601 text: an `updated_at`, Debezium's `ts_ms`), otherwise the time the version is written. It always moves forward
+within a key: a change older than the current version gets the current version's start plus one microsecond, so the
+versions of a key never overlap. The closed version ends exactly where the next one starts:
+
+```sql
+-- the dimension as it was at a point in time
+SELECT * FROM iceberg.sales.customer_hist
+WHERE valid_from <= TIMESTAMP '2026-12-01 00:00:00 UTC'
+  AND (valid_to IS NULL OR valid_to > TIMESTAMP '2026-12-01 00:00:00 UTC');
+
+-- the current dimension
+SELECT * FROM iceberg.sales.customer_hist WHERE is_current;
+
+-- deleted keys and when (with a deleted flag column)
+SELECT customer_id, valid_to AS deleted_at FROM iceberg.sales.customer_hist WHERE is_deleted;
+
+-- the same without one: keys that have no current version
+SELECT customer_id, max(valid_to) AS deleted_at FROM iceberg.sales.customer_hist
+GROUP BY customer_id HAVING SUM(CASE WHEN is_current THEN 1 ELSE 0 END) = 0;
+```
+
+How it is written:
+
+- Versions are upserted on (business key, `valid_from`): closing a version rewrites that version with its end set. The
+  write goes through the same single committer as every Iceberg sink, so it is exactly-once across failures and
+  Stop / Start.
+- To close a version the sink needs its values. A key changed since the last commit the master finished is answered
+  from memory; any other key is read from the target table (its deletes applied), `ontul.flow.scd2.lookup.keys`
+  (default 500) keys per read. The read is pruned by the key column's bounds when the key is one integer or text column.
+- An SCD 2 flow runs on **one worker** (each key's current version is closed in one place); the master gives it one,
+  and a flow saved with more workers is refused with the reason.
+- The flow creates the target table with the version columns when it does not exist. An existing table gets a
+  missing deleted flag column added (schema evolution `add`, the default); versions written before it say `NULL`.
+  The other columns must be there with these types. The target is written on its main branch (not a WAP branch). A partitioned target must be
+  partitioned by the business key (or `valid_from`).
+
+In the Admin UI choose the Iceberg sink, **Write mode → History (SCD 2)**, the **Business keys**, and under
+**History columns** the column names, the optional change time column and the optional deleted flag. In the spec:
+
+```json
+"sink": {
+  "type": "table",
+  "table": "iceberg.sales.customer_hist",
+  "write": {
+    "mode": "scd2",
+    "keys": ["customer_id"],
+    "validFrom": "valid_from",
+    "validTo": "valid_to",
+    "current": "is_current",
+    "timeColumn": "updated_at",
+    "deletedFlag": "is_deleted",
+    "opColumn": "__op"
+  }
+}
+```
+
+`timeColumn` and `deletedFlag` are optional. Without an operation column every row is an insert or update.
+
+### Iceberg → Iceberg
+
+An **Iceberg** source in `changelog` mode starting from `all`, and an **Iceberg** sink, keep a second table in step with
+the first:
+
+| Sink write mode | The target is |
+|---|---|
+| **CDC apply** (keys, delete `hard`) | a copy: the same rows as the source, row for row |
+| **History (SCD 2)** | the source's history: every version of every key, from the moment the flow started |
+| **Append** | every change as a row (with `__op` dropped); use it to keep an audit trail |
+
+The copy starts with the rows the source holds (its deletes applied), then follows every `INSERT`, `UPDATE`, `DELETE`
+and `MERGE` on it, also those of other engines (Trino, Spark) — what counts are the snapshots. A source that is
+partitioned or sorted differently from the target is fine; the target keeps its own layout. The source must keep its
+snapshots at least as long as the flow may stand still (see above).
+
+```json
+{
+  "source": { "type": "iceberg", "table": "iceberg.sales.customer", "mode": "changelog", "snapshot": "all" },
+  "operations": [],
+  "sink": { "type": "table", "table": "iceberg.mart.customer_copy",
+            "write": { "mode": "cdc", "keys": ["customer_id"], "delete": "hard", "opColumn": "__op" } },
+  "numWorkers": 1
+}
+```
+
+A filter or a column list in the transform narrows what is copied: a row the filter leaves out is not written, and
+its delete is not either, so filter on columns that do not change (or on the key).
 
 ## SUBMIT STREAMING config
 
@@ -191,8 +346,8 @@ A Kafka → JDBC append flow is simpler:
 
 The `write` block may sit at the top level, as above, or inside the sink node as `sink.write`; the
 Admin UI's Flow builder saves it as `sink.write`, and a block inside the sink wins when both exist.
-History-keeping SCD Type 2 (valid-from / valid-to rows) is not implemented; CDC apply keeps the latest
-row per key.
+CDC apply keeps the latest row per key; **History (SCD 2)** keeps every version (see
+[History — SCD Type 2](#history-scd-type-2-iceberg)).
 
 For a JDBC **CDC-apply** sink, put `mode`/`opColumn`/`keys` on the sink node itself (JDBC does not use
 a separate `write` block).
