@@ -304,6 +304,9 @@ list and History tab are consistent regardless of which master serves the reques
 | --- | --- | --- |
 | `ontul.flow.status.persist.interval.ms` | `5000` | How often the owning master persists a running flow's live status + records to the replicated metadata store (`flow.status.<name>` / `flow.history.<name>`). Lower = fresher Flow list at the cost of more metadata writes/broadcasts. |
 | `ontul.flow.status.freshness.ms` | `15000` | A persisted flow.status snapshot older than this is treated as stale (the flow is shown as not-running until the owner refreshes it). Keep it a few multiples of the persist interval. |
+| `ontul.flow.auto.resume` | `true` | The leader starts again, from its last checkpoint, a flow whose master is gone (the whole cluster restarted included). Stopped, failed and finished flows are left alone. `false`: only telemetry collection flows are started again. |
+| `ontul.flow.recovery.interval.ms` | `10000` | How often the leader looks for such flows. |
+| `ontul.flow.recovery.initial.delay.ms` | `15000` | How long after a master starts it first looks. |
 | `ontul.flow.history.max.runs` | `20` | Maximum run records retained per flow in the replicated run history (History tab). |
 | `ontul.flow.iceberg.batch.rows` | `10000` | Rows an Iceberg source of a flow reads at a time. |
 | `ontul.cdc.stop.timeout.ms` | `10000` | Milliseconds a stopped CDC source waits for its Debezium engine to finish stopping (closing its replication connection) before it is forced. A forced stop can leave the PostgreSQL WAL sender running, which keeps the replication slot active: the slot is then not dropped when the flow is deleted and PostgreSQL keeps its WAL. |
