@@ -130,8 +130,10 @@ Both the tables a query **reads** and the table it **writes** are authorized, ea
 **Catalog DDL is authorized too.** `CREATE SCHEMA`, `DROP SCHEMA`, `DROP TABLE`, `DROP VIEW`, `CREATE VIEW`,
 `ALTER TABLE`, `OPTIMIZE`, `VACUUM` and the other maintenance statements need `data:CreateTable`,
 `data:DropTable` or `data:AlterTable` on the schema (`data:schema:<catalog>.<schema>`) or table resource —
-see the [action namespace](iam-policy-templates.md#action-namespace). A user with no matching policy is
-refused, like any other statement. Scheduled table maintenance runs as the internal principal `system`,
+see the [action namespace](iam-policy-templates.md#action-namespace). `CREATE VIEW` also needs `data:Select` on
+every table and view its body reads: a reader of the view needs a grant on the view only, so a view must not be a
+way to a table its creator cannot read. A refused `CREATE VIEW` names that table and creates nothing. A user with
+no matching policy is refused, like any other statement. Scheduled table maintenance runs as the internal principal `system`,
 which is not an IAM user and cannot be created as one.
 
 The write **target** is authorized in addition to the read sources: granting a user `data:Select` on a table does **not** let them `INSERT`/`UPDATE`/`DELETE` into it — a separate `data:Insert`/`data:Update`/`data:Delete` grant (or a wildcard such as `data:*`) on that table resource is required. So the `SalesReadWrite` example above (`["data:Select","data:Insert"]` on `data:table:ice.sales.*`) permits both reading and inserting across the `ice.sales` schema, while a read-only policy that lists only `data:Select` blocks every write to those tables.
@@ -372,14 +374,15 @@ Ontul supports two distinct column-level controls. Both apply server-side inside
 
 | Mechanism | Effect | Output schema | Use when |
 | --- | --- | --- | --- |
-| **Column Deny** | Column is dropped from the SCAN output. | Column disappears from result. | The column should be inaccessible — analytics on the field aren't allowed at all. |
+| **Column Deny** | Column is dropped from the SCAN output. | Column disappears from result. | The column should be inaccessible — analytics on the field aren't allowed at all. An Allow statement with `Columns` does the same from the other side: only the listed columns exist. |
 | **Column Mask** | Column value is replaced by a SQL expression. | Column name and type preserved. | The column structure stays useful (joins, group-by) but the raw value must not reach the caller — phone numbers, SSNs, salaries, emails. |
 
 Precedence on conflict: **Deny &gt; Mask &gt; Allow**. A column listed in both a Deny and a Mask statement disappears entirely; the mask never fires.
 
 ### Column Deny
 
-Denied columns vanish from the SCAN output via an injected `PROJECT` node. A `SELECT *` from a user with `Columns: ["ssn"]` in a Deny statement gets every column except `ssn`. An explicit `SELECT ssn FROM ...` planned by Calcite earlier in the pipeline will fail at validation; the deny mechanism is designed for the `SELECT *` and "show me everything" patterns that BI tools emit.
+For the user a denied column does not exist: `SELECT *` returns every other column, each with its own values, and a
+statement that names the column (`SELECT ssn …`, `WHERE ssn = …`) is refused with `Column 'ssn' not found`.
 
 ```json
 {
@@ -390,6 +393,24 @@ Denied columns vanish from the SCAN output via an injected `PROJECT` node. A `SE
   "Columns": ["ssn"]
 }
 ```
+
+An **Allow** statement can carry `Columns` too. It is then an allow-list: columns that are not listed are hidden in
+the same way. A column added to the table later stays hidden until the policy lists it.
+
+```json
+{
+  "Sid": "DirectoryOnly",
+  "Effect": "Allow",
+  "Action": "data:Select",
+  "Resource": "data:table:hr.core.employees",
+  "Columns": ["id", "name", "department"]
+}
+```
+
+Column, mask and row rules apply whether the statement's `Resource` is written `data:table:<catalog>.<schema>.<table>`
+or as the bare `<catalog>.<schema>.<table>`. They hold for `SELECT`, `CREATE TABLE AS SELECT`, `INSERT … SELECT` and
+reads through a view, so a copy of a masked table contains the masked values. A policy change applies to the next
+run of a statement, also when its result was cached.
 
 ### Column Masking
 
@@ -485,21 +506,22 @@ $ curl -X POST $ADMIN_URL/admin/iam/policies -d \
 {"error":"Mask expression for column 'c' fails to parse: SUBSTR("}
 ```
 
-At query time, the master plans each mask through Calcite against the actual table schema, so a syntactically-valid expression that references a non-existent column or uses an unsupported function fails at the per-table compile step. The failure is logged and the column falls through unmasked — never silently aborts the whole query — but the master log surfaces it:
+At query time the master plans each mask against the actual table. An expression that parses but cannot run there (it
+names a column the table does not have, or a function the engine does not know) **refuses the query**: the raw value
+is never returned in its place. The error names the column and the reason:
 
 ```
-WARN  QueryService - [<queryId>] IAM mask compile failed for
-      data:table:hr.core.employees.salary — leaving raw:
-      No match found for function signature ROUND(<NUMERIC>, <NUMERIC>)
+Access denied: the mask on column 'salary' of 'hr.core.employees' cannot be applied: No match found for function
+signature ROUND(<NUMERIC>, <NUMERIC>)
 ```
 
-Watch for that line after attaching a new mask policy; it's the only signal that an expression looks valid SQL but the planner doesn't understand it.
+Until the policy is corrected, users under it cannot query that table. After attaching a new mask, run one query as a
+masked user.
 
 #### Limitations
 
 - **Worker expression-engine coverage is partial**. The mask expression is compiled to Calcite's positional `$N` form on the master, then evaluated by the worker's expression engine. Reliable functions include numeric (`ROUND`, `+`, `-`, `*`, `/`, comparisons), string concat (`||`, `CONCAT`), `UPPER`, `LOWER`, `MD5`, `CASE WHEN`, and literal substitutions. Less reliable: 3-argument `SUBSTRING` with named offsets, `SUBSTR` with negative indices, advanced regex. When in doubt, keep the mask simple (literal replacement or a single function call) and verify by running a query as a masked user.
 - **Semantic-view columns**. Masks attach to the underlying physical table, not the semantic view that wraps it. If you mask `hr.core.employees.salary`, a query that goes through `hr.curated.employee_summary` (a semantic view) still sees the masked value because the SCAN node it reads from has the mask applied.
-- **`SELECT *` is the common path**. Mixed-cardinality writes (a user explicitly selecting a denied column) are still planned by Calcite before IAM runs, so they may fail at validation rather than silently dropping the column.
 
 ## Row-Level Security
 
@@ -515,7 +537,10 @@ Apply WHERE-condition filters to restrict which rows a user can see. The conditi
 }
 ```
 
-`Condition` supports the `${user.userId}` substitution for per-user scoping. The semantic layer's mandatory filters use a richer token set (`${user.id}`, `${user.roles}`, `${user.attr.<key>}`) and are the recommended path for new policies — see [Semantic Layer → Mandatory filters](semantic-layer.md#mandatory-filters-with-user-context-templating).
+`Condition` can use the user's own values: `${user.userId}` (or `${user.id}`), `${user.roles}` and
+`${user.attr.<key>}`. The user name and attributes may be written with or without quotes around the token;
+`${user.roles}` is a list, so write it bare: `role IN (${user.roles})`. A value is always put in as one string literal, so a
+quote in an attribute cannot change the condition. A condition that cannot be applied to the table refuses the query.
 
 ```json
 {
@@ -526,6 +551,13 @@ Apply WHERE-condition filters to restrict which rows a user can see. The conditi
   "Condition": "user_id = '${user.userId}'"
 }
 ```
+
+An attribute the user **does not have** (and `${user.roles}` without roles) becomes SQL `NULL`, not an empty string. A
+comparison with `NULL` is never true, so `department = '${user.attr.department}'` and
+`department <> '${user.attr.department}'` both return no rows for that user. Two operators treat `NULL` as a value, so
+check them before you use them with a token: `'${user.attr.x}' IS NULL` is true for a user without the attribute and
+opens the rows, and so does `col IS DISTINCT FROM '${user.attr.x}'` in an external engine that gets the condition from
+the authorization API (Ontul itself refuses that operator in most row filters).
 
 Multiple matching Allow statements with conditions are joined with `AND` — every applicable row filter applies. The combined predicate evaluates against the raw column values, before any column masks, so row filters on PII columns (e.g. "tenant_id = X") work even when those columns are masked in the projection.
 
