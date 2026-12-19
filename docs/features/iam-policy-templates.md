@@ -33,7 +33,7 @@ Every policy is a JSON document with a `Version` and a list of `Statement`s. Eac
 | `data:Insert` / `data:Update` / `data:Delete` | Write / row-level DML. `MERGE` is authorized as `data:Insert`, plus `data:Delete` when it has `WHEN MATCHED THEN DELETE` |
 | `data:CreateTable` / `data:DropTable` / `data:AlterTable` | DDL on `data:table:<catalog>.<schema>.<table>`: `CREATE TABLE` / CTAS need `data:CreateTable` on the new table (CTAS also `data:Select` on its sources; legacy alias `data:Insert`), `DROP TABLE` `data:DropTable`, and `ALTER TABLE`, `OPTIMIZE`, `VACUUM`, `EXPIRE SNAPSHOTS`, `CREATE` / `DROP INDEX` and `COMMENT ON` `data:AlterTable` |
 | `data:CreateSchema` / `data:DropSchema` | `CREATE SCHEMA` / `DROP SCHEMA` on `data:schema:<catalog>.<schema>` (legacy alias: `data:CreateTable` / `data:DropTable` on the schema) |
-| `data:CreateView` / `data:DropView` | `CREATE VIEW` / `DROP VIEW` on `data:table:<catalog>.<schema>.<view>` (legacy alias: `data:CreateTable` / `data:DropTable`) |
+| `data:CreateView` / `data:DropView` | `CREATE VIEW` / `DROP VIEW` on `data:table:<catalog>.<schema>.<view>` (legacy alias: `data:CreateTable` / `data:DropTable`). `CREATE VIEW` also needs `data:Select` on every table and view its body reads |
 | `data:Merge` | `MERGE INTO` on the target table (legacy alias: `data:Insert`, plus `data:Delete` with `WHEN MATCHED THEN DELETE`) |
 | `data:KillJob` / `data:CancelQuery` | Job / query control (Flight `CancelQuery` included) |
 | `data:UploadS3` | Server-side S3 write: Flight `UPLOAD_S3` and `WRITE_S3` statements, on `data:s3:<bucket>/<key>` |
