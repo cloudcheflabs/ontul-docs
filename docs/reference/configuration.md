@@ -52,6 +52,7 @@ Many path properties default to a subdirectory of `${ontul.base.data.dir}` (for 
 | `ontul.master.admin.port` | `8080` | TCP port for the Master's Admin HTTP server (REST API + Admin UI) — the main management/control-plane endpoint. |
 | `ontul.master.internal.port` | `19999` | TCP port for the Master's internal NIO control-plane server, used for master↔worker control messaging (not bulk data, which goes over Arrow Flight). |
 | `ontul.master.admin.worker.threads` | `8` | Size of the thread pool serving Admin HTTP requests. Raise for higher concurrent admin/REST load; each thread handles one request at a time. |
+| `ontul.master.sql.threads` | `500` | Most requests that may run SQL over HTTP at the same time on this master, the ones waiting for a slot included. They do not use the threads above, so long queries do not keep logins and other pages waiting. A request beyond this is answered with `503`. |
 | `ontul.master.admin.ui.static.path` | `./admin-ui` | Filesystem directory containing the pre-built Admin UI static assets (HTML/JS/CSS) served by the Admin HTTP server. Relative to the process working directory. |
 | `ontul.master.flight.sql.port` | `47470` | TCP port for the Master's Arrow Flight SQL server — the unified JDBC endpoint (`jdbc:arrow-flight-sql://host:port`) and the SDK data endpoint. |
 | `ontul.master.broadcast.timeout.ms` | `5000` | Timeout (ms) for broadcasting a control message from the Master to all workers (e.g. config/key sync). A worker that does not respond within this window is treated as not acknowledging. |
@@ -64,6 +65,11 @@ Many path properties default to a subdirectory of `${ontul.base.data.dir}` (for 
 | `ontul.worker.host` | `0.0.0.0` | Interface this Worker binds to and the host it registers under in the worker registry. The registered `host:port` (using the internal port) becomes the worker's nodeId. |
 | `ontul.worker.internal.port` | `19998` | TCP port for this Worker's internal NIO control-plane server (master↔worker and worker↔worker control messaging). Also forms the worker's nodeId (`host:port`); each worker on the same host needs a distinct value. |
 | `ontul.worker.flight.port.offset` | `1000` | Offset added to `ontul.worker.internal.port` to derive the Worker's Arrow Flight data port (`flightPort = internal.port + offset`). With the defaults the Flight port is `19998 + 1000 = 20998`. |
+| `ontul.worker.group` | `default` | The [worker group](../features/resource-groups.md#worker-groups) of this worker. `default` always means every worker. |
+| `ontul.worker.query.threads` | `32` | Queries this worker runs at the same time, each on one thread; further ones wait. More than the CPU cores is useful: they share the cores, so a few long queries do not keep short ones waiting. Queries of administrators and internal ones do not wait. |
+| `ontul.worker.internal.threads` | `4` | Threads answering the masters' control messages (health checks, checkpoints, cancels). Queries and jobs do not run on them. |
+| `ontul.worker.query.memory.heap.percent` | `60` | Part of the worker's heap (5–95 %) that all queries on it may hold together. When it is full, the query holding the most is stopped. |
+| `ontul.worker.query.memory.wait.ms` | `10000` | How long a query waits (ms) for memory that a stopped query is giving back. |
 | `ontul.worker.shutdown.drain.timeout.seconds` | `60` | Graceful-shutdown drain timeout (seconds). On shutdown the Worker stops accepting new work and waits up to this long for in-flight tasks to finish before forcing termination. |
 
 ## KMS
@@ -105,7 +111,7 @@ Many path properties default to a subdirectory of `${ontul.base.data.dir}` (for 
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `ontul.query.rpc.timeout.ms` | `30000` | Timeout (ms) for query-related RPCs the Master issues to Workers (e.g. dispatching a query stage and awaiting its result). Raise for long-running stages over slow links. |
+| `ontul.query.rpc.timeout.ms` | `30000` | Timeout (ms) for short query-related calls from a master to a worker, such as telling it to stop a query. It does not limit how long a query runs. |
 | `ontul.internal.rpc.timeout.ms` | `10000` | Timeout (ms) for internal (non-query) control-plane RPCs, e.g. small master↔worker coordination calls. Keep relatively short. |
 
 ## Semantic Layer / Retrievers / Ontology
@@ -144,11 +150,17 @@ Many path properties default to a subdirectory of `${ontul.base.data.dir}` (for 
 | Property | Default | Description |
 | --- | --- | --- |
 | `ontul.query.history.max.size` | `200` | Maximum number of finished queries retained in the in-memory query history (shown in the Admin UI). Oldest entries are evicted once the cap is reached. The history is per master and is not kept across a restart: the durable record of every statement is the audit log. (`ontul.query.history.retention.days` and `ontul.query.history.max.entries` of earlier 1.1.0 builds were removed.) |
-| `ontul.query.max.global.concurrency` | `100` | Cluster-wide admission limit: max queries allowed to run concurrently across all users. Enforced by a global semaphore; excess queries wait (see acquire timeout) then are rejected. |
-| `ontul.query.max.per.user.concurrency` | `10` | Per-user admission limit: max concurrent queries a single IAM identity may run. Prevents one user from starving others within the global limit. |
-| `ontul.query.default.timeout.ms` | `300000` | Default per-query execution timeout (ms, 5 minutes) when a query/job does not specify its own. Long-running queries exceeding this are cancelled. |
-| `ontul.query.max.memory.bytes` | `1073741824` | Soft memory budget (bytes) per query for in-memory (Arrow) execution before operators spill intermediate data to disk via the exchange manager. Default is 1 GiB. |
-| `ontul.query.semaphore.acquire.timeout.seconds` | `30` | Maximum time (seconds) a query waits to acquire a concurrency admission slot before it is rejected as overloaded. |
+| `ontul.query.max.global.concurrency` | `100` | Statements the whole cluster runs at the same time, counted over all masters (`0` = no limit). Further ones wait in their [resource group](../features/resource-groups.md). Administrators and internal statements do not count and are not held back by it. |
+| `ontul.query.max.per.user.concurrency` | `10` | Statements one user runs at the same time in the built-in resource group `default` (`0` = no limit; not applied to `admin`). |
+| `ontul.query.default.timeout.ms` | `0` | The longest a query runs (ms) in the built-in resource groups `default` and `admin` before it is stopped on the workers (`0` = no limit). Time spent waiting for a slot does not count. |
+| `ontul.query.max.memory.bytes` | `1073741824` | Heap (bytes) the rows of one sort may take on a worker before it writes them to the exchange manager's spill area and merges the sorted runs; never more than a quarter of the heap. What a query may hold in total is limited per resource group. |
+| `ontul.query.semaphore.acquire.timeout.seconds` | `3600` | The longest a statement waits for a slot (seconds) in the built-in resource groups before it is refused with the reason (`0` = no limit). |
+| `ontul.resource.group.default.max.queued` | `200` | Statements that may wait at the same time in the built-in resource groups; the next one is refused at once. |
+| `ontul.query.worker.check.interval.ms` | `10000` | While a query runs, its master asks the worker at this interval whether it is still there. |
+| `ontul.query.worker.check.failures` | `3` | After this many unanswered checks in a row, the worker's part of the query runs once more on another worker. |
+| `ontul.resource.group.sync.interval.ms` | `1000` | How often each master reports the statements it runs to the leader. |
+| `ontul.resource.group.poll.ms` | `200` | The same while statements wait for a slot. |
+| `ontul.resource.group.lease.ms` | `15000` | A master that has not reported for this long is taken to be gone, and its slots are free again. |
 | `ontul.iam.operation.permission.enforced` | `false` | Whether a missing `ontology:InvokeOperation` grant BLOCKS an ontology action that writes to an EXTERNAL system, or is only reported. The grant's resource namespace is `operation:<operationCatalog>:<operation>` — separate from `data:table:…` used for reads, so broad read access cannot imply the right to post into an ERP. Report-only by default so upgrading does not revoke working actions: the missing grant is logged and audited as `action:invoke:grant-missing` with the exact resource, then set this to `true` to enforce. Applies to both the REST invoke endpoint and SQL `CALL`. |
 | `ontul.sql.strict` | `true` | SQL capability gate. The master validates every planned query and rejects constructs the execution engine cannot evaluate correctly (window functions, subqueries, `INTERSECT`/`EXCEPT`/de-duplicating `UNION`, `COUNT(DISTINCT)`, `OFFSET`, composite/non-equi join conditions, unimplemented scalar functions, …) with an explicit error. Set to `false` ONLY to triage a regression: it restores the previous behaviour where those queries run and return **wrong results**. `DELETE`/`UPDATE`/`MERGE` predicates are never gated. See [SQL Capability Gate](../features/sql-capability-gate.md). |
 

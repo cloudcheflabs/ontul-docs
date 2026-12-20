@@ -280,6 +280,8 @@ SELECT * FROM ice.ns.t FOR TIMESTAMP AS OF '2026-04-15 12:00:00';
 
 Both forms are stripped by a SQL preprocessor and routed through `TableScan.useSnapshot` / `useRef` / `asOfTime`, scoped to the current query thread.
 
+A statement reads a table at one version. A statement that reads the same table both as it is now and as of a version, or as of two versions, is refused with the reason; put one of them into a table first (`CREATE TABLE ... AS SELECT`).
+
 ## Write
 
 | Statement | Implementation |
