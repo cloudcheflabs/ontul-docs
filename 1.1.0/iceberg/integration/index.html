@@ -1349,6 +1349,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/resource-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/iam/" class="md-nav__link">
         
   
@@ -3596,6 +3624,7 @@ truncate/identity</code> all round-trip correctly through the distributed commit
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="n">ns</span><span class="p">.</span><span class="n">t</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="s1">&#39;2026-04-15 12:00:00&#39;</span><span class="p">;</span>
 </code></pre></div>
 <p>Both forms are stripped by a SQL preprocessor and routed through <code>TableScan.useSnapshot</code> / <code>useRef</code> / <code>asOfTime</code>, scoped to the current query thread.</p>
+<p>A statement reads a table at one version. A statement that reads the same table both as it is now and as of a version, or as of two versions, is refused with the reason; put one of them into a table first (<code>CREATE TABLE ... AS SELECT</code>).</p>
 <h2 id="write">Write</h2>
 <table>
 <thead>

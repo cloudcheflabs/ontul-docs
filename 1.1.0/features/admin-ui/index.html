@@ -14,7 +14,7 @@
         <link rel="prev" href="../udf/">
       
       
-        <link rel="next" href="../iam/">
+        <link rel="next" href="../resource-groups/">
       
       
         
@@ -1798,6 +1798,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../resource-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../iam/" class="md-nav__link">
         
   
@@ -3242,6 +3270,11 @@ Backup &amp; Restore) show <strong>Access Restricted</strong>.</p>
 <td>SQL query history, jobs (console and <code>/v1/api/job/*</code>: list, history, status, log)</td>
 <td>your own entries; administrators see everyone's</td>
 <td>your own queries and jobs; killing another user's job needs <code>data:KillJob</code></td>
+</tr>
+<tr>
+<td>Resource groups</td>
+<td>administrators see every group and statement; others the group they run in and their own statements</td>
+<td>groups: administrators only. Your own statements can be stopped without a permission; another user's needs <code>data:CancelQuery</code></td>
 </tr>
 <tr>
 <td>Audit events</td>

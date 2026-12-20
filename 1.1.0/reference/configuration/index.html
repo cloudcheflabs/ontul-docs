@@ -1349,6 +1349,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/resource-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/iam/" class="md-nav__link">
         
   
@@ -3361,6 +3389,11 @@
 <td>Size of the thread pool serving Admin HTTP requests. Raise for higher concurrent admin/REST load; each thread handles one request at a time.</td>
 </tr>
 <tr>
+<td><code>ontul.master.sql.threads</code></td>
+<td><code>500</code></td>
+<td>Most requests that may run SQL over HTTP at the same time on this master, the ones waiting for a slot included. They do not use the threads above, so long queries do not keep logins and other pages waiting. A request beyond this is answered with <code>503</code>.</td>
+</tr>
+<tr>
 <td><code>ontul.master.admin.ui.static.path</code></td>
 <td><code>./admin-ui</code></td>
 <td>Filesystem directory containing the pre-built Admin UI static assets (HTML/JS/CSS) served by the Admin HTTP server. Relative to the process working directory.</td>
@@ -3406,6 +3439,31 @@
 <td><code>ontul.worker.flight.port.offset</code></td>
 <td><code>1000</code></td>
 <td>Offset added to <code>ontul.worker.internal.port</code> to derive the Worker's Arrow Flight data port (<code>flightPort = internal.port + offset</code>). With the defaults the Flight port is <code>19998 + 1000 = 20998</code>.</td>
+</tr>
+<tr>
+<td><code>ontul.worker.group</code></td>
+<td><code>default</code></td>
+<td>The <a href="../../features/resource-groups/#worker-groups">worker group</a> of this worker. <code>default</code> always means every worker.</td>
+</tr>
+<tr>
+<td><code>ontul.worker.query.threads</code></td>
+<td><code>32</code></td>
+<td>Queries this worker runs at the same time, each on one thread; further ones wait. More than the CPU cores is useful: they share the cores, so a few long queries do not keep short ones waiting. Queries of administrators and internal ones do not wait.</td>
+</tr>
+<tr>
+<td><code>ontul.worker.internal.threads</code></td>
+<td><code>4</code></td>
+<td>Threads answering the masters' control messages (health checks, checkpoints, cancels). Queries and jobs do not run on them.</td>
+</tr>
+<tr>
+<td><code>ontul.worker.query.memory.heap.percent</code></td>
+<td><code>60</code></td>
+<td>Part of the worker's heap (5–95 %) that all queries on it may hold together. When it is full, the query holding the most is stopped.</td>
+</tr>
+<tr>
+<td><code>ontul.worker.query.memory.wait.ms</code></td>
+<td><code>10000</code></td>
+<td>How long a query waits (ms) for memory that a stopped query is giving back.</td>
 </tr>
 <tr>
 <td><code>ontul.worker.shutdown.drain.timeout.seconds</code></td>
@@ -3563,7 +3621,7 @@
 <tr>
 <td><code>ontul.query.rpc.timeout.ms</code></td>
 <td><code>30000</code></td>
-<td>Timeout (ms) for query-related RPCs the Master issues to Workers (e.g. dispatching a query stage and awaiting its result). Raise for long-running stages over slow links.</td>
+<td>Timeout (ms) for short query-related calls from a master to a worker, such as telling it to stop a query. It does not limit how long a query runs.</td>
 </tr>
 <tr>
 <td><code>ontul.internal.rpc.timeout.ms</code></td>
@@ -3706,27 +3764,57 @@
 <tr>
 <td><code>ontul.query.max.global.concurrency</code></td>
 <td><code>100</code></td>
-<td>Cluster-wide admission limit: max queries allowed to run concurrently across all users. Enforced by a global semaphore; excess queries wait (see acquire timeout) then are rejected.</td>
+<td>Statements the whole cluster runs at the same time, counted over all masters (<code>0</code> = no limit). Further ones wait in their <a href="../../features/resource-groups/">resource group</a>. Administrators and internal statements do not count and are not held back by it.</td>
 </tr>
 <tr>
 <td><code>ontul.query.max.per.user.concurrency</code></td>
 <td><code>10</code></td>
-<td>Per-user admission limit: max concurrent queries a single IAM identity may run. Prevents one user from starving others within the global limit.</td>
+<td>Statements one user runs at the same time in the built-in resource group <code>default</code> (<code>0</code> = no limit; not applied to <code>admin</code>).</td>
 </tr>
 <tr>
 <td><code>ontul.query.default.timeout.ms</code></td>
-<td><code>300000</code></td>
-<td>Default per-query execution timeout (ms, 5 minutes) when a query/job does not specify its own. Long-running queries exceeding this are cancelled.</td>
+<td><code>0</code></td>
+<td>The longest a query runs (ms) in the built-in resource groups <code>default</code> and <code>admin</code> before it is stopped on the workers (<code>0</code> = no limit). Time spent waiting for a slot does not count.</td>
 </tr>
 <tr>
 <td><code>ontul.query.max.memory.bytes</code></td>
 <td><code>1073741824</code></td>
-<td>Soft memory budget (bytes) per query for in-memory (Arrow) execution before operators spill intermediate data to disk via the exchange manager. Default is 1 GiB.</td>
+<td>Heap (bytes) the rows of one sort may take on a worker before it writes them to the exchange manager's spill area and merges the sorted runs; never more than a quarter of the heap. What a query may hold in total is limited per resource group.</td>
 </tr>
 <tr>
 <td><code>ontul.query.semaphore.acquire.timeout.seconds</code></td>
-<td><code>30</code></td>
-<td>Maximum time (seconds) a query waits to acquire a concurrency admission slot before it is rejected as overloaded.</td>
+<td><code>3600</code></td>
+<td>The longest a statement waits for a slot (seconds) in the built-in resource groups before it is refused with the reason (<code>0</code> = no limit).</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.default.max.queued</code></td>
+<td><code>200</code></td>
+<td>Statements that may wait at the same time in the built-in resource groups; the next one is refused at once.</td>
+</tr>
+<tr>
+<td><code>ontul.query.worker.check.interval.ms</code></td>
+<td><code>10000</code></td>
+<td>While a query runs, its master asks the worker at this interval whether it is still there.</td>
+</tr>
+<tr>
+<td><code>ontul.query.worker.check.failures</code></td>
+<td><code>3</code></td>
+<td>After this many unanswered checks in a row, the worker's part of the query runs once more on another worker.</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.sync.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>How often each master reports the statements it runs to the leader.</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.poll.ms</code></td>
+<td><code>200</code></td>
+<td>The same while statements wait for a slot.</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.lease.ms</code></td>
+<td><code>15000</code></td>
+<td>A master that has not reported for this long is taken to be gone, and its slots are free again.</td>
 </tr>
 <tr>
 <td><code>ontul.iam.operation.permission.enforced</code></td>
