@@ -35,7 +35,7 @@ Ontul supports cross-catalog queries using fully qualified table names (`catalog
 - **Predicate Pushdown**: Filters are pushed down to connectors, reducing the amount of data read from sources
 - **Plan Caching**: Execution plans are cached (SHA-256 based LRU) to avoid re-planning repeated queries
 - **Split Pruning**: Only relevant data splits are assigned to Workers based on query predicates
-- **Query Resource Management**: Global and per-user concurrency control with timeout enforcement
+- **Resource groups**: How many statements run at once, per group and per user, with time, memory and data limits. See [Resource Groups](resource-groups.md)
 
 ## Distributed Execution
 

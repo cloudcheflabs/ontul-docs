@@ -52,6 +52,7 @@ Backup & Restore) show **Access Restricted**.
 | KMS, Backup & Restore, STS, node logs (Topology **Logs**) | administrators only | administrators only |
 | IAM (users, groups, policies, other users' keys), SSO, connections, catalogs, drivers, storage and other `/admin/config/*` settings, Iceberg maintenance, health scan, audit settings, cluster maintenance mode | any signed-in user (secrets masked) | administrators only |
 | SQL query history, jobs (console and `/v1/api/job/*`: list, history, status, log) | your own entries; administrators see everyone's | your own queries and jobs; killing another user's job needs `data:KillJob` |
+| Resource groups | administrators see every group and statement; others the group they run in and their own statements | groups: administrators only. Your own statements can be stopped without a permission; another user's needs `data:CancelQuery` |
 | Audit events | your own events; administrators see everyone's | settings: administrators only. Recording an event (`POST /v1/api/audit`) for another user, and recording lineage (`POST /v1/api/lineage`), need administrator access |
 | Your own access keys (issue with **New Token**, download, revoke) | the key's owner or an administrator | the key's owner or an administrator; another user's key is administrator-only |
 | Your own password (key icon in the header) | — | every signed-in user, for their own account only |

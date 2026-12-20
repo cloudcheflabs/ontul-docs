@@ -429,20 +429,22 @@ Queries can access data through 6 built-in connectors:
 
 ## Query Configuration
 
-Key configuration properties in `conf/ontul.properties`:
+How many statements run at once, how long a query runs, and how much memory and data it may use are set per
+[resource group](../features/resource-groups.md). Until a group is edited in the console, these keys of
+`conf/ontul.properties` give the limits of the built-in ones:
 
 ```properties
-# Max concurrent queries across all users
+# Statements the whole cluster runs at once
 ontul.query.max.global.concurrency=100
 
-# Max concurrent queries per user
+# Statements one user runs at once
 ontul.query.max.per.user.concurrency=10
 
-# Query timeout (default 5 minutes)
-ontul.query.default.timeout.ms=300000
+# The longest a query runs in ms (0 = no limit)
+ontul.query.default.timeout.ms=0
 
-# Max memory per query
-ontul.query.max.memory.bytes=1073741824
+# The longest a statement waits for a slot
+ontul.query.semaphore.acquire.timeout.seconds=3600
 ```
 
 ---

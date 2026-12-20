@@ -61,6 +61,7 @@ nav:
       - "Remote Mode": features/remote-mode.md
       - "User-Defined Functions": features/udf.md
       - "Admin UI": features/admin-ui.md
+      - "Resource Groups": features/resource-groups.md
       - "IAM": features/iam.md
       - "IAM Policy Templates": features/iam-policy-templates.md
       - "Single Sign-On (OIDC/SAML/LDAP)": features/sso.md
