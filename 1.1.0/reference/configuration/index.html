@@ -3451,6 +3451,16 @@
 <td>Queries this worker runs at the same time, each on one thread; further ones wait. More than the CPU cores is useful: they share the cores, so a few long queries do not keep short ones waiting. Queries of administrators and internal ones do not wait.</td>
 </tr>
 <tr>
+<td><code>ontul.worker.query.permit.check.ms</code></td>
+<td><code>200</code></td>
+<td>How often a query waiting on a worker for one of those threads looks whether it was stopped meanwhile (ms).</td>
+</tr>
+<tr>
+<td><code>ontul.worker.cancelled.remembered</code></td>
+<td><code>10000</code></td>
+<td>How many recently cancelled queries a worker remembers, so that a part of one that arrives late is not started.</td>
+</tr>
+<tr>
 <td><code>ontul.worker.internal.threads</code></td>
 <td><code>4</code></td>
 <td>Threads answering the masters' control messages (health checks, checkpoints, cancels). Queries and jobs do not run on them.</td>
@@ -3802,6 +3812,11 @@
 <td>After this many unanswered checks in a row, the worker's part of the query runs once more on another worker.</td>
 </tr>
 <tr>
+<td><code>ontul.query.worker.check.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>The longest one of those checks waits for the worker's answer (ms; never more than the check interval).</td>
+</tr>
+<tr>
 <td><code>ontul.resource.group.sync.interval.ms</code></td>
 <td><code>1000</code></td>
 <td>How often each master reports the statements it runs to the leader.</td>
@@ -3815,6 +3830,16 @@
 <td><code>ontul.resource.group.lease.ms</code></td>
 <td><code>15000</code></td>
 <td>A master that has not reported for this long is taken to be gone, and its slots are free again.</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.wait.check.ms</code></td>
+<td><code>1000</code></td>
+<td>How often a statement waiting for a slot looks again at its wait limit and whether it was stopped (ms). A freed slot wakes it at once; this only bounds how late a time-out is noticed.</td>
+</tr>
+<tr>
+<td><code>ontul.resource.group.cache.ms</code></td>
+<td><code>5000</code></td>
+<td>How long a master keeps the resource group definitions it read before reading them again (ms). A change made on this master, or synced from the leader, applies at once.</td>
 </tr>
 <tr>
 <td><code>ontul.iam.operation.permission.enforced</code></td>
